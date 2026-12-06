@@ -1,9 +1,19 @@
 <template>
-  <div class="block-editor" :class="{ 'block-editor--drop-active': isDropActive }" @dragenter="onDragEnter"
-    @dragover.prevent="onDragOver" @dragleave="onDragLeave" @drop="onDrop">
+  <div
+    class="block-editor"
+    :class="{ 'block-editor--drop-active': isDropActive }"
+    @dragenter="onDragEnter"
+    @dragover.prevent="onDragOver"
+    @dragleave="onDragLeave"
+    @drop="onDrop"
+  >
     <!-- ══════ HEADER ══════ -->
     <div class="be-header">
-      <div class="be-handle" :aria-label="`Geser blok ${typeLabel}`" title="Tahan & geser untuk mengubah urutan">
+      <div
+        class="be-handle"
+        :aria-label="`Geser blok ${typeLabel}`"
+        title="Tahan & geser untuk mengubah urutan"
+      >
         <q-icon name="drag_indicator" size="18px" />
       </div>
 
@@ -13,10 +23,27 @@
       </div>
 
       <div class="be-actions" @click.stop>
-        <q-btn flat dense round size="sm" icon="content_copy" @click="$emit('duplicate')" aria-label="Duplikat">
+        <q-btn
+          flat
+          dense
+          round
+          size="sm"
+          icon="content_copy"
+          @click="$emit('duplicate')"
+          aria-label="Duplikat"
+        >
           <q-tooltip>Duplikat blok</q-tooltip>
         </q-btn>
-        <q-btn flat dense round size="sm" icon="delete" color="negative" @click="$emit('delete')" aria-label="Hapus">
+        <q-btn
+          flat
+          dense
+          round
+          size="sm"
+          icon="delete"
+          color="negative"
+          @click="$emit('delete')"
+          aria-label="Hapus"
+        >
           <q-tooltip>Hapus blok</q-tooltip>
         </q-btn>
       </div>
@@ -25,28 +52,56 @@
     <!-- ══════ BODY ══════ -->
     <div class="be-body">
       <!-- PARAGRAPH -->
-      <q-input v-if="block.type === 'paragraph'" :model-value="block.text" outlined dense autogrow label="Paragraf"
-        hint="💡 Bisa paste gambar (Ctrl+V) di sini" @update:model-value="(v) => update('text', v)"
-        @paste="(e) => onPasteText(e)" />
+      <q-input
+        v-if="block.type === 'paragraph'"
+        :model-value="block.text"
+        outlined
+        dense
+        autogrow
+        label="Paragraf"
+        hint="💡 Bisa paste gambar (Ctrl+V) di sini"
+        @update:model-value="(v) => update('text', v)"
+        @paste="(e) => onPasteText(e)"
+      />
 
       <!-- HEADING -->
       <div v-else-if="block.type === 'heading'" class="row q-col-gutter-sm">
         <div class="col-8">
-          <q-input :model-value="block.text" outlined dense label="Judul" @update:model-value="(v) => update('text', v)"
-            @paste="(e) => onPasteText(e)" />
+          <q-input
+            :model-value="block.text"
+            outlined
+            dense
+            label="Judul"
+            @update:model-value="(v) => update('text', v)"
+            @paste="(e) => onPasteText(e)"
+          />
         </div>
         <div class="col-4">
-          <q-select :model-value="block.level || 3" outlined dense label="Level" :options="[2, 3, 4]"
-            @update:model-value="(v) => update('level', v)" />
+          <q-select
+            :model-value="block.level || 3"
+            outlined
+            dense
+            label="Level"
+            :options="[2, 3, 4]"
+            @update:model-value="(v) => update('level', v)"
+          />
         </div>
       </div>
 
       <!-- IMAGE -->
       <template v-else-if="block.type === 'image'">
         <div class="image-source">
-          <q-input :model-value="isDataUrl ? '(gambar ter-upload)' : block.src" outlined dense label="URL Gambar"
-            hint="URL langsung ke file gambar (.jpg, .png) — bukan URL halaman" :disable="isDataUrl" :error="srcInvalid"
-            @update:model-value="(v) => update('src', v)" @paste="(e) => onPasteSrc(e)" />
+          <q-input
+            :model-value="isDataUrl ? '(gambar ter-upload)' : block.src"
+            outlined
+            dense
+            label="URL Gambar"
+            hint="URL langsung ke file gambar (.jpg, .png) — bukan URL halaman"
+            :disable="isDataUrl"
+            :error="srcInvalid"
+            @update:model-value="(v) => update('src', v)"
+            @paste="(e) => onPasteSrc(e)"
+          />
           <div v-if="srcWarning" class="src-warning">
             <q-icon name="warning" size="16px" />
             <div>
@@ -55,28 +110,70 @@
             </div>
           </div>
           <div class="image-uploader">
-            <q-btn outline dense size="sm" icon="upload" label="Upload" :loading="uploading" @click="pickImageFile" />
-            <q-btn v-if="isDataUrl" flat dense size="sm" icon="link_off" color="negative" label="Hapus"
-              @click="update('src', '')" />
-            <input ref="fileInputRef" type="file" accept="image/*" style="display: none" @change="handleImageUpload" />
+            <q-btn
+              outline
+              dense
+              size="sm"
+              icon="upload"
+              label="Upload"
+              :loading="uploading"
+              @click="pickImageFile"
+            />
+            <q-btn
+              v-if="isDataUrl"
+              flat
+              dense
+              size="sm"
+              icon="link_off"
+              color="negative"
+              label="Hapus"
+              @click="update('src', '')"
+            />
+            <input
+              ref="fileInputRef"
+              type="file"
+              accept="image/*"
+              style="display: none"
+              @change="handleImageUpload"
+            />
           </div>
         </div>
 
         <div class="row q-col-gutter-sm q-mt-sm">
           <div class="col-12 col-sm-6">
-            <q-input :model-value="block.alt" outlined dense label="Alt Text (aksesibilitas)"
-              hint="Deskripsi singkat gambar" @update:model-value="(v) => update('alt', v)" />
+            <q-input
+              :model-value="block.alt"
+              outlined
+              dense
+              label="Alt Text (aksesibilitas)"
+              hint="Deskripsi singkat gambar"
+              @update:model-value="(v) => update('alt', v)"
+            />
           </div>
           <div class="col-12 col-sm-6">
-            <q-input :model-value="block.caption" outlined dense label="Caption (opsional)"
-              @update:model-value="(v) => update('caption', v)" />
+            <q-input
+              :model-value="block.caption"
+              outlined
+              dense
+              label="Caption (opsional)"
+              @update:model-value="(v) => update('caption', v)"
+            />
           </div>
           <div class="col-12 col-sm-4">
-            <q-select :model-value="block.width || 'full'" outlined dense label="Ukuran Tampil" :options="[
-              { label: 'Kecil (320px)', value: 'small' },
-              { label: 'Sedang (520px)', value: 'medium' },
-              { label: 'Penuh', value: 'full' },
-            ]" emit-value map-options @update:model-value="(v) => update('width', v)" />
+            <q-select
+              :model-value="block.width || 'full'"
+              outlined
+              dense
+              label="Ukuran Tampil"
+              :options="[
+                { label: 'Kecil (320px)', value: 'small' },
+                { label: 'Sedang (520px)', value: 'medium' },
+                { label: 'Penuh', value: 'full' },
+              ]"
+              emit-value
+              map-options
+              @update:model-value="(v) => update('width', v)"
+            />
           </div>
         </div>
 
@@ -96,27 +193,58 @@
       <template v-else-if="block.type === 'video'">
         <div class="row q-col-gutter-sm">
           <div class="col-12 col-sm-8">
-            <q-input :model-value="block.src" outlined dense label="URL Video"
-              :hint="videoConverted ? `→ akan dikonversi ke: ${videoConverted}` : 'YouTube: /watch?v=ID atau /embed/ID, atau file .mp4'"
-              :error="srcInvalid" @update:model-value="(v) => update('src', v)" />
+            <q-input
+              :model-value="block.src"
+              outlined
+              dense
+              label="URL Video"
+              :hint="
+                videoConverted
+                  ? `→ akan dikonversi ke: ${videoConverted}`
+                  : 'YouTube: /watch?v=ID atau /embed/ID, atau file .mp4'
+              "
+              :error="srcInvalid"
+              @update:model-value="(v) => update('src', v)"
+            />
             <div v-if="srcWarning" class="src-warning">
               <q-icon name="warning" size="16px" />
               <div>{{ srcWarning }}</div>
             </div>
           </div>
           <div class="col-12 col-sm-4">
-            <q-select :model-value="block.provider || 'youtube'" outlined dense label="Provider" :options="[
-              { label: 'YouTube Embed', value: 'youtube' },
-              { label: 'File Video', value: 'file' },
-            ]" emit-value map-options @update:model-value="(v) => update('provider', v)" />
+            <q-select
+              :model-value="block.provider || 'youtube'"
+              outlined
+              dense
+              label="Provider"
+              :options="[
+                { label: 'YouTube Embed', value: 'youtube' },
+                { label: 'File Video', value: 'file' },
+              ]"
+              emit-value
+              map-options
+              @update:model-value="(v) => update('provider', v)"
+            />
           </div>
           <div class="col-12 col-sm-8">
-            <q-input :model-value="block.caption" outlined dense label="Caption"
-              @update:model-value="(v) => update('caption', v)" />
+            <q-input
+              :model-value="block.caption"
+              outlined
+              dense
+              label="Caption"
+              @update:model-value="(v) => update('caption', v)"
+            />
           </div>
           <div v-if="block.provider === 'file'" class="col-12 col-sm-4">
-            <q-input :model-value="block.poster" outlined dense label="Poster (opsional)" hint="Bisa paste gambar"
-              @update:model-value="(v) => update('poster', v)" @paste="(e) => onPastePoster(e)" />
+            <q-input
+              :model-value="block.poster"
+              outlined
+              dense
+              label="Poster (opsional)"
+              hint="Bisa paste gambar"
+              @update:model-value="(v) => update('poster', v)"
+              @paste="(e) => onPastePoster(e)"
+            />
           </div>
         </div>
         <div v-if="block.provider === 'youtube' && block.src" class="hint-box">
@@ -129,15 +257,34 @@
         <div class="row q-col-gutter-sm">
           <div class="col-12 col-sm-8">
             <div class="audio-source-row">
-              <q-input :model-value="block.src" outlined dense label="URL Audio" hint="File .mp3, .ogg, .wav"
-                class="audio-input" @update:model-value="(v) => update('src', v)" />
-              <q-btn outline dense size="sm" icon="photo_library" label="Pustaka" :disable="!content"
-                @click="openPicker('audio')" />
+              <q-input
+                :model-value="block.src"
+                outlined
+                dense
+                label="URL Audio"
+                hint="File .mp3, .ogg, .wav"
+                class="audio-input"
+                @update:model-value="(v) => update('src', v)"
+              />
+              <q-btn
+                outline
+                dense
+                size="sm"
+                icon="photo_library"
+                label="Pustaka"
+                :disable="!content"
+                @click="openPicker('audio')"
+              />
             </div>
           </div>
           <div class="col-12 col-sm-4">
-            <q-input :model-value="block.caption" outlined dense label="Caption"
-              @update:model-value="(v) => update('caption', v)" />
+            <q-input
+              :model-value="block.caption"
+              outlined
+              dense
+              label="Caption"
+              @update:model-value="(v) => update('caption', v)"
+            />
           </div>
         </div>
       </template>
@@ -146,52 +293,111 @@
       <template v-else-if="block.type === 'callout'">
         <div class="row q-col-gutter-sm">
           <div class="col-12 col-sm-4">
-            <q-select :model-value="block.variant || 'info'" outlined dense label="Varian" :options="[
-              { label: 'Info (biru)', value: 'info' },
-              { label: 'Warning (kuning)', value: 'warning' },
-              { label: 'Success (hijau)', value: 'success' },
-            ]" emit-value map-options @update:model-value="(v) => update('variant', v)" />
+            <q-select
+              :model-value="block.variant || 'info'"
+              outlined
+              dense
+              label="Varian"
+              :options="[
+                { label: 'Info (biru)', value: 'info' },
+                { label: 'Warning (kuning)', value: 'warning' },
+                { label: 'Success (hijau)', value: 'success' },
+              ]"
+              emit-value
+              map-options
+              @update:model-value="(v) => update('variant', v)"
+            />
           </div>
           <div class="col-12 col-sm-8">
-            <q-input :model-value="block.title" outlined dense label="Judul (opsional)"
-              @update:model-value="(v) => update('title', v)" @paste="(e) => onPasteText(e)" />
+            <q-input
+              :model-value="block.title"
+              outlined
+              dense
+              label="Judul (opsional)"
+              @update:model-value="(v) => update('title', v)"
+              @paste="(e) => onPasteText(e)"
+            />
           </div>
           <div class="col-12">
-            <q-input :model-value="block.text" outlined dense autogrow label="Isi Callout"
-              @update:model-value="(v) => update('text', v)" @paste="(e) => onPasteText(e)" />
+            <q-input
+              :model-value="block.text"
+              outlined
+              dense
+              autogrow
+              label="Isi Callout"
+              @update:model-value="(v) => update('text', v)"
+              @paste="(e) => onPasteText(e)"
+            />
           </div>
         </div>
       </template>
 
       <!-- QUOTE -->
       <template v-else-if="block.type === 'quote'">
-        <q-input :model-value="block.text" outlined dense autogrow label="Kutipan" class="q-mb-sm"
-          @update:model-value="(v) => update('text', v)" @paste="(e) => onPasteText(e)" />
-        <q-input :model-value="block.author" outlined dense label="Penulis / Sumber"
-          @update:model-value="(v) => update('author', v)" />
+        <q-input
+          :model-value="block.text"
+          outlined
+          dense
+          autogrow
+          label="Kutipan"
+          class="q-mb-sm"
+          @update:model-value="(v) => update('text', v)"
+          @paste="(e) => onPasteText(e)"
+        />
+        <q-input
+          :model-value="block.author"
+          outlined
+          dense
+          label="Penulis / Sumber"
+          @update:model-value="(v) => update('author', v)"
+        />
       </template>
 
       <!-- LIST -->
       <template v-else-if="block.type === 'list'">
         <div class="row items-center q-mb-sm">
-          <q-toggle :model-value="block.ordered" dense label="Gunakan penomoran (1, 2, 3)"
-            @update:model-value="(v) => update('ordered', v)" />
+          <q-toggle
+            :model-value="block.ordered"
+            dense
+            label="Gunakan penomoran (1, 2, 3)"
+            @update:model-value="(v) => update('ordered', v)"
+          />
         </div>
-        <ArrayStringEditor :model-value="block.items || []" label="Item"
-          @update:model-value="(v) => update('items', v)" />
+        <ArrayStringEditor
+          :model-value="block.items || []"
+          label="Item"
+          @update:model-value="(v) => update('items', v)"
+        />
       </template>
 
       <!-- TABLE -->
       <template v-else-if="block.type === 'table'">
         <div class="field-label">Header Kolom (pisahkan dengan koma)</div>
-        <q-input :model-value="(block.headers || []).join(', ')" outlined dense hint="contoh: No, Nama, Keterangan"
-          @update:model-value="(v) => update('headers', v.split(',').map((s) => s.trim()))" class="q-mb-md" />
+        <q-input
+          :model-value="(block.headers || []).join(', ')"
+          outlined
+          dense
+          hint="contoh: No, Nama, Keterangan"
+          @update:model-value="
+            (v) =>
+              update(
+                'headers',
+                v.split(',').map((s) => s.trim()),
+              )
+          "
+          class="q-mb-md"
+        />
 
         <div class="field-label">Baris Data (pisahkan sel dengan <code>|</code>)</div>
-        <q-input :model-value="rowsToText(block.rows)" outlined autogrow type="textarea"
+        <q-input
+          :model-value="rowsToText(block.rows)"
+          outlined
+          autogrow
+          type="textarea"
           hint="contoh: 1 | Soekarno | Presiden pertama"
           :input-style="{ fontFamily: 'IBM Plex Mono, monospace', fontSize: '0.82rem' }"
-          @update:model-value="(v) => update('rows', textToRows(v))" />
+          @update:model-value="(v) => update('rows', textToRows(v))"
+        />
       </template>
 
       <!-- DIVIDER -->
@@ -215,8 +421,13 @@
     </Transition>
 
     <!-- ══════ MEDIA PICKER ══════ -->
-    <MediaPickerDialog v-if="content" v-model="pickerOpen" :content="content" :type="pickerType"
-      @select="onPickMedia" />
+    <MediaPickerDialog
+      v-if="content"
+      v-model="pickerOpen"
+      :content="content"
+      :type="pickerType"
+      @select="onPickMedia"
+    />
   </div>
 </template>
 
@@ -506,11 +717,13 @@ const videoConverted = computed(() => {
 <style scoped>
 .block-editor {
   position: relative;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   background: #fff;
   margin-bottom: 8px;
-  transition: box-shadow 0.15s, border-color 0.15s;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
 }
 
 .block-editor:hover {
@@ -518,7 +731,7 @@ const videoConverted = computed(() => {
 }
 
 .block-editor--drop-active {
-  border-color: var(--gold-500, #C9A227);
+  border-color: var(--gold-500, #c9a227);
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
 }
 
@@ -527,15 +740,15 @@ const videoConverted = computed(() => {
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  background: var(--paper, #F4F6F8);
-  border-bottom: 1px solid var(--border, #D8DEE5);
+  background: var(--paper, #f4f6f8);
+  border-bottom: 1px solid var(--border, #d8dee5);
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
 }
 
 .be-handle {
   cursor: grab;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   display: flex;
   align-items: center;
   padding: 2px;
@@ -553,11 +766,11 @@ const videoConverted = computed(() => {
   gap: 6px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--navy-700, #16324F);
+  color: var(--navy-700, #16324f);
   background: #fff;
   padding: 3px 10px;
   border-radius: 12px;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
 }
 
 .be-actions {
@@ -575,14 +788,14 @@ const videoConverted = computed(() => {
   position: absolute;
   inset: 0;
   background: rgba(201, 162, 39, 0.12);
-  border: 2px dashed var(--gold-500, #C9A227);
+  border: 2px dashed var(--gold-500, #c9a227);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   font-weight: 600;
   font-size: 0.85rem;
   pointer-events: none;
@@ -620,9 +833,9 @@ const videoConverted = computed(() => {
 .image-preview {
   margin-top: 10px;
   padding: 10px;
-  border: 1px dashed var(--border, #D8DEE5);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 4px;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   text-align: center;
 }
 
@@ -633,13 +846,13 @@ const videoConverted = computed(() => {
 }
 
 .preview-error {
-  color: var(--red-500, #A6403F);
+  color: var(--red-500, #a6403f);
   font-size: 0.8rem;
   margin-top: 6px;
 }
 
 .preview-warning {
-  color: #8A6A14;
+  color: #8a6a14;
   font-size: 0.75rem;
   margin-top: 8px;
 }
@@ -660,11 +873,11 @@ const videoConverted = computed(() => {
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 6px;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
 }
 
 .field-label code {
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   padding: 1px 5px;
   border-radius: 3px;
   font-size: 0.75rem;
@@ -673,8 +886,8 @@ const videoConverted = computed(() => {
 .hint-box {
   margin-top: 8px;
   padding: 8px 12px;
-  background: #EAF2FA;
-  border-left: 3px solid #4A90D9;
+  background: #eaf2fa;
+  border-left: 3px solid #4a90d9;
   border-radius: 4px;
   font-size: 0.78rem;
   line-height: 1.5;
@@ -690,15 +903,15 @@ const videoConverted = computed(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-size: 0.82rem;
   font-style: italic;
 }
 
 .fallback-warn {
-  color: var(--red-500, #A6403F);
+  color: var(--red-500, #a6403f);
   padding: 8px;
-  background: var(--red-100, #F1DCDB);
+  background: var(--red-100, #f1dcdb);
   border-radius: 4px;
   font-size: 0.85rem;
 }
@@ -709,11 +922,11 @@ const videoConverted = computed(() => {
   align-items: flex-start;
   margin-top: 6px;
   padding: 8px 10px;
-  background: #FFF4D6;
-  border-left: 3px solid #F2C037;
+  background: #fff4d6;
+  border-left: 3px solid #f2c037;
   border-radius: 3px;
   font-size: 0.78rem;
-  color: #8A6A14;
+  color: #8a6a14;
   line-height: 1.5;
 }
 
@@ -723,6 +936,6 @@ const videoConverted = computed(() => {
 }
 
 .src-warning-msg {
-  color: #8A6A14;
+  color: #8a6a14;
 }
 </style>

@@ -2,8 +2,16 @@
   <div class="module-sidebar">
     <div class="sidebar-head">
       <span class="mono-tag">MODUL</span>
-      <q-btn flat dense round size="sm" icon="add" color="primary"
-        @click="$emit('add-module')" aria-label="Tambah modul">
+      <q-btn
+        flat
+        dense
+        round
+        size="sm"
+        icon="add"
+        color="primary"
+        @click="$emit('add-module')"
+        aria-label="Tambah modul"
+      >
         <q-tooltip>Tambah modul baru</q-tooltip>
       </q-btn>
     </div>
@@ -54,8 +62,16 @@
         </q-item-section>
 
         <q-item-section side @click.stop>
-          <q-btn flat dense round size="sm" icon="delete" color="negative"
-            @click="$emit('delete', i)" aria-label="Hapus modul">
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="delete"
+            color="negative"
+            @click="$emit('delete', i)"
+            aria-label="Hapus modul"
+          >
             <q-tooltip>Hapus modul</q-tooltip>
           </q-btn>
         </q-item-section>
@@ -78,7 +94,9 @@ const emit = defineEmits(['select', 'add-module', 'delete', 'reorder'])
 const localModules = ref([...props.modules])
 watch(
   () => props.modules,
-  (val) => { localModules.value = [...val] },
+  (val) => {
+    localModules.value = [...val]
+  },
 )
 
 // ══════ Drag end → emit reorder ══════
@@ -92,7 +110,7 @@ function onDragEnd(evt) {
 <style scoped>
 .module-sidebar {
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   overflow: hidden;
   height: fit-content;
@@ -102,14 +120,14 @@ function onDragEnd(evt) {
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--border, #D8DEE5);
-  background: var(--paper, #F4F6F8);
+  border-bottom: 1px solid var(--border, #d8dee5);
+  background: var(--paper, #f4f6f8);
 }
 .mono-tag {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 /* ─── Item modul ─── */
@@ -131,7 +149,7 @@ function onDragEnd(evt) {
   gap: 4px;
   padding: 4px 6px;
   border-radius: 3px;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 .module-drag-handle:active .handle-inner {
   background: rgba(0, 0, 0, 0.05);
@@ -161,22 +179,24 @@ function onDragEnd(evt) {
 
 /* ─── Active state ─── */
 .sidebar-item--active {
-  background: var(--gold-100, #F3E7C4);
+  background: var(--gold-100, #f3e7c4);
 }
-.sidebar-item--active .mod-title { color: #8A6A14; }
+.sidebar-item--active .mod-title {
+  color: #8a6a14;
+}
 
 /* ─── Empty ─── */
 .sidebar-empty {
   padding: 20px 12px;
   text-align: center;
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 /* ══════ Drag state classes ══════ */
 .module-ghost {
   opacity: 0.4;
-  background: var(--gold-100, #F3E7C4);
+  background: var(--gold-100, #f3e7c4);
 }
 .module-drag {
   opacity: 1;

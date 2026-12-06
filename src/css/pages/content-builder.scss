@@ -1,0 +1,267 @@
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.builder-page {
+  background: var(--paper, #f4f6f8);
+  min-height: 100vh;
+}
+
+.builder-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+.builder-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.mono-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-500, #5b6b7c);
+}
+
+.builder-version {
+  opacity: 0.7;
+}
+
+.builder-title {
+  font-size: 1.6rem;
+  margin: 0 0 6px;
+  color: var(--navy-900, #0b1f33);
+}
+
+.builder-subtitle {
+  color: var(--ink-500, #5b6b7c);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.builder-tabs {
+  background: #fff;
+  border: 1px solid var(--border, #d8dee5);
+  border-radius: 6px;
+}
+
+/* Form editor layout */
+.form-editor {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.editor-sidebar {
+  position: sticky;
+  top: 16px;
+}
+
+.editor-panel {
+  min-width: 0;
+}
+
+.editor-card {
+  padding: 16px;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed var(--border, #d8dee5);
+  border-radius: 8px;
+}
+
+.empty-state p {
+  color: var(--ink-500, #5b6b7c);
+  margin: 12px 0;
+}
+
+/* JSON preview */
+.json-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Format hint */
+.format-hint {
+  background: #fff;
+  border: 1px solid var(--border, #d8dee5);
+  border-radius: 6px;
+}
+
+.format-pre {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  padding: 12px 16px;
+  margin: 0;
+  color: var(--ink-900, #1b2733);
+}
+
+/* Validation */
+.validate-actions {
+  margin-bottom: 14px;
+}
+
+.validate-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--ink-500, #5b6b7c);
+  background: #fff;
+  border: 1px dashed var(--border, #d8dee5);
+  border-radius: 6px;
+}
+
+.validate-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.validate-row--info {
+  background: #e8f7ee;
+  color: #15663a;
+}
+
+.validate-row--error {
+  background: var(--red-100, #f1dcdb);
+  color: var(--red-500, #a6403f);
+}
+
+.validate-row--warning {
+  background: #fff4d6;
+  color: #8a6a14;
+}
+
+/* Buttons */
+.btn-primary-tech {
+  background: var(--gold-500, #c9a227);
+  color: var(--navy-900, #0b1f33);
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.btn-ghost-tech {
+  color: var(--navy-700, #16324f);
+  border: 1px solid var(--border, #d8dee5);
+  border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .form-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-sidebar {
+    position: static;
+  }
+}
+
+.syntax-help {
+  background: #fff;
+  border: 1px solid var(--border, #d8dee5);
+  border-radius: 6px;
+}
+
+.syntax-content {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.syntax-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.syntax-row code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  background: var(--paper, #f4f6f8);
+  padding: 2px 8px;
+  border-radius: 3px;
+  color: var(--red-500, #a6403f);
+  border: 1px solid var(--border, #d8dee5);
+}
+
+.syntax-section {
+  margin-bottom: 14px;
+}
+
+.syntax-section:last-child {
+  margin-bottom: 0;
+}
+
+.syntax-row .ok {
+  color: #15663a;
+  font-weight: 600;
+}
+
+.syntax-row .no {
+  color: #a6403f;
+  font-weight: 600;
+}
+
+.syntax-row .warn {
+  color: #8a6a14;
+  font-weight: 600;
+}
+
+/* ... style existing tetap ... */
+
+/* ══════════ SUBJECT PICKER ══════════ */
+.subject-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subject-picker-label {
+  font-size: 0.78rem;
+  color: var(--ink-500, #5b6b7c);
+  font-weight: 600;
+}
+
+.subject-dropdown {
+  color: var(--navy-700, #16324f);
+  border-color: var(--border, #d8dee5);
+}
+
+.subject-item--active {
+  background: var(--gold-100, #f3e7c4);
+}
+
+.builder-title-subject {
+  font-size: 0.9rem;
+  color: var(--ink-500, #5b6b7c);
+  font-weight: 400;
+  margin-left: 4px;
+}

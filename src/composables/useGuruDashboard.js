@@ -46,9 +46,7 @@ export function useGuruDashboard(state, subjectIdRef) {
         }
       }
 
-      const passed = modules.value.filter(
-        (m) => subjectModules[m.id]?.passed
-      ).length
+      const passed = modules.value.filter((m) => subjectModules[m.id]?.passed).length
 
       const postScores = modules.value
         .map((m) => subjectModules[m.id]?.postTestBestScore)
@@ -81,7 +79,7 @@ export function useGuruDashboard(state, subjectIdRef) {
         lastImportedAt: s.lastImportedAt,
         hasAnyProgress: Object.keys(subjectModules).length > 0,
       }
-    })
+    }),
   )
 
   // ═══ Stats global kelas — untuk subject aktif ═══
@@ -93,13 +91,9 @@ export function useGuruDashboard(state, subjectIdRef) {
     }
     const withProgress = list.filter((s) => s.hasAnyProgress)
     const avg = withProgress.length
-      ? Math.round(
-          withProgress.reduce((sum, x) => sum + x.avgPostScore, 0) / withProgress.length
-        )
+      ? Math.round(withProgress.reduce((sum, x) => sum + x.avgPostScore, 0) / withProgress.length)
       : 0
-    const passedAll = list.filter(
-      (s) => s.totalModules > 0 && s.passed === s.totalModules
-    ).length
+    const passedAll = list.filter((s) => s.totalModules > 0 && s.passed === s.totalModules).length
     const finalDone = list.filter((s) => s.finalCompleted).length
     const finalScores = list.map((s) => s.finalScore).filter((n) => n > 0)
     const avgFinal = finalScores.length
@@ -119,15 +113,11 @@ export function useGuruDashboard(state, subjectIdRef) {
   const moduleCompletion = computed(() =>
     modules.value.map((m) => {
       const total = studentSummaries.value.length
-      const passed = studentSummaries.value.filter(
-        (s) => s.allModulesProgress[m.id]?.passed
-      ).length
+      const passed = studentSummaries.value.filter((s) => s.allModulesProgress[m.id]?.passed).length
       const scores = studentSummaries.value
         .map((s) => s.allModulesProgress[m.id]?.postTestBestScore)
         .filter((n) => typeof n === 'number' && n > 0)
-      const avg = scores.length
-        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-        : 0
+      const avg = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0
       return {
         moduleId: m.id,
         label: m.judulShort || `Modul ${m.urutan}`,
@@ -137,7 +127,7 @@ export function useGuruDashboard(state, subjectIdRef) {
         percent: total ? Math.round((passed / total) * 100) : 0,
         avgPostScore: avg,
       }
-    })
+    }),
   )
 
   // ═══ Histogram distribusi rata-rata skor ═══
@@ -151,9 +141,7 @@ export function useGuruDashboard(state, subjectIdRef) {
     ]
     for (const s of studentSummaries.value) {
       if (!s.hasAnyProgress || !s.avgPostScore) continue
-      const b = buckets.find(
-        (bk) => s.avgPostScore >= bk.min && s.avgPostScore <= bk.max
-      )
+      const b = buckets.find((bk) => s.avgPostScore >= bk.min && s.avgPostScore <= bk.max)
       if (b) b.count++
     }
     const max = Math.max(1, ...buckets.map((b) => b.count))
@@ -165,7 +153,7 @@ export function useGuruDashboard(state, subjectIdRef) {
     [...studentSummaries.value]
       .filter((s) => s.hasAnyProgress && s.avgPostScore > 0 && s.avgPostScore < 70)
       .sort((a, b) => a.avgPostScore - b.avgPostScore)
-      .slice(0, 10)
+      .slice(0, 10),
   )
 
   // ═══ Modul tersulit ═══
@@ -173,7 +161,7 @@ export function useGuruDashboard(state, subjectIdRef) {
     [...moduleCompletion.value]
       .filter((m) => m.total > 0 && m.avgPostScore > 0)
       .sort((a, b) => a.avgPostScore - b.avgPostScore)
-      .slice(0, 3)
+      .slice(0, 3),
   )
 
   return {

@@ -1,7 +1,12 @@
 <template>
   <div class="stepper" role="list">
-    <div v-for="(step, i) in steps" :key="step.key" class="stepper__item"
-      :class="[`stepper__item--${step.status}`, { 'stepper__item--last': i === steps.length - 1 }]" role="listitem">
+    <div
+      v-for="(step, i) in steps"
+      :key="step.key"
+      class="stepper__item"
+      :class="[`stepper__item--${step.status}`, { 'stepper__item--last': i === steps.length - 1 }]"
+      role="listitem"
+    >
       <div class="stepper__node">
         <q-icon v-if="step.status === 'done'" name="check" size="16px" />
         <q-icon v-else-if="step.status === 'locked'" name="lock" size="14px" />
@@ -48,7 +53,7 @@ defineProps({
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid var(--border);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;

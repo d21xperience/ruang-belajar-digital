@@ -1,4 +1,40 @@
 /* ═════════════════════════════════════════════════════════════
+   GLOBAL VARIABLES & UTILITIES
+   ═════════════════════════════════════════════════════════════ */
+:root {
+  --navy-900: #0b1f33;
+  --navy-700: #16324f;
+  --gold-500: #c9a227;
+  --gold-100: #f3e7c4;
+  --red-500: #a6403f;
+  --red-100: #f1dcdb;
+  --paper: #f4f6f8;
+  --ink-900: #1b2733;
+  --ink-500: #5b6b7c;
+  --border: #d8dee5;
+}
+
+.mono-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+
+.btn-primary-tech {
+  background: var(--gold-500);
+  color: var(--navy-900);
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.btn-ghost-tech {
+  color: var(--navy-700);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ═════════════════════════════════════════════════════════════
    PRINT MODE
    ═════════════════════════════════════════════════════════════ */
 @media print {
@@ -7,10 +43,11 @@
     margin: 12mm 10mm;
   }
 
-  html, body {
+  html,
+  body {
     margin: 0 !important;
     padding: 0 !important;
-    background: #FFFFFF !important;
+    background: #ffffff !important;
     overflow: visible !important;
     height: auto !important;
     width: auto !important;
@@ -39,8 +76,8 @@
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
-    background: #FFFFFF !important;
-    color: #1B2733 !important;
+    background: #ffffff !important;
+    color: #1b2733 !important;
     font-size: 11pt !important;
     line-height: 1.6 !important;
     box-shadow: none !important;

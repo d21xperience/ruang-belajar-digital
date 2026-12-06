@@ -1,10 +1,5 @@
 <template>
-  <component
-    :is="tag"
-    ref="rootRef"
-    class="rich-text"
-    :class="customClass"
-  />
+  <component :is="tag" ref="rootRef" class="rich-text" :class="customClass" />
 </template>
 
 <script setup>
@@ -44,46 +39,46 @@ watch(() => props.text, renderContent)
 
 .rich-text :deep(strong) {
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .rich-text :deep(em) {
   font-style: italic;
-  color: var(--navy-700, #16324F);
+  color: var(--navy-700, #16324f);
 }
 
 .rich-text :deep(u) {
   text-decoration: underline;
-  text-decoration-color: var(--gold-500, #C9A227);
+  text-decoration-color: var(--gold-500, #c9a227);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
 .rich-text :deep(s) {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   text-decoration: line-through;
 }
 
 .rich-text :deep(code) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.88em;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   padding: 2px 6px;
   border-radius: 3px;
-  color: var(--red-500, #A6403F);
-  border: 1px solid var(--border, #D8DEE5);
+  color: var(--red-500, #a6403f);
+  border: 1px solid var(--border, #d8dee5);
 }
 
 .rich-text :deep(a) {
-  color: var(--navy-700, #16324F);
+  color: var(--navy-700, #16324f);
   text-decoration: underline;
-  text-decoration-color: var(--gold-500, #C9A227);
+  text-decoration-color: var(--gold-500, #c9a227);
   text-decoration-thickness: 2px;
   text-underline-offset: 2px;
 }
 
 .rich-text :deep(a:hover) {
-  color: var(--gold-500, #C9A227);
+  color: var(--gold-500, #c9a227);
 }
 
 /* ═══ KaTeX inline — bisa di-scroll horizontal jika panjang ═══ */
@@ -107,10 +102,10 @@ watch(() => props.text, renderContent)
 
 /* ═══ Rumus gagal → tampil merah, tidak crash ═══ */
 .rich-text :deep(.katex-error) {
-  color: var(--red-500, #A6403F);
+  color: var(--red-500, #a6403f);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.85em;
-  background: var(--red-100, #F1DCDB);
+  background: var(--red-100, #f1dcdb);
   padding: 1px 5px;
   border-radius: 3px;
 }

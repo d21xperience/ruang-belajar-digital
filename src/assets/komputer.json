@@ -76,15 +76,7 @@
             "Siklus IPO: Input → Process → Output (diperluas menjadi IPOS dengan Storage)",
             "CPU adalah pusat pengolahan data komputer"
           ],
-          "kataKunci": [
-            "Komputer",
-            "Hardware",
-            "Software",
-            "Brainware",
-            "IPO",
-            "IPOS",
-            "CPU"
-          ]
+          "kataKunci": ["Komputer", "Hardware", "Software", "Brainware", "IPO", "IPOS", "CPU"]
         },
         {
           "id": "lesson-komputer-01-02",
@@ -216,12 +208,7 @@
             },
             {
               "type": "table",
-              "headers": [
-                "Topologi",
-                "Karakteristik",
-                "Kelebihan",
-                "Kekurangan"
-              ],
+              "headers": ["Topologi", "Karakteristik", "Kelebihan", "Kekurangan"],
               "rows": [
                 [
                   "Star",
@@ -507,11 +494,7 @@
           }
         ]
       },
-      "finalQuestionIds": [
-        "q-f-komputer-001",
-        "q-f-komputer-002",
-        "q-f-komputer-003"
-      ]
+      "finalQuestionIds": ["q-f-komputer-001", "q-f-komputer-002", "q-f-komputer-003"]
     }
   ],
   "finalTest": null

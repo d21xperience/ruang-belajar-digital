@@ -8,7 +8,7 @@
         <q-icon name="lock" size="48px" color="negative" />
         <h2 class="locked-title">Final Test Belum Terbuka</h2>
         <p class="locked-desc">
-          Selesaikan seluruh 5 modul dengan nilai ≥ KKM {{ passingScore }} untuk membuka Final Test.
+          Selesaikan seluruh modul di bab ini dengan nilai ≥ KKM {{ passingScore }} untuk membuka Final Test.
         </p>
         <q-btn class="btn-primary-tech" unelevated label="Kembali ke Beranda" icon="home" @click="$router.push('/')" />
       </q-card>
@@ -19,8 +19,7 @@
           <div class="mono-tag">EVALUASI AKHIR</div>
           <h1 class="intro-title">Final Test</h1>
           <p class="intro-desc">
-            Final Test terdiri dari <b>{{ totalQuestions }} soal</b> yang mencakup seluruh materi
-            dari lima modul. KKM kelulusan: <b>{{ passingScore }}</b>.
+            Final Test terdiri dari <b>{{ totalQuestions }} soal</b> yang mencakup seluruh materi di bab ini. KKM kelulusan: <b>{{ passingScore }}</b>.
           </p>
           <ul class="intro-list">
             <li>Urutan soal dan pilihan jawaban diacak.</li>
@@ -44,20 +43,17 @@
           <button v-for="(q, i) in questions" :key="q.id" type="button" class="quiz-dot" :class="{
             'quiz-dot--current': i === currentIndex,
             'quiz-dot--answered': answers[q.id] !== undefined,
-          }" @click="goto(i)">{{ i + 1 }}</button>
+          }" @click="goto(i)">
+            {{ i + 1 }}
+          </button>
         </div>
 
-        <QuizQuestion v-if="currentQuestion" :question="currentQuestion" :index="currentIndex" :total="totalQuestions"
-          :selected-option-id="answers[currentQuestion.id] || null"
-          @select="(optId) => selectAnswer(currentQuestion.id, optId)" />
+        <QuizQuestion v-if="currentQuestion" :question="currentQuestion" :index="currentIndex" :total="totalQuestions" :selected-option-id="answers[currentQuestion.id] || null" @select="(optId) => selectAnswer(currentQuestion.id, optId)" />
 
         <div class="quiz-nav">
-          <q-btn class="btn-ghost-tech" outline label="Sebelumnya" icon="chevron_left" :disable="currentIndex === 0"
-            @click="prev" />
-          <q-btn v-if="currentIndex < totalQuestions - 1" class="btn-primary-tech" unelevated label="Berikutnya"
-            icon-right="chevron_right" @click="next" />
-          <q-btn v-else class="btn-primary-tech" unelevated label="Kumpulkan" icon-right="send"
-            @click="confirmSubmit" />
+          <q-btn class="btn-ghost-tech" outline label="Sebelumnya" icon="chevron_left" :disable="currentIndex === 0" @click="prev" />
+          <q-btn v-if="currentIndex < totalQuestions - 1" class="btn-primary-tech" unelevated label="Berikutnya" icon-right="chevron_right" @click="next" />
+          <q-btn v-else class="btn-primary-tech" unelevated label="Kumpulkan" icon-right="send" @click="confirmSubmit" />
         </div>
       </template>
 
@@ -75,7 +71,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
 import contentRepo from '../repositories/contentRepository'
 import LEARNING_CONFIG from '../config/learning.js'
@@ -85,29 +82,28 @@ import QuizQuestion from '../components/QuizQuestion.vue'
 import QuizResult from '../components/QuizResult.vue'
 
 const $q = useQuasar()
-const passingScore = contentRepo.getFinalTestMeta()?.passingScore ?? LEARNING_CONFIG.passingScore
+const route = useRoute()
 
-const { finalTestUnlocked, recordFinalTest } = useLearningProgress()
-const unlocked = finalTestUnlocked
+const chapterId = computed(() => route.query.chapter || 'bab-1')
+const subjectId = computed(() => contentRepo.getActiveSubjectId()) // Asumsi subject aktif
 
-const stage = ref('intro') // 'intro' | 'quiz' | 'result'
+const passingScore = computed(() => contentRepo.getFinalTestMetaByChapter(subjectId.value, chapterId.value)?.passingScore ?? LEARNING_CONFIG.passingScore)
+
+const { isChapterFinalTestUnlocked, recordFinalTest } = useLearningProgress()
+const unlocked = computed(() => isChapterFinalTestUnlocked(chapterId.value))
+
+const stage = ref('intro')
 const lastResult = ref(null)
 
 const quiz = useQuiz({
-  getQuestions: () => contentRepo.getFinalTestQuestions(),
+  getQuestions: () => contentRepo.getFinalTestQuestionsByChapter(subjectId.value, chapterId.value),
   shuffleQuestions: true,
   shuffleOptions: true,
 })
-const {
-  questions, answers, currentIndex, currentQuestion, totalQuestions,
-  answeredCount, unansweredCount, selectAnswer, next, prev, goto,
-  prepare, submit,
-} = quiz
 
-function startQuiz() {
-  prepare()
-  stage.value = 'quiz'
-}
+const { questions, answers, currentIndex, currentQuestion, totalQuestions, answeredCount, unansweredCount, selectAnswer, next, prev, goto, prepare, submit } = quiz
+
+function startQuiz() { prepare(); stage.value = 'quiz' }
 
 function confirmSubmit() {
   if (unansweredCount.value > 0) {
@@ -123,132 +119,13 @@ function confirmSubmit() {
 }
 
 function doSubmit() {
-  const result = submit(passingScore)
-  recordFinalTest(result.score)
+  const result = submit(passingScore.value)
+  recordFinalTest(chapterId.value, result.score)
   lastResult.value = result
   stage.value = 'result'
 }
 
-function restart() {
-  prepare()
-  stage.value = 'quiz'
-}
+function restart() { prepare(); stage.value = 'quiz' }
 </script>
 
-<style scoped>
-.final-page {
-  background: var(--paper, #F4F6F8);
-  min-height: 100vh;
-}
-
-.final-wrap {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 24px;
-}
-
-.mono-tag {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
-}
-
-.btn-primary-tech {
-  background: var(--gold-500, #C9A227);
-  color: var(--navy-900, #0B1F33);
-  font-weight: 600;
-  border-radius: 4px;
-}
-
-.btn-ghost-tech {
-  color: var(--navy-700, #16324F);
-  border: 1px solid var(--border, #D8DEE5);
-  border-radius: 4px;
-}
-
-.locked-card,
-.intro-card {
-  padding: 32px;
-  text-align: center;
-  border-radius: 8px;
-}
-
-.locked-title {
-  font-size: 1.4rem;
-  margin: 12px 0 8px;
-  color: var(--navy-900, #0B1F33);
-}
-
-.locked-desc {
-  color: var(--ink-500, #5B6B7C);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.intro-title {
-  font-size: 1.8rem;
-  margin: 8px 0 12px;
-  color: var(--navy-900, #0B1F33);
-}
-
-.intro-desc {
-  line-height: 1.7;
-  color: var(--ink-900, #1B2733);
-}
-
-.intro-list {
-  text-align: left;
-  margin: 16px auto;
-  max-width: 46ch;
-  color: var(--ink-500, #5B6B7C);
-  line-height: 1.7;
-}
-
-.intro-actions {
-  margin-top: 20px;
-}
-
-.quiz-head {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.dot-nav {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.quiz-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  border: 1px solid var(--border, #D8DEE5);
-  background: #fff;
-  color: var(--ink-500, #5B6B7C);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  cursor: pointer;
-}
-
-.quiz-dot--answered {
-  background: var(--gold-100, #F3E7C4);
-  border-color: var(--gold-500, #C9A227);
-}
-
-.quiz-dot--current {
-  border-color: var(--navy-700, #16324F);
-  box-shadow: 0 0 0 2px rgba(22, 50, 79, 0.15);
-}
-
-.quiz-nav {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border, #D8DEE5);
-}
-</style>
+<style scoped src="../css/pages/final-test.scss"></style>

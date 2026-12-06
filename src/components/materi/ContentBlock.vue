@@ -3,12 +3,27 @@
   <RichText v-if="block.type === 'paragraph'" tag="p" class="cb-paragraph" :text="block.text" />
 
   <!-- HEADING -->
-  <RichText v-else-if="block.type === 'heading'" :tag="`h${block.level || 3}`" class="cb-heading" :text="block.text" />
+  <RichText
+    v-else-if="block.type === 'heading'"
+    :tag="`h${block.level || 3}`"
+    class="cb-heading"
+    :text="block.text"
+  />
 
   <!-- IMAGE -->
-  <figure v-else-if="block.type === 'image'" class="cb-image" :class="`cb-image--${block.width || 'full'}`">
-    <img :src="imageUrl" :alt="block.alt || block.caption || 'Ilustrasi materi'" loading="lazy"
-      referrerpolicy="no-referrer" crossorigin="anonymous" @error="onImageError" />
+  <figure
+    v-else-if="block.type === 'image'"
+    class="cb-image"
+    :class="`cb-image--${block.width || 'full'}`"
+  >
+    <img
+      :src="imageUrl"
+      :alt="block.alt || block.caption || 'Ilustrasi materi'"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      crossorigin="anonymous"
+      @error="onImageError"
+    />
     <div v-if="imageWarning" class="cb-warning">
       <q-icon name="warning" size="14px" />
       {{ imageWarning }}
@@ -17,17 +32,39 @@
     <div v-if="imageError" class="cb-error">
       <div class="cb-error-title">Gambar gagal dimuat.</div>
       <div v-if="imageWarning" class="cb-error-hint">{{ imageWarning }}</div>
-      <q-btn flat dense size="sm" icon="open_in_new" label="Buka URL di tab baru" :href="block.src" target="_blank"
-        rel="noopener" class="q-mt-sm" />
+      <q-btn
+        flat
+        dense
+        size="sm"
+        icon="open_in_new"
+        label="Buka URL di tab baru"
+        :href="block.src"
+        target="_blank"
+        rel="noopener"
+        class="q-mt-sm"
+      />
     </div>
   </figure>
 
   <!-- VIDEO -->
   <figure v-else-if="block.type === 'video'" class="cb-video">
     <div class="cb-video-frame">
-      <iframe v-if="isYouTube" :src="videoUrl" :title="block.caption || 'Video materi'" frameborder="0" loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen />
+      <iframe
+        v-if="isYouTube"
+        :src="videoUrl"
+        :title="block.caption || 'Video materi'"
+        frameborder="0"
+        loading="lazy"
+        allow="
+          accelerometer;
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          gyroscope;
+          picture-in-picture;
+        "
+        allowfullscreen
+      />
       <video v-else :src="videoUrl" :poster="block.poster" controls preload="metadata" />
       <div v-if="videoWarning" class="cb-warning">
         <q-icon name="warning" size="14px" />
@@ -45,7 +82,11 @@
   </figure>
 
   <!-- CALLOUT -->
-  <div v-else-if="block.type === 'callout'" class="cb-callout" :class="`cb-callout--${block.variant || 'info'}`">
+  <div
+    v-else-if="block.type === 'callout'"
+    class="cb-callout"
+    :class="`cb-callout--${block.variant || 'info'}`"
+  >
     <RichText v-if="block.title" tag="div" class="cb-callout-title" :text="block.title" />
     <RichText tag="p" class="cb-callout-text" :text="block.text" />
   </div>
@@ -53,7 +94,12 @@
   <!-- QUOTE -->
   <blockquote v-else-if="block.type === 'quote'" class="cb-quote">
     <RichText tag="p" class="cb-quote-text" :text="block.text" />
-    <RichText v-if="block.author" tag="footer" class="cb-quote-author" :text="`— ${block.author}`" />
+    <RichText
+      v-if="block.author"
+      tag="footer"
+      class="cb-quote-author"
+      :text="`— ${block.author}`"
+    />
   </blockquote>
 
   <!-- LIST -->
@@ -97,7 +143,9 @@ const props = defineProps({
 })
 
 const imageError = ref(false)
-function onImageError() { imageError.value = true }
+function onImageError() {
+  imageError.value = true
+}
 
 // ═══ Normalisasi URL gambar ═══
 const imageUrl = computed(() => {
@@ -127,18 +175,18 @@ const isYouTube = computed(() => {
 .cb-paragraph {
   font-size: 1rem;
   line-height: 1.75;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
   margin: 0 0 14px;
   max-width: 68ch;
 }
 
 .cb-paragraph--fallback {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
 }
 
 .cb-heading {
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   margin: 20px 0 10px;
   line-height: 1.3;
 }
@@ -161,7 +209,7 @@ h4.cb-heading {
   max-width: 100%;
   height: auto;
   border-radius: 6px;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
 }
 
 .cb-image--small img {
@@ -178,16 +226,16 @@ h4.cb-heading {
 
 .cb-image figcaption {
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
   margin-top: 6px;
 }
 
 .cb-error {
   font-size: 0.8rem;
-  color: var(--red-500, #A6403F);
+  color: var(--red-500, #a6403f);
   padding: 10px;
-  background: var(--red-100, #F1DCDB);
+  background: var(--red-100, #f1dcdb);
   border-radius: 4px;
   margin-top: 8px;
 }
@@ -215,7 +263,7 @@ h4.cb-heading {
 
 .cb-video figcaption {
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
   margin-top: 6px;
   text-align: center;
@@ -225,15 +273,15 @@ h4.cb-heading {
 .cb-audio {
   margin: 20px 0;
   padding: 14px 16px;
-  background: var(--paper, #F4F6F8);
-  border-left: 3px solid var(--gold-500, #C9A227);
+  background: var(--paper, #f4f6f8);
+  border-left: 3px solid var(--gold-500, #c9a227);
   border-radius: 4px;
 }
 
 .cb-audio-label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
-  color: var(--gold-500, #C9A227);
+  color: var(--gold-500, #c9a227);
   margin-bottom: 8px;
 }
 
@@ -243,7 +291,7 @@ h4.cb-heading {
 
 .cb-audio figcaption {
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   margin-top: 6px;
 }
 
@@ -256,24 +304,24 @@ h4.cb-heading {
 }
 
 .cb-callout--info {
-  background: #EAF2FA;
-  border-color: #4A90D9;
+  background: #eaf2fa;
+  border-color: #4a90d9;
 }
 
 .cb-callout--warning {
-  background: #FFF7E6;
-  border-color: #F2C037;
+  background: #fff7e6;
+  border-color: #f2c037;
 }
 
 .cb-callout--success {
-  background: #E8F7EE;
+  background: #e8f7ee;
   border-color: #21ba45;
 }
 
 .cb-callout-title {
   font-weight: 700;
   margin-bottom: 6px;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .cb-callout-text {
@@ -285,8 +333,8 @@ h4.cb-heading {
 .cb-quote {
   margin: 20px 0;
   padding: 16px 20px;
-  background: var(--paper, #F4F6F8);
-  border-left: 4px solid var(--gold-500, #C9A227);
+  background: var(--paper, #f4f6f8);
+  border-left: 4px solid var(--gold-500, #c9a227);
   border-radius: 4px;
   font-style: italic;
 }
@@ -295,12 +343,12 @@ h4.cb-heading {
   margin: 0 0 8px;
   font-size: 1.05rem;
   line-height: 1.6;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .cb-quote-author {
   font-size: 0.85rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: normal;
 }
 
@@ -309,7 +357,7 @@ h4.cb-heading {
   margin: 12px 0 16px;
   padding-left: 24px;
   line-height: 1.75;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
   max-width: 68ch;
 }
 
@@ -321,7 +369,7 @@ h4.cb-heading {
 .cb-table-wrap {
   margin: 20px 0;
   overflow-x: auto;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -335,13 +383,13 @@ h4.cb-heading {
 .cb-table td {
   padding: 10px 12px;
   text-align: left;
-  border-bottom: 1px solid var(--border, #D8DEE5);
+  border-bottom: 1px solid var(--border, #d8dee5);
 }
 
 .cb-table th {
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .cb-table tr:last-child td {
@@ -351,7 +399,7 @@ h4.cb-heading {
 /* ═══ Divider ═══ */
 .cb-divider {
   border: 0;
-  border-top: 1px dashed var(--border, #D8DEE5);
+  border-top: 1px dashed var(--border, #d8dee5);
   margin: 24px 0;
 }
 
@@ -361,11 +409,11 @@ h4.cb-heading {
   align-items: flex-start;
   margin-top: 8px;
   padding: 8px 10px;
-  background: #FFF4D6;
-  border-left: 3px solid #F2C037;
+  background: #fff4d6;
+  border-left: 3px solid #f2c037;
   border-radius: 3px;
   font-size: 0.78rem;
-  color: #8A6A14;
+  color: #8a6a14;
   line-height: 1.5;
 }
 
@@ -376,7 +424,7 @@ h4.cb-heading {
 
 .cb-error-hint {
   font-size: 0.75rem;
-  color: #8A6A14;
+  color: #8a6a14;
   margin-bottom: 6px;
   line-height: 1.5;
 }

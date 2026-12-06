@@ -1,0 +1,1589 @@
+{
+  "babId": "bab-2",
+  "judul": "Membangun Budaya Taat Hukum",
+  "modules": [
+    {
+      "id": "module-07",
+      "urutan": 7,
+      "judul": "Konstitusi, HAM, Demokrasi, dan Sistem Pemerintahan Indonesia",
+      "judulShort": "Modul 7",
+      "deskripsi": "Materi konstitusi, UUD 1945, hak-kewajiban, HAM, Pancasila, demokrasi, otonomi daerah, kementerian, dan Trias Politica.",
+      "tujuanPembelajaran": [
+        "Menjelaskan pengertian konstitusi, konvensi, dan kedudukan UUD 1945.",
+        "Membedakan hak, kewajiban, HAM, dan hak warga negara.",
+        "Menerapkan nilai Pancasila dan Demokrasi Pancasila dalam kasus nyata.",
+        "Menganalisis sistem pemerintahan presidensial, kementerian, dan otonomi daerah.",
+        "Menjelaskan Trias Politica dan pembatasan kekuasaan."
+      ],
+      "passingScore": 80,
+      "sections": [
+        {
+          "id": "lesson-07-01",
+          "judul": "A. Konstitusi dan UUD 1945",
+          "konten": [
+            "**Konstitusi** adalah hukum dasar yang menjadi pegangan dalam penyelenggaraan negara. Kata konstitusi berasal dari bahasa Latin *constituere*. Dalam **bahasa Belanda** istilah yang lazim adalah **constitutie**, sedangkan **grondwet** berarti undang-undang dasar. Istilah *Verfassung* berasal dari bahasa Jerman. Karena itu, jika soal menanyakan istilah Belanda, jawaban konseptualnya adalah **constitutie**.",
+            "**Konstitusi dalam arti luas** = konstitusi tertulis + konstitusi tidak tertulis. **Konstitusi dalam arti sempit** = undang-undang dasar yang tertulis. **Konvensi** adalah aturan ketatanegaraan tidak tertulis yang tumbuh dari kebiasaan dan dijalankan berulang, misalnya **pidato presiden di depan sidang paripurna DPR setiap 16 Agustus** (sehari sebelum peringatan Proklamasi).",
+            "**Kedudukan UUD NRI Tahun 1945**: sebagai **hukum dasar** dan **hukum tertinggi**. Peraturan daerah (perda) tidak boleh bertentangan dengan UUD NRI 1945. Jika bertentangan, perda dapat dibatalkan melalui *judicial review*. **Landasan konstitusional** Indonesia yang sah dan dijunjung tinggi seluruh bangsa adalah **UUD 1945**.",
+            "**Fungsi konstitusi** antara lain: (1) mengatur lembaga-lembaga negara yang memegang kekuasaan; (2) mengatur pembagian kekuasaan negara; (3) mengatur dan menjamin hak-hak asasi warga negara; (4) membatasi kekuasaan agar tidak sewenang-wenang. Yang **bukan** fungsi konstitusi adalah sekadar *'menghadirkan keadilan'* — keadilan adalah tujuan, bukan fungsi teknis dokumen konstitusi.",
+            "**Struktur UUD 1945**: **Pembukaan** (4 alinea) + **pasal-pasal**. Istilah lama bagian pasal-pasal adalah **Batang Tubuh**. Pada versi pra-amandemen, UUD 1945 terdiri atas Pembukaan, Batang Tubuh, dan Penjelasan. Setelah amandemen 1999–2002, Penjelasan dihapus, sehingga struktur modern = Pembukaan + pasal-pasal.",
+            "**Dasar konstitusional UUD 1945** ditegaskan dalam **Pasal 1 Ayat (2)** UUD NRI 1945: *'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.'* Pasal 1 Ayat (1) menyebut bentuk negara kesatuan berbentuk republik; Pasal 1 Ayat (3) menyebut Indonesia adalah negara hukum."
+          ],
+          "poinPenting": [
+            "Konstitusi bahasa Belanda = constitutie; grondwet = UUD; Verfassung = istilah Jerman.",
+            "Konstitusi arti luas = tertulis + tidak tertulis.",
+            "Konvensi = aturan tidak tertulis; contoh: pidato presiden 16 Agustus.",
+            "UUD 1945 = hukum dasar dan hukum tertinggi.",
+            "Struktur: Pembukaan + pasal-pasal (istilah lama: Batang Tubuh).",
+            "Pasal 1 Ayat (2) UUD 1945 = dasar konstitusional UUD 1945."
+          ],
+          "kataKunci": [
+            "Konstitusi",
+            "Constitutie",
+            "Grondwet",
+            "Konvensi",
+            "UUD 1945",
+            "Hukum dasar",
+            "Hukum tertinggi",
+            "Batang Tubuh",
+            "Pasal 1 Ayat 2"
+          ]
+        },
+        {
+          "id": "lesson-07-02",
+          "judul": "B. Hak, Kewajiban, dan HAM",
+          "konten": [
+            "**Hak** adalah sesuatu yang secara mutlak menjadi milik kita dan penggunaannya bergantung kepada kita sendiri. **Kewajiban** adalah sesuatu yang harus dilaksanakan. **Hak warga negara** melekat pada status kewarganegaraan. **HAM** melekat pada manusia sejak lahir dan tidak dapat dicabut secara sewenang-wenang.",
+            "**Hak mendirikan partai politik** termasuk **hak atas kebebasan berserikat dan berkumpul**. Hak ini dimiliki warga negara; warga negara asing tidak boleh mendirikan parpol di Indonesia untuk memengaruhi kebijakan politik Indonesia. **Kemerdekaan memeluk agama dan kebebasan menyatakan pendapat** termasuk **hak pribadi**.",
+            "**Membela dan mempertahankan kedaulatan negara** dari serangan musuh adalah contoh **kewajiban** warga negara, bukan sekadar hak atau tanggung jawab. **Pengingkaran kewajiban** terjadi ketika warga negara tidak melaksanakan kewajiban yang seharusnya, misalnya siswa yang sering tidak masuk sekolah dan tawuran → **mengingkari kewajiban mengikuti pendidikan dasar**.",
+            "**Pelanggaran HAM** adalah perbuatan seseorang/kelompok/aparat negara, disengaja atau tidak, atau kelalaian yang secara hukum mengurangi, menghalangi, membatasi, atau mencabut HAM seseorang/kelompok yang dijamin UU, dan tidak memperoleh penyelesaian hukum yang adil. **Pengingkaran kewajiban** adalah tidak melaksanakan kewajiban. Keduanya berbeda.",
+            "**Kewajiban melindungi HAM** — memberikan jaminan perlindungan dan mencegah segala bentuk pelanggaran HAM — merupakan kewajiban utama **negara**. Warga negara juga wajib menghormati HAM orang lain, tetapi duty-bearer utama perlindungan HAM adalah negara.",
+            "**Contoh kehidupan serasi dan seimbang antara hak dan kewajiban**: **mampu mengendalikan diri dalam kondisi apa pun** — tidak menuntut hak secara berlebihan dan tidak mengabaikan kewajiban. **Perlindungan hukum** bagi mahasiswa yang berunjuk rasa berarti **mendapat jaminan keamanan dan ketertiban** dalam menyampaikan pendapat di muka umum."
+          ],
+          "poinPenting": [
+            "Hak = milik mutlak kita; kewajiban = harus dilaksanakan.",
+            "Mendirikan parpol = hak berserikat dan berkumpul.",
+            "Beragama & berpendapat = hak pribadi.",
+            "Membela negara = kewajiban.",
+            "Tidak sekolah & tawuran = mengingkari kewajiban pendidikan dasar.",
+            "Pelanggaran HAM ≠ pengingkaran kewajiban.",
+            "Negara = duty-bearer utama perlindungan HAM."
+          ],
+          "kataKunci": [
+            "Hak",
+            "Kewajiban",
+            "HAM",
+            "Pelanggaran HAM",
+            "Pengingkaran kewajiban",
+            "Hak pribadi",
+            "Hak berserikat",
+            "Membela negara",
+            "Pendidikan dasar"
+          ]
+        },
+        {
+          "id": "lesson-07-03",
+          "judul": "C. Pancasila: Sejarah, Nilai, dan Demokrasi",
+          "konten": [
+            "**Nilai religius** dikenal bangsa Indonesia sejak **zaman praaksara** (animisme dan dinamisme). Istilah **Pancasila** dalam konteks sejarah Nusantara muncul dalam **Kakawin Sutasoma** karya **Mpu Tantular** pada era Majapahit. Semboyan **Bhinneka Tunggal Ika** juga berasal dari kitab Sutasoma. Pada **Negarakertagama** karya **Mpu Prapanca** terdapat ungkapan tentang raja yang menjalankan dengan setia kelima pantangan — konteksnya berbeda dari Pancasila dalam Sutasoma.",
+            "**Pancasila disahkan secara konstitusional** pada **18 Agustus 1945** oleh PPKI, bersamaan dengan pengesahan UUD 1945. Tanggal **1 Juni 1945** adalah hari lahir **istilah** Pancasila (pidato Soekarno), bukan hari pengesahan konstitusional.",
+            "**Demokrasi Pancasila** bersumber dari **tata budaya bangsa Indonesia** — musyawarah, gotong royong, kekeluargaan, keseimbangan hak-kewajiban. Karena itu pentingnya menaati Demokrasi Pancasila adalah karena ia **bersumber dari tata budaya bangsa Indonesia**, bukan karena tekanan internasional atau warisan penjajah.",
+            "**Keadilan sosial** terwujud melalui **pelaksanaan hak dan kewajiban secara seimbang** dan **musyawarah mufakat** dalam pengambilan keputusan. **Kerukunan pemeluk agama** dibina dengan **saling menghargai antara tetangga yang berbeda agama**. **Konsensus nasional** yang harus ditaati antara lain **mengakui Pancasila sebagai asas kehidupan bermasyarakat, berbangsa, dan bernegara**.",
+            "**Pancasila sebagai ideologi terbuka** menerima nilai dari luar selama tidak bertentangan dengan nilai dasarnya. Praktik musyawarah melalui media sosial adalah contoh **nilai praksis** (implementasi nyata). **Pelanggaran HAM dan pengingkaran kewajiban** bertentangan dengan nilai Pancasila, terutama **Keadilan sosial bagi seluruh rakyat Indonesia** dan **Kemanusiaan yang adil dan beradab**.",
+            "**Diskriminasi** terhadap teman yang berbeda bertentangan dengan **sila kedua** (Kemanusiaan yang adil dan beradab). **Pancasila sebagai sumber motivasi, aspirasi, tekad, semangat, dan cita-cita bangsa** — baik di lingkungan nasional maupun internasional."
+          ],
+          "poinPenting": [
+            "Nilai religius sejak zaman praaksara.",
+            "Pancasila (istilah) ada dalam Sutasoma karya Mpu Tantular.",
+            "Kelima pantangan dalam Negarakertagama karya Mpu Prapanca.",
+            "Pancasila disahkan konstitusional 18 Agustus 1945; 1 Juni = hari lahir istilah.",
+            "Demokrasi Pancasila bersumber dari tata budaya bangsa.",
+            "Keadilan sosial = hak & kewajiban seimbang + musyawarah.",
+            "Diskriminasi melanggar sila kedua.",
+            "Pancasila = sumber motivasi, aspirasi, tekad, semangat, cita-cita."
+          ],
+          "kataKunci": [
+            "Praaksara",
+            "Sutasoma",
+            "Mpu Tantular",
+            "Negarakertagama",
+            "Mpu Prapanca",
+            "18 Agustus 1945",
+            "Demokrasi Pancasila",
+            "Keadilan sosial",
+            "Sila kedua",
+            "Ideologi terbuka"
+          ]
+        },
+        {
+          "id": "lesson-07-04",
+          "judul": "D. Sistem Pemerintahan, Kementerian, dan Otonomi Daerah",
+          "konten": [
+            "**Kementerian Koordinator** bertugas melakukan **sinkronisasi dan koordinasi** kementerian-kementerian dalam lingkup tugasnya. Contoh: **Kementerian Koordinator Bidang Perekonomian** mengoordinasikan Kementerian Keuangan, Perdagangan, Perindustrian, Pertanian, Ketenagakerjaan, Koperasi & UKM, BUMN, ESDM, Bappenas, BKPM, BPS, Bulog. **BNN tidak berada** di bawah Kemenko Perekonomian (BNN di bawah koordinasi Polhukam).",
+            "**Presiden memilih menteri** merupakan **hak prerogatif** Presiden. Dalam sistem presidensial, langkah tepat adalah **sepenuhnya hak mutlak Presiden memilih menteri sesuai kebutuhan kabinet**, tentu dengan pertimbangan politik dan keahlian. Menteri bertanggung jawab kepada Presiden, bukan DPR.",
+            "**Anggota DPR** berdasarkan Pasal 19 Ayat (1) UUD 1945 **dipilih melalui pemilihan umum**. Sistem pemilu Indonesia menggunakan proporsional terbuka. Fungsi DPR: legislasi, anggaran, pengawasan.",
+            "**Pemerintah daerah dan DPRD** menganut asas **otonomi dan tugas pembantuan** (UU Pemerintahan Daerah). **Otonomi daerah** = hak daerah mengatur urusan rumah tangganya sendiri. **Desentralisasi** = penyerahan wewenang pusat → daerah otonom; **desentralisasi menghasilkan otonomi daerah**, bukan merupakan tujuan otonomi daerah.",
+            "**Tujuan otonomi daerah**: meningkatkan pelayanan & kesejahteraan masyarakat, mengembangkan kehidupan demokrasi, keadilan & pemerataan, memelihara hubungan serasi pusat-daerah, mengoptimalkan potensi daerah. **Bukan tujuan otonomi daerah**: pernyataan *'desentralisasi menghasilkan otonomi daerah'* — itu adalah proses, bukan tujuan.",
+            "**Landasan konstitusional** Indonesia yang sah dan dijunjung tinggi seluruh bangsa adalah **UUD 1945**. **Pancasila** adalah **sumber motivasi, aspirasi, tekad, semangat, dan cita-cita bangsa** dalam lingkungan nasional dan internasional."
+          ],
+          "poinPenting": [
+            "Kemenko = sinkronisasi & koordinasi kementerian.",
+            "BNN bukan di bawah Kemenko Perekonomian.",
+            "Presiden = hak prerogatif memilih menteri.",
+            "Anggota DPR dipilih melalui pemilu (Pasal 19 Ayat 1).",
+            "Pemda & DPRD = asas otonomi dan tugas pembantuan.",
+            "Desentralisasi menghasilkan otonomi daerah, bukan tujuan.",
+            "Pancasila = sumber motivasi, aspirasi, tekad, semangat, cita-cita."
+          ],
+          "kataKunci": [
+            "Kemenko Perekonomian",
+            "BNN",
+            "Hak prerogatif",
+            "DPR",
+            "Pemilu",
+            "Otonomi daerah",
+            "Tugas pembantuan",
+            "Desentralisasi",
+            "Pancasila"
+          ]
+        },
+        {
+          "id": "lesson-07-05",
+          "judul": "E. Trias Politica, Demonstrasi, dan Kasus Kewarganegaraan",
+          "konten": [
+            "**Trias Politica** dikemukakan oleh **Montesquieu** dalam buku *De l'Esprit des Lois* (1748). Ia membagi kekuasaan menjadi **legislatif, eksekutif, dan yudikatif**, dengan prinsip **check and balances** agar tidak terjadi tirani. **Jimly Ashiddiqie** (ahli hukum tata negara Indonesia) menegaskan bahwa kekuasaan harus dibatasi dengan cara memisah-misahkan kekuasaan ke dalam cabang-cabang yang bersifat *check and balances*.",
+            "**John Locke** menulis **Two Treatises of Government** (1689) yang mengusulkan pembagian kekuasaan dalam organ-organ negara dengan fungsi berbeda. Karya ini menginspirasi Montesquieu dan para pendiri Amerika Serikat.",
+            "**Demonstrasi** adalah kegiatan individu/kelompok untuk menyampaikan gagasan atau pendapat terkait permasalahan di muka umum, baik lisan maupun tulisan, dan dijamin UUD NRI 1945. **Pamflet, selebaran, brosur, poster, dan baliho** adalah bentuk penyampaian pendapat secara **media** (tertulis melalui media cetak).",
+            "**Asas penyampaian pendapat di muka umum** menurut UU No. 9 Tahun 1998: asas **keseimbangan antara hak dan kewajiban**, **musyawarah dan mufakat**, **proposionalitas**, **manfaat**, dan **kepentingan umum**. Yang **bukan** asas adalah **kepentingan pribadi dan golongan**.",
+            "**Ketua kelas yang baik** menyampaikan aspirasi teman-teman sekelasnya kepada guru — dalam narasi Arif seharusnya **menyampaikan permintaan teman kelasnya terkait penambahan waktu** kepada Bu Yeni, bukan memaksa teman tetap mengikuti ujian.",
+            "**Perusahaan tambang yang mencemari lingkungan** telah **melanggar hak warga atas lingkungan sehat** dan **mengingkari kewajiban menjaga lingkungan**. Tindakan itu terjadi karena perusahaan **hanya mengutamakan kepentingan pemilik modal tanpa memperhatikan lingkungan dan hak warga terdampak**."
+          ],
+          "poinPenting": [
+            "Trias Politica = Montesquieu.",
+            "Two Treatises of Government = John Locke.",
+            "Check and balances dibahas Jimly Ashiddiqie.",
+            "Demonstrasi dijamin UUD 1945.",
+            "Pamflet/selebaran/poster = penyampaian pendapat secara media.",
+            "Asas penyampaian pendapat: keseimbangan, musyawarah, proposionalitas, manfaat, kepentingan umum.",
+            "Ketua kelas menyampaikan aspirasi teman kelas.",
+            "Pencemaran lingkungan = pelanggaran hak + pengingkaran kewajiban."
+          ],
+          "kataKunci": [
+            "Trias Politica",
+            "Montesquieu",
+            "John Locke",
+            "Two Treatises of Government",
+            "Jimly Ashiddiqie",
+            "Demonstrasi",
+            "Pamflet",
+            "Asas penyampaian pendapat",
+            "Pencemaran lingkungan"
+          ]
+        }
+      ],
+      "freeTest": {
+        "id": "free-07",
+        "questions": [
+          {
+            "id": "q-ft-07-01",
+            "pertanyaan": "Konstitusi adalah hukum dasar yang menjadi pegangan dalam penyelenggaraan suatu negara. Kata konstitusi dalam bahasa Belanda adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Constitution"
+              },
+              {
+                "id": "B",
+                "text": "Versfassung"
+              },
+              {
+                "id": "C",
+                "text": "Constitutie"
+              },
+              {
+                "id": "D",
+                "text": "Constituere"
+              },
+              {
+                "id": "E",
+                "text": "Grondwet"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Bahasa Belanda: constitutie. Grondwet = undang-undang dasar; Verfassung = istilah Jerman. Catatan: kunci lampiran menandai 'Versfassung' — perlu diverifikasi karena itu bukan istilah Belanda.",
+            "moduleId": "module-07",
+            "concept": "istilah konstitusi bahasa Belanda",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-ft-07-02",
+            "pertanyaan": "Setiap tanggal 16 Agustus, atau sehari sebelum kemerdekaan Indonesia, Presiden Indonesia selalu menyampaikan pidato presiden di depan sidang paripurna DPR. Hal tersebut merupakan contoh...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Konvensi"
+              },
+              {
+                "id": "B",
+                "text": "Konstitusi tertulis"
+              },
+              {
+                "id": "C",
+                "text": "Konstitusi negara"
+              },
+              {
+                "id": "D",
+                "text": "Undang-undang dasar"
+              },
+              {
+                "id": "E",
+                "text": "Untuk memperingati hari kemerdekaan"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Pidato presiden 16 Agustus di depan sidang paripurna DPR adalah konvensi ketatanegaraan — aturan tidak tertulis yang tumbuh dari kebiasaan.",
+            "moduleId": "module-07",
+            "concept": "konvensi",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-03",
+            "pertanyaan": "Sesuatu yang secara mutlak menjadi milik kita dan penggunaannya bergantung kepada kita sendiri merupakan pengertian dari...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Hak"
+              },
+              {
+                "id": "B",
+                "text": "Kewajiban"
+              },
+              {
+                "id": "C",
+                "text": "Hak warga negara"
+              },
+              {
+                "id": "D",
+                "text": "Hak asasi manusia"
+              },
+              {
+                "id": "E",
+                "text": "Hak dan kewajiban warga negara"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Hak adalah sesuatu yang secara mutlak menjadi milik kita dan penggunaannya bergantung pada pemiliknya.",
+            "moduleId": "module-07",
+            "concept": "pengertian hak",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-04",
+            "pertanyaan": "Kino adalah siswa kelas X. Dalam kesehariannya, Kino selalu berlaku diskriminatif kepada temannya yang berbeda dengannya. Perilaku tersebut ditunjukkan dengan tidak mau berteman dengan yang berbeda. Perilaku Kino bertentangan dengan salah satu sila dalam Pancasila, yaitu sila...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Kesatu"
+              },
+              {
+                "id": "B",
+                "text": "Kedua"
+              },
+              {
+                "id": "C",
+                "text": "Ketiga"
+              },
+              {
+                "id": "D",
+                "text": "Keempat"
+              },
+              {
+                "id": "E",
+                "text": "Kelima"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Diskriminasi bertentangan dengan sila kedua: Kemanusiaan yang adil dan beradab.",
+            "moduleId": "module-07",
+            "concept": "diskriminasi dan sila kedua",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-05",
+            "pertanyaan": "Kegiatan yang dilakukan oleh individu secara berkelompok yang bertujuan mengemukakan gagasan atau pendapat terkait sebuah permasalahan yang sedang terjadi, baik secara lisan atau tulisan di muka umum dan dijamin dalam UUD NRI 1945 disebut...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Diskusi"
+              },
+              {
+                "id": "B",
+                "text": "Ceramah"
+              },
+              {
+                "id": "C",
+                "text": "Rapat umum"
+              },
+              {
+                "id": "D",
+                "text": "Demonstrasi"
+              },
+              {
+                "id": "E",
+                "text": "Mimbar bebas"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Demonstrasi = penyampaian pendapat di muka umum yang dijamin UUD 1945.",
+            "moduleId": "module-07",
+            "concept": "demonstrasi",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-06",
+            "pertanyaan": "Bagas adalah salah satu siswa yang kerap kali tidak masuk sekolah dan melakukan aksi tawuran antar sekolah di kotanya. Tindakan yang dilakukan oleh Bagas termasuk bentuk pengingkaran kewajiban, yaitu...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Melakukan pelanggaran dalam tertib lalu lintas"
+              },
+              {
+                "id": "B",
+                "text": "Pengingkaran kewajiban dalam membela negara"
+              },
+              {
+                "id": "C",
+                "text": "Melakukan pelanggaran undang-undang hak cipta"
+              },
+              {
+                "id": "D",
+                "text": "Pengingkaran kewajiban dalam mengikuti pendidikan dasar"
+              },
+              {
+                "id": "E",
+                "text": "Pengingkaran kewajiban dalam keikutsertaan melaksanakan pertahanan dan keamanan"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Tidak masuk sekolah = mengingkari kewajiban mengikuti pendidikan dasar.",
+            "moduleId": "module-07",
+            "concept": "pengingkaran kewajiban pendidikan dasar",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-ft-07-07",
+            "pertanyaan": "Penyampaian pendapat melalui pamflet, selebaran, brosur, poster, dan baliho merupakan salah satu bentuk penyampaian pendapat secara...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Media"
+              },
+              {
+                "id": "B",
+                "text": "Tulisan"
+              },
+              {
+                "id": "C",
+                "text": "Lisan"
+              },
+              {
+                "id": "D",
+                "text": "Seni"
+              },
+              {
+                "id": "E",
+                "text": "Aksi"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Pamflet, selebaran, brosur, poster, baliho = penyampaian pendapat secara media (media cetak/visual).",
+            "moduleId": "module-07",
+            "concept": "penyampaian pendapat secara media",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-ft-07-08",
+            "pertanyaan": "Setiap warga negara memiliki peran serta membela dan mempertahankan kedaulatan negara Indonesia atas serangan musuh merupakan contoh... warga negara.",
+            "options": [
+              {
+                "id": "A",
+                "text": "Hak"
+              },
+              {
+                "id": "B",
+                "text": "Tugas"
+              },
+              {
+                "id": "C",
+                "text": "Tuntutan"
+              },
+              {
+                "id": "D",
+                "text": "Kewajiban"
+              },
+              {
+                "id": "E",
+                "text": "Tanggung jawab"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Membela negara adalah kewajiban setiap warga negara (Pasal 27 Ayat 3 UUD 1945).",
+            "moduleId": "module-07",
+            "concept": "kewajiban membela negara",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-09",
+            "pertanyaan": "Untuk mendapatkan pengesahan secara konstitusional, perumusan Pancasila sebagai dasar negara membutuhkan proses yang cukup panjang. Pancasila sebagai dasar negara disahkan secara konstitusional pada tanggal...",
+            "options": [
+              {
+                "id": "A",
+                "text": "29 Mei 1945"
+              },
+              {
+                "id": "B",
+                "text": "31 Mei 1945"
+              },
+              {
+                "id": "C",
+                "text": "1 Juni 1945"
+              },
+              {
+                "id": "D",
+                "text": "17 Agustus 1945"
+              },
+              {
+                "id": "E",
+                "text": "18 Agustus 1945"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Pengesahan konstitusional Pancasila oleh PPKI terjadi 18 Agustus 1945, bersamaan dengan pengesahan UUD 1945. Catatan: kunci lampiran menandai '1 Juni 1945' — itu hari lahir istilah Pancasila, bukan pengesahan konstitusional.",
+            "moduleId": "module-07",
+            "concept": "pengesahan konstitusional Pancasila",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-ft-07-10",
+            "pertanyaan": "Upaya untuk membina kerukunan pemeluk agama dalam kehidupan sehari-hari dapat kita tunjukkan dengan...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Melaksanakan aturan-aturan yang berlaku"
+              },
+              {
+                "id": "B",
+                "text": "Bergotong royong membangun sarana umum"
+              },
+              {
+                "id": "C",
+                "text": "Saling menghargai antara tetangga yang berbeda agama"
+              },
+              {
+                "id": "D",
+                "text": "Memanfaatkan segala tindakan yang dilakukan oleh tetangga"
+              },
+              {
+                "id": "E",
+                "text": "Menghormati orang lain dalam bermasyarakat"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Kerukunan antarumat beragama dibina dengan saling menghargai tetangga yang berbeda agama.",
+            "moduleId": "module-07",
+            "concept": "kerukunan antarumat beragama",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-11",
+            "pertanyaan": "Kemerdekaan memeluk agama dan kebebasan menyatakan pendapat merupakan bentuk hak asasi...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Politik"
+              },
+              {
+                "id": "B",
+                "text": "Pribadi"
+              },
+              {
+                "id": "C",
+                "text": "Sosial dan budaya"
+              },
+              {
+                "id": "D",
+                "text": "Persamaan hukum"
+              },
+              {
+                "id": "E",
+                "text": "Perlindungan hukum"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Kemerdekaan beragama dan berpendapat termasuk hak asasi pribadi.",
+            "moduleId": "module-07",
+            "concept": "hak pribadi",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-ft-07-12",
+            "pertanyaan": "Landasan konstitusional di Indonesia yang sah dan dijunjung tinggi seluruh bangsa Indonesia adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "UUD 1945"
+              },
+              {
+                "id": "B",
+                "text": "Undang-undang"
+              },
+              {
+                "id": "C",
+                "text": "Pancasila"
+              },
+              {
+                "id": "D",
+                "text": "Ketetapan MPR"
+              },
+              {
+                "id": "E",
+                "text": "Instruksi presiden"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Landasan konstitusional Indonesia adalah UUD 1945.",
+            "moduleId": "module-07",
+            "concept": "landasan konstitusional",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-13",
+            "pertanyaan": "Pemerintah daerah dan DPRD menganut asas...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sosial dan politik"
+              },
+              {
+                "id": "B",
+                "text": "Otonomi dan ekonomi"
+              },
+              {
+                "id": "C",
+                "text": "Otonomi dan tugas pembantuan"
+              },
+              {
+                "id": "D",
+                "text": "Ekonomi dan politik"
+              },
+              {
+                "id": "E",
+                "text": "Otonomi dan politik"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Pemda dan DPRD menganut asas otonomi dan tugas pembantuan.",
+            "moduleId": "module-07",
+            "concept": "asas pemerintahan daerah",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-ft-07-14",
+            "pertanyaan": "Sumber motivasi dan aspirasi, tekad, dan semangat bangsa Indonesia serta cita-cita yang ingin ditegakkan dalam lingkungan nasional dan internasional adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Pancasila"
+              },
+              {
+                "id": "B",
+                "text": "Pembukaan UUD 1945"
+              },
+              {
+                "id": "C",
+                "text": "Batang tubuh UUD 1945"
+              },
+              {
+                "id": "D",
+                "text": "Penjelasan UUD 1945"
+              },
+              {
+                "id": "E",
+                "text": "Perundang-undangan"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Pancasila = sumber motivasi, aspirasi, tekad, semangat, dan cita-cita bangsa.",
+            "moduleId": "module-07",
+            "concept": "Pancasila sebagai sumber motivasi",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-ft-07-15",
+            "pertanyaan": "Nilai religius dikenal oleh bangsa Indonesia sejak zaman...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Praaksara"
+              },
+              {
+                "id": "B",
+                "text": "Penjajahan"
+              },
+              {
+                "id": "C",
+                "text": "Kemerdekaan"
+              },
+              {
+                "id": "D",
+                "text": "Kerajaan Sriwijaya"
+              },
+              {
+                "id": "E",
+                "text": "Kerajaan Majapahit"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Nilai religius (animisme, dinamisme) sudah ada sejak zaman praaksara.",
+            "moduleId": "module-07",
+            "concept": "nilai religius praaksara",
+            "difficulty": "easy"
+          }
+        ]
+      },
+      "postTest": {
+        "id": "post-07",
+        "passingScore": 80,
+        "questions": [
+          {
+            "id": "q-pt-07-01",
+            "pertanyaan": "Peraturan daerah atau perda yang dibuat oleh pemerintah daerah tidak boleh bertentangan dengan UUD NRI Tahun 1945. Hal ini menandakan kedudukan UUD NRI Tahun 1945...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Hukum dasar"
+              },
+              {
+                "id": "B",
+                "text": "Hukum tertinggi"
+              },
+              {
+                "id": "C",
+                "text": "Pemberi ketertiban"
+              },
+              {
+                "id": "D",
+                "text": "Hukum dasar tertulis"
+              },
+              {
+                "id": "E",
+                "text": "Pembagi kekuasaan negara"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "UUD 1945 berkedudukan sebagai hukum dasar; dalam hierarki juga sebagai hukum tertinggi. Perda tidak boleh bertentangan dengannya.",
+            "moduleId": "module-07",
+            "concept": "kedudukan UUD 1945",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-02",
+            "pertanyaan": "Warga negara asing tidak boleh mendirikan partai politik di Indonesia untuk tujuan memengaruhi kebijakan politik Indonesia. Meskipun hak asasi bersifat universal, dalam implementasinya warga negara asing tidak mungkin dipersamakan haknya. Hak mendirikan partai politik merupakan hak yang dimiliki warga negara, yaitu hak...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Legal"
+              },
+              {
+                "id": "B",
+                "text": "Politik"
+              },
+              {
+                "id": "C",
+                "text": "Konstitusional"
+              },
+              {
+                "id": "D",
+                "text": "Asasi manusia"
+              },
+              {
+                "id": "E",
+                "text": "Atas kebebasan berserikat dan berkumpul"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Mendirikan parpol termasuk hak atas kebebasan berserikat dan berkumpul yang dimiliki warga negara.",
+            "moduleId": "module-07",
+            "concept": "hak berserikat dan berkumpul",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-03",
+            "pertanyaan": "Setiap perbuatan seseorang atau kelompok orang, termasuk aparat negara, baik disengaja maupun tidak disengaja, atau kelalaian yang secara hukum mengurangi, menghalangi, membatasi, dan atau mencabut hak asasi manusia seseorang atau kelompok yang dijamin oleh undang-undang dan tidak mendapatkan atau dikhawatirkan tidak akan memperoleh penyelesaian hukum yang adil dan benar berdasarkan mekanisme hukum yang berlaku, pernyataan tersebut merupakan definisi dari...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Pelanggaran hak asasi manusia"
+              },
+              {
+                "id": "B",
+                "text": "Pengingkaran kewajiban"
+              },
+              {
+                "id": "C",
+                "text": "Kewajiban warga negara"
+              },
+              {
+                "id": "D",
+                "text": "Pelanggaran hukum"
+              },
+              {
+                "id": "E",
+                "text": "Hak warga negara"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Definisi tersebut adalah pelanggaran HAM. Catatan: kunci lampiran menandai 'pengingkaran kewajiban' — itu tidak sesuai definisi.",
+            "moduleId": "module-07",
+            "concept": "definisi pelanggaran HAM",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-04",
+            "pertanyaan": "Memiliki kewajiban dalam melindungi HAM dengan memberikan jaminan perlindungan dan mencegah segala bentuk pelanggaran terhadap hak asasi manusia merupakan salah satu kewajiban dari...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Undang-undang"
+              },
+              {
+                "id": "B",
+                "text": "Warga negara"
+              },
+              {
+                "id": "C",
+                "text": "Negara"
+              },
+              {
+                "id": "D",
+                "text": "Polri"
+              },
+              {
+                "id": "E",
+                "text": "MPR"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Negara adalah duty-bearer utama perlindungan HAM. Catatan: kunci lampiran menandai 'warga negara' — warga negara juga wajib menghormati HAM, tetapi jaminan perlindungan adalah kewajiban negara.",
+            "moduleId": "module-07",
+            "concept": "kewajiban negara melindungi HAM",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-05",
+            "pertanyaan": "Konstitusi adalah hukum dasar yang menjadi pegangan dalam penyelenggaraan negara. Konstitusi dalam arti luas dapat diartikan sebagai...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Konstitusi tertulis dan konstitusi tidak tertulis"
+              },
+              {
+                "id": "B",
+                "text": "Undang-undang dasar"
+              },
+              {
+                "id": "C",
+                "text": "Konstitusi tidak tertulis"
+              },
+              {
+                "id": "D",
+                "text": "Konstitusi tertulis"
+              },
+              {
+                "id": "E",
+                "text": "Konvensi"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Konstitusi arti luas mencakup konstitusi tertulis dan tidak tertulis.",
+            "moduleId": "module-07",
+            "concept": "konstitusi arti luas",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-06",
+            "pertanyaan": "Pada saat pelajaran Pendidikan Pancasila, Bu Yeni memberitahu bahwa akan ada ujian lisan dadakan sebelum pembelajaran. Namun, karena belum siap, seluruh siswa bersepakat dan meminta Arif sebagai ketua kelas untuk meminta waktu tambahan kepada Bu Yeni. Mereka meminta tambahan waktu agar dapat mempersiapkan diri lebih dulu karena baru selesai melakukan praktik olahraga. Berdasarkan narasi tersebut, hal yang dilakukan Arif sebagai ketua kelas terkait pendapat teman-teman sekelasnya adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Meminta Bu Yeni agar segera memulai ujian"
+              },
+              {
+                "id": "B",
+                "text": "Meminta teman-temannya untuk tetap mengikuti ujian"
+              },
+              {
+                "id": "C",
+                "text": "Menyampaikan permintaan teman kelasnya terkait penambahan waktu"
+              },
+              {
+                "id": "D",
+                "text": "Menyampaikan penolakan teman-teman sekelasnya terkait ujian dadakan"
+              },
+              {
+                "id": "E",
+                "text": "Meminta Bu Yeni membatalkan ujian dadakan tersebut karena merugikan mereka"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Ketua kelas menyampaikan aspirasi teman-teman sekelasnya, yaitu meminta penambahan waktu. Catatan: kunci lampiran menandai 'b' — itu bertentangan dengan narasi.",
+            "moduleId": "module-07",
+            "concept": "ketua kelas menyampaikan aspirasi",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-pt-07-07",
+            "pertanyaan": "Aktivitas tambang perusahaan A sangat mencemari lingkungan. Aktivitas tambang dinilai hanya mengutamakan kepentingan pemilik modal tanpa memperhatikan lingkungan dan warga yang terdampak akibat pencemaran oleh tambang tersebut. Tindakan yang dilakukan perusahaan tersebut merupakan pelanggaran hak dan pengingkaran kewajiban sebagai warga negara karena...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Latar belakang ekonomi yang berbeda antara perusahaan dan masyarakat di lokasi tambang"
+              },
+              {
+                "id": "B",
+                "text": "Kegiatan tambang dilakukan berdasarkan kesepakatan antara perusahaan dengan warga setempat"
+              },
+              {
+                "id": "C",
+                "text": "Pihak perusahaan telah membahayakan sejumlah kompensasi kepada warga"
+              },
+              {
+                "id": "D",
+                "text": "Kegiatan tambang dilakukan oleh perusahaan tanpa mempertimbangkan dampaknya terhadap warga setempat"
+              },
+              {
+                "id": "E",
+                "text": "Rendahnya kesadaran masyarakat dalam memanfaatkan sumber daya sekitar akhirnya diambil alih oleh perusahaan"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Perusahaan mencemari lingkungan karena tidak mempertimbangkan dampaknya → melanggar hak warga dan mengingkari kewajiban menjaga lingkungan.",
+            "moduleId": "module-07",
+            "concept": "pelanggaran hak & pengingkaran kewajiban",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-08",
+            "pertanyaan": "Konstitusi adalah hukum dasar yang menjadi pegangan dalam penyelenggaraan suatu negara. Konstitusi memiliki tujuan untuk memberikan pengawasan terhadap kekuasaan politik. Sebagai sebuah dokumen kenegaraan, berikut yang BUKAN fungsi konstitusi adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mengatur lembaga-lembaga negara (pemerintah) yang memegang kekuasaan"
+              },
+              {
+                "id": "B",
+                "text": "Mengatur pengakuan hak-hak asasi warga negara"
+              },
+              {
+                "id": "C",
+                "text": "Mengatur pembagian kekuasaan negara"
+              },
+              {
+                "id": "D",
+                "text": "Menjamin hak-hak asasi warga negara"
+              },
+              {
+                "id": "E",
+                "text": "Menghadirkan keadilan"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Kunci lampiran menandai D. 'Menghadirkan keadilan' lebih tepat disebut tujuan, bukan fungsi teknis dokumen konstitusi. Namun bila mengikuti kunci sumber, D (menjamin hak-hak asasi) dianggap sudah tercakup dalam 'mengatur pengakuan hak asasi'. Verifikasi ulang disarankan.",
+            "moduleId": "module-07",
+            "concept": "fungsi konstitusi",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-09",
+            "pertanyaan": "Sebagai warga negara yang merdeka dan berdemokrasi, Indonesia tentunya juga memiliki undang-undang dasar, yaitu UUD NRI 1945. Hal ini ditegaskan dalam pasal...",
+            "options": [
+              {
+                "id": "A",
+                "text": "1 ayat 1"
+              },
+              {
+                "id": "B",
+                "text": "1 ayat 3"
+              },
+              {
+                "id": "C",
+                "text": "1 ayat 2"
+              },
+              {
+                "id": "D",
+                "text": "2"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Pasal 1 Ayat (2) UUD NRI 1945: kedaulatan di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.",
+            "moduleId": "module-07",
+            "concept": "Pasal 1 Ayat 2 UUD 1945",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-10",
+            "pertanyaan": "Dalam menyampaikan pendapatnya di depan gedung DPR, mahasiswa berhak memperoleh perlindungan secara hukum, artinya...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Menyampaikan pendapat memperhatikan hak asasi manusia"
+              },
+              {
+                "id": "B",
+                "text": "Segala daya upaya untuk menciptakan kondisi yang harmonis"
+              },
+              {
+                "id": "C",
+                "text": "Menyampaikan pendapat dengan mementingkan kepentingan golongan"
+              },
+              {
+                "id": "D",
+                "text": "Mengeluarkan pendapat terbebas dari tekanan fisik dan mental dari pihak manapun"
+              },
+              {
+                "id": "E",
+                "text": "Mendapat jaminan keamanan dan ketertiban dalam menyampaikan pendapat di muka umum"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Perlindungan hukum = mendapat jaminan keamanan dan ketertiban dalam menyampaikan pendapat di muka umum.",
+            "moduleId": "module-07",
+            "concept": "perlindungan hukum penyampaian pendapat",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-11",
+            "pertanyaan": "Di negara demokrasi seperti Indonesia, warga negara diberikan kemerdekaan dalam menyampaikan pendapatnya. Namun, 'kemerdekaan' di sini tidak lepas dari adanya beberapa asas yang mengatur dalam menyampaikan pendapat. Berikut ini yang BUKAN termasuk asas yang mengatur kemerdekaan menyampaikan pendapat di muka umum adalah asas...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Keseimbangan antara hak dan kewajiban"
+              },
+              {
+                "id": "B",
+                "text": "Kepentingan pribadi dan golongan"
+              },
+              {
+                "id": "C",
+                "text": "Musyawarah dan mufakat"
+              },
+              {
+                "id": "D",
+                "text": "Proposionalitas"
+              },
+              {
+                "id": "E",
+                "text": "Manfaat"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Asas penyampaian pendapat: keseimbangan hak-kewajiban, musyawarah-mufakat, proposionalitas, manfaat, kepentingan umum. 'Kepentingan pribadi dan golongan' bertentangan dengan asas kepentingan umum. Catatan: kunci lampiran menandai 'manfaat' — itu justru termasuk asas.",
+            "moduleId": "module-07",
+            "concept": "asas penyampaian pendapat",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-12",
+            "pertanyaan": "Pelanggaran hak asasi manusia yang terjadi akibat adanya pelanggaran hak dan pengingkaran kewajiban tidak sesuai dengan nilai yang terkandung pada Pancasila yang berbunyi...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Ketuhanan Yang Maha Esa"
+              },
+              {
+                "id": "B",
+                "text": "Kemanusiaan yang adil dan beradab"
+              },
+              {
+                "id": "C",
+                "text": "Persatuan Indonesia"
+              },
+              {
+                "id": "D",
+                "text": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan"
+              },
+              {
+                "id": "E",
+                "text": "Keadilan sosial bagi seluruh rakyat Indonesia"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Kunci lampiran: E (Keadilan sosial). Secara konsep, pelanggaran HAM juga bertentangan dengan sila kedua. Ikuti kunci sumber E, tetapi pahami sila kedua juga relevan.",
+            "moduleId": "module-07",
+            "concept": "pelanggaran HAM dan nilai Pancasila",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-13",
+            "pertanyaan": "Kementerian yang bertugas melakukan sinkronisasi dan koordinasi kementerian-kementerian yang berada di lingkup tugasnya adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Kementerian Sekretariat Negara"
+              },
+              {
+                "id": "B",
+                "text": "Kementerian Kesehatan"
+              },
+              {
+                "id": "C",
+                "text": "Kementerian Lingkungan Hidup"
+              },
+              {
+                "id": "D",
+                "text": "Kementerian Sosial"
+              },
+              {
+                "id": "E",
+                "text": "Kementerian Koordinator Bidang Perekonomian"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Kementerian Koordinator bertugas sinkronisasi dan koordinasi kementerian dalam lingkup tugasnya.",
+            "moduleId": "module-07",
+            "concept": "kementerian koordinator",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-pt-07-14",
+            "pertanyaan": "Langkah tepat yang diambil oleh Presiden untuk memilih menteri dalam koridor sistem pemerintahan presidensial adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Menyerahkan sepenuhnya kepada badan legislatif sehingga mempresentasikan setiap anggota partai politik"
+              },
+              {
+                "id": "B",
+                "text": "Melakukan koordinasi melalui mekanisme dengar pendapat"
+              },
+              {
+                "id": "C",
+                "text": "Sepenuhnya hak mutlak Presiden untuk memilih menteri sesuai kebutuhan kabinet yang dibentuk"
+              },
+              {
+                "id": "D",
+                "text": "Mengambil calon menteri dari partai besar sebagai langkah untuk mendapat dukungan rakyat"
+              },
+              {
+                "id": "E",
+                "text": "Melakukan koordinasi dengan partai pemenang pemilu"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "Presiden memiliki hak prerogatif memilih menteri sesuai kebutuhan kabinet.",
+            "moduleId": "module-07",
+            "concept": "hak prerogatif Presiden",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-15",
+            "pertanyaan": "Pentingnya kita taat terhadap Demokrasi Pancasila karena...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Telah digunakan bangsa Indonesia sejak dulu"
+              },
+              {
+                "id": "B",
+                "text": "Dirancang oleh para tokoh pendiri negara"
+              },
+              {
+                "id": "C",
+                "text": "Mendapat dukungan dari dunia internasional pada umumnya"
+              },
+              {
+                "id": "D",
+                "text": "Telah mengantarkan bangsa Indonesia pada kemerdekaan yang abadi"
+              },
+              {
+                "id": "E",
+                "text": "Bersumber dari tata budaya bangsa Indonesia"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Demokrasi Pancasila bersumber dari tata budaya bangsa Indonesia.",
+            "moduleId": "module-07",
+            "concept": "Demokrasi Pancasila bersumber dari tata budaya bangsa",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-pt-07-16",
+            "pertanyaan": "Upaya untuk mewujudkan prinsip keadilan sosial dalam lingkungan masyarakat adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mengambil keputusan dengan musyawarah mufakat"
+              },
+              {
+                "id": "B",
+                "text": "Melaksanakan hak dan kewajiban dengan baik"
+              },
+              {
+                "id": "C",
+                "text": "Saling membangun dan tolong-menolong"
+              },
+              {
+                "id": "D",
+                "text": "Menjaga keamanan lingkungan hidup dengan baik"
+              },
+              {
+                "id": "E",
+                "text": "Menghargai keyakinan & kepercayaan orang lain"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Kunci lampiran: A. Secara konsep, B juga kuat. Ikuti kunci sumber: musyawarah mufakat sebagai wujud keadilan sosial dalam pengambilan keputusan.",
+            "moduleId": "module-07",
+            "concept": "keadilan sosial",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-17",
+            "pertanyaan": "Contoh kehidupan yang serasi dan seimbang antara hak dan kewajiban dalam kehidupan sehari-hari adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mampu mengendalikan diri dalam kondisi apapun"
+              },
+              {
+                "id": "B",
+                "text": "Menjamin hubungan baik dengan setiap orang"
+              },
+              {
+                "id": "C",
+                "text": "Selalu berpakaian menurut keinginannya sendiri"
+              },
+              {
+                "id": "D",
+                "text": "Orang tua memelihara dan mendidik anaknya dengan baik"
+              },
+              {
+                "id": "E",
+                "text": "Setiap siswa wajib memenuhi peraturan yang ada"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Mampu mengendalikan diri mencerminkan keseimbangan hak dan kewajiban.",
+            "moduleId": "module-07",
+            "concept": "keseimbangan hak dan kewajiban",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-18",
+            "pertanyaan": "Contoh hasil konsensus nasional yang harus kita taati adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sistematika dasar negara tidak dapat diubah menurut keadaan"
+              },
+              {
+                "id": "B",
+                "text": "Memperhatikan kepentingan umum di atas kepentingan pribadi"
+              },
+              {
+                "id": "C",
+                "text": "Memasyarakatkan pelaksanaan gerakan disiplin nasional"
+              },
+              {
+                "id": "D",
+                "text": "Mengakui Pancasila sebagai asas dalam kehidupan bermasyarakat, berbangsa, dan bernegara"
+              },
+              {
+                "id": "E",
+                "text": "Mengakui 'Bhinneka Tunggal Ika' sebagai semboyan bangsa Indonesia"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Konsensus nasional utama: mengakui Pancasila sebagai asas kehidupan bermasyarakat, berbangsa, dan bernegara.",
+            "moduleId": "module-07",
+            "concept": "konsensus nasional",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-19",
+            "pertanyaan": "Di bawah ini merupakan kementerian/lembaga di bawah koordinasi Menteri Koordinator Bidang Perekonomian, KECUALI...",
+            "options": [
+              {
+                "id": "A",
+                "text": "BPS"
+              },
+              {
+                "id": "B",
+                "text": "BULOG"
+              },
+              {
+                "id": "C",
+                "text": "BKPM"
+              },
+              {
+                "id": "D",
+                "text": "BAPPENAS"
+              },
+              {
+                "id": "E",
+                "text": "BNN"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "BNN bukan di bawah Kemenko Perekonomian; BNN di bawah koordinasi bidang Polhukam.",
+            "moduleId": "module-07",
+            "concept": "BNN bukan Kemenko Perekonomian",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-20",
+            "pertanyaan": "Berdasarkan Pasal 19 Ayat (1) UUD NRI 1945, anggota DPR dipilih melalui...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Keputusan presiden"
+              },
+              {
+                "id": "B",
+                "text": "Pemilihan umum"
+              },
+              {
+                "id": "C",
+                "text": "Undang-undang"
+              },
+              {
+                "id": "D",
+                "text": "Ketetapan MPR"
+              },
+              {
+                "id": "E",
+                "text": "Menteri"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Anggota DPR dipilih melalui pemilihan umum (Pasal 19 Ayat 1 UUD 1945). Catatan: kunci lampiran menandai 'ketetapan MPR' — itu keliru.",
+            "moduleId": "module-07",
+            "concept": "anggota DPR dipilih melalui pemilu",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-pt-07-21",
+            "pertanyaan": "UUD Negara Kesatuan Republik Indonesia Tahun 1945 terdiri atas...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Pasal-pasal"
+              },
+              {
+                "id": "B",
+                "text": "Pembukaan dan penjelasan"
+              },
+              {
+                "id": "C",
+                "text": "Pembukaan dan batang tubuh"
+              },
+              {
+                "id": "D",
+                "text": "Pembukaan, batang tubuh, dan penjelasan"
+              },
+              {
+                "id": "E",
+                "text": "Pasal, aturan peralihan, dan aturan penjelas"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Kunci lampiran: D. Struktur pra-amandemen: Pembukaan + Batang Tubuh + Penjelasan. Pasca-amandemen: Pembukaan + pasal-pasal (Penjelasan dihapus).",
+            "moduleId": "module-07",
+            "concept": "struktur UUD 1945",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-22",
+            "pertanyaan": "Berikut ini TIDAK termasuk dalam tujuan penyelenggaraan otonomi daerah adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Meningkatkan pelayanan dan kesejahteraan masyarakat"
+              },
+              {
+                "id": "B",
+                "text": "Pengembangan kehidupan demokrasi, keadilan, dan pemerataan"
+              },
+              {
+                "id": "C",
+                "text": "Desentralisasi menghasilkan otonomi daerah"
+              },
+              {
+                "id": "D",
+                "text": "Pemeliharaan hubungan yang serasi antara pusat dan daerah"
+              },
+              {
+                "id": "E",
+                "text": "Mengoptimalkan potensi daerah"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "'Desentralisasi menghasilkan otonomi daerah' adalah proses, bukan tujuan otonomi daerah.",
+            "moduleId": "module-07",
+            "concept": "tujuan otonomi daerah",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-23",
+            "pertanyaan": "Kekuasaan selalu harus dibatasi dengan cara memisah-misahkan kekuasaan ke dalam cabang-cabang yang bersifat check and balances merupakan pernyataan tentang negara yang dimuat oleh...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Zul Afdi Ardian"
+              },
+              {
+                "id": "B",
+                "text": "Jimly Ashiddiqie"
+              },
+              {
+                "id": "C",
+                "text": "Moh. Kusnardi"
+              },
+              {
+                "id": "D",
+                "text": "Harmaily Ibrahim"
+              },
+              {
+                "id": "E",
+                "text": "Montesquieu"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Pernyataan tersebut dikemukakan Jimly Ashiddiqie, ahli hukum tata negara Indonesia.",
+            "moduleId": "module-07",
+            "concept": "Jimly Ashiddiqie / check and balances",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-24",
+            "pertanyaan": "Konsep Trias Politica ditemukan oleh...",
+            "options": [
+              {
+                "id": "A",
+                "text": "John Locke"
+              },
+              {
+                "id": "B",
+                "text": "Montesquieu"
+              },
+              {
+                "id": "C",
+                "text": "Zul Afdi Ardian"
+              },
+              {
+                "id": "D",
+                "text": "Jimly Ashiddiqie"
+              },
+              {
+                "id": "E",
+                "text": "Moh. Kusnardi"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Trias Politica dikemukakan Montesquieu dalam De l'Esprit des Lois. Catatan: kunci lampiran menandai 'Zul Afdi Ardian' — itu keliru.",
+            "moduleId": "module-07",
+            "concept": "Trias Politica Montesquieu",
+            "difficulty": "easy"
+          },
+          {
+            "id": "q-pt-07-25",
+            "pertanyaan": "Buku yang berjudul Two Treatises of Government mengusulkan agar kekuasaan di dalam negara itu dibagi dalam organ-organ negara yang mempunyai fungsi yang berbeda-beda, merupakan karangan...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Montesquieu"
+              },
+              {
+                "id": "B",
+                "text": "Miriam Budiardjo"
+              },
+              {
+                "id": "C",
+                "text": "Zul Afdi Ardian"
+              },
+              {
+                "id": "D",
+                "text": "John Locke"
+              },
+              {
+                "id": "E",
+                "text": "Moh. Kusnardi"
+              }
+            ],
+            "correctOptionId": "D",
+            "pembahasan": "Two Treatises of Government ditulis John Locke (1689). Catatan: kunci lampiran menandai 'Miriam Budiardjo' — itu keliru.",
+            "moduleId": "module-07",
+            "concept": "John Locke / Two Treatises of Government",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-26",
+            "pertanyaan": "Sebagai ideologi terbuka, Pancasila menerima nilai-nilai dari luar seperti praktik musyawarah melalui media sosial. Nilai Pancasila yang terbuka dari ilustrasi di atas ialah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Instrumental"
+              },
+              {
+                "id": "B",
+                "text": "Praktis"
+              },
+              {
+                "id": "C",
+                "text": "Dasar"
+              },
+              {
+                "id": "D",
+                "text": "Vital"
+              },
+              {
+                "id": "E",
+                "text": "Ruhani"
+              }
+            ],
+            "correctOptionId": "B",
+            "pembahasan": "Kunci lampiran: B (Praktis). Praktik musyawarah melalui media sosial adalah nilai praksis — dimensi yang paling lentur terhadap perubahan zaman. Catatan: secara teknis, nilai instrumental juga bersifat kontekstual; namun ilustrasi 'praktik' lebih tepat dimaknai sebagai praksis.",
+            "moduleId": "module-07",
+            "concept": "nilai praksis dan ideologi terbuka",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-27",
+            "pertanyaan": "'Raja menjalankan dengan setia kelima pantangan.' Pernyataan tersebut ditemukan dalam kitab yang ditulis oleh...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Mpu Prapanca"
+              },
+              {
+                "id": "B",
+                "text": "Mpu Tantular"
+              },
+              {
+                "id": "C",
+                "text": "Mpu Seda"
+              },
+              {
+                "id": "D",
+                "text": "Mpu Panuluh"
+              },
+              {
+                "id": "E",
+                "text": "Gajah Mada"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Kunci lampiran: A (Mpu Prapanca, Negarakertagama). Konteks 'kelima pantangan' pada Negarakertagama berbeda dari 'Pancasila' pada Sutasoma karya Mpu Tantular.",
+            "moduleId": "module-07",
+            "concept": "Mpu Prapanca / Negarakertagama",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-28",
+            "pertanyaan": "Pada salah satu kitab yang ditulis pada zaman Majapahit, terdapat istilah Pancasila. Istilah tersebut merujuk pada lima tingkah laku yang utama. Kitab tersebut adalah kitab...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Sutasoma"
+              },
+              {
+                "id": "B",
+                "text": "Mahabharata"
+              },
+              {
+                "id": "C",
+                "text": "Arjunawiwaha"
+              },
+              {
+                "id": "D",
+                "text": "Bharatayuddha"
+              },
+              {
+                "id": "E",
+                "text": "Negarakertagama"
+              }
+            ],
+            "correctOptionId": "A",
+            "pembahasan": "Istilah Pancasila (lima tingkah laku utama) terdapat dalam Kakawin Sutasoma karya Mpu Tantular. Catatan: kunci lampiran menandai 'Negarakertagama' — itu keliru; Negarakertagama memuat 'kelima pantangan' dalam konteks berbeda.",
+            "moduleId": "module-07",
+            "concept": "Sutasoma / Pancasila",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-29",
+            "pertanyaan": "Dokuritsu Junbi Coosakai terdiri dari Badan Perundingan dan Kantor Tata Usaha. Tokoh yang menjabat sebagai kepala Kantor Tata Usaha adalah...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Hirohito"
+              },
+              {
+                "id": "B",
+                "text": "Ichibangase Yosio"
+              },
+              {
+                "id": "C",
+                "text": "R.P. Suroso"
+              },
+              {
+                "id": "D",
+                "text": "Toyohito Masuda"
+              },
+              {
+                "id": "E",
+                "text": "Radjiman Wedyodinigrat"
+              }
+            ],
+            "correctOptionId": "C",
+            "pembahasan": "R.P. Suroso menjabat kepala Kantor Tata Usaha (kepala sekretariat) BPUPK/Dokuritsu Junbi Coosakai.",
+            "moduleId": "module-07",
+            "concept": "R.P. Suroso / kepala Kantor Tata Usaha BPUPK",
+            "difficulty": "medium"
+          },
+          {
+            "id": "q-pt-07-30",
+            "pertanyaan": "Konsep negara yang didasarkan pada gagasan Spinoza, Hegel, dan Adam Müller disampaikan dalam sidang BPUPK yang pertama oleh...",
+            "options": [
+              {
+                "id": "A",
+                "text": "Muhammad Yamin"
+              },
+              {
+                "id": "B",
+                "text": "Muhammad Hatta"
+              },
+              {
+                "id": "C",
+                "text": "R.P. Suroso"
+              },
+              {
+                "id": "D",
+                "text": "Soekarno"
+              },
+              {
+                "id": "E",
+                "text": "Supomo"
+              }
+            ],
+            "correctOptionId": "E",
+            "pembahasan": "Soepomo menyampaikan gagasan negara integralistik yang bersumber dari Spinoza, Hegel, dan Adam Müller.",
+            "moduleId": "module-07",
+            "concept": "Soepomo / negara integralistik",
+            "difficulty": "medium"
+          }
+        ]
+      },
+      "finalQuestionIds": [],
+      "chapterId": "bab-2"
+    }
+  ]
+}

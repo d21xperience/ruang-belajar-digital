@@ -26,29 +26,37 @@
           <g class="chart-grid">
             <template v-for="(tick, i) in yTicks" :key="i">
               <line
-                :x1="PAD_L" :x2="W - PAD_R"
-                :y1="yPos(tick)" :y2="yPos(tick)"
-                stroke="#E0E6EC" stroke-dasharray="2 2"
+                :x1="PAD_L"
+                :x2="W - PAD_R"
+                :y1="yPos(tick)"
+                :y2="yPos(tick)"
+                stroke="#E0E6EC"
+                stroke-dasharray="2 2"
               />
-              <text
-                :x="PAD_L - 6" :y="yPos(tick) + 4"
-                text-anchor="end"
-                class="chart-label"
-              >{{ tick }}</text>
+              <text :x="PAD_L - 6" :y="yPos(tick) + 4" text-anchor="end" class="chart-label">
+                {{ tick }}
+              </text>
             </template>
           </g>
 
           <!-- Garis KKM -->
           <line
-            :x1="PAD_L" :x2="W - PAD_R"
-            :y1="yPos(passingScore)" :y2="yPos(passingScore)"
-            stroke="#C9A227" stroke-width="1.5" stroke-dasharray="6 3"
+            :x1="PAD_L"
+            :x2="W - PAD_R"
+            :y1="yPos(passingScore)"
+            :y2="yPos(passingScore)"
+            stroke="#C9A227"
+            stroke-width="1.5"
+            stroke-dasharray="6 3"
           />
           <text
-            :x="W - PAD_R" :y="yPos(passingScore) - 4"
+            :x="W - PAD_R"
+            :y="yPos(passingScore) - 4"
             text-anchor="end"
             class="chart-kkm-label"
-          >KKM {{ passingScore }}</text>
+          >
+            KKM {{ passingScore }}
+          </text>
 
           <!-- Sumbu X & Y -->
           <line :x1="PAD_L" :x2="W - PAD_R" :y1="H - PAD_B" :y2="H - PAD_B" stroke="#A0AAB5" />
@@ -87,7 +95,9 @@
             :y="H - PAD_B + 16"
             text-anchor="middle"
             class="chart-label"
-          >#{{ i }}</text>
+          >
+            #{{ i }}
+          </text>
         </svg>
       </div>
     </template>
@@ -129,9 +139,7 @@ function yPos(score) {
 }
 
 function polylinePoints(s) {
-  return s.scores
-    .map((score, i) => `${xPos(i, s.scores.length)},${yPos(score)}`)
-    .join(' ')
+  return s.scores.map((score, i) => `${xPos(i, s.scores.length)},${yPos(score)}`).join(' ')
 }
 
 // Warna konsisten per modul
@@ -145,14 +153,16 @@ function colorFor(moduleId) {
 </script>
 
 <style scoped>
-.progress-chart { padding: 8px 0; }
+.progress-chart {
+  padding: 8px 0;
+}
 .chart-empty {
   padding: 40px 20px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
   font-size: 0.9rem;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 6px;
 }
 .chart-legend {
@@ -166,7 +176,7 @@ function colorFor(moduleId) {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
 }
 .legend-dot {
   width: 10px;
@@ -187,12 +197,12 @@ function colorFor(moduleId) {
 .chart-label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
-  fill: #5B6B7C;
+  fill: #5b6b7c;
 }
 .chart-kkm-label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
-  fill: #C9A227;
+  fill: #c9a227;
   font-weight: 700;
 }
 </style>

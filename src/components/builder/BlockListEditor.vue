@@ -2,9 +2,22 @@
   <div class="block-list-editor">
     <div class="list-head">
       <span class="mono-tag">KONTEN ({{ blocks.length }} blok)</span>
-      <q-btn-dropdown outline dense size="sm" icon="add" label="Tambah Blok" content-class="block-add-menu">
+      <q-btn-dropdown
+        outline
+        dense
+        size="sm"
+        icon="add"
+        label="Tambah Blok"
+        content-class="block-add-menu"
+      >
         <q-list dense>
-          <q-item v-for="opt in blockTypeOptions" :key="opt.type" clickable v-close-popup @click="addBlock(opt.type)">
+          <q-item
+            v-for="opt in blockTypeOptions"
+            :key="opt.type"
+            clickable
+            v-close-popup
+            @click="addBlock(opt.type)"
+          >
             <q-item-section avatar>
               <q-icon :name="opt.icon" size="18px" />
             </q-item-section>
@@ -27,13 +40,28 @@
     </div>
 
     <!-- ═══════ DRAGGABLE (vue-draggable-plus) ═══════ -->
-    <VueDraggable v-else v-model="localBlocks" :animation="180" :delay="120" :delay-on-touch-only="true"
-      :touch-start-threshold="8" handle=".be-handle" ghost-class="block-ghost" drag-class="block-drag"
-      chosen-class="block-chosen" @end="onDragEnd">
+    <VueDraggable
+      v-else
+      v-model="localBlocks"
+      :animation="180"
+      :delay="120"
+      :delay-on-touch-only="true"
+      :touch-start-threshold="8"
+      handle=".be-handle"
+      ghost-class="block-ghost"
+      drag-class="block-drag"
+      chosen-class="block-chosen"
+      @end="onDragEnd"
+    >
       <div v-for="(block, i) in localBlocks" :key="block._id || i" class="block-wrapper">
-        <BlockEditor :block="block" :index="i" @update="(payload) => $emit('update', i, payload)"
-          @delete="$emit('delete', i)" @duplicate="$emit('duplicate', i)"
-          @paste-image="(payload) => onPasteImage(i, payload)" />
+        <BlockEditor
+          :block="block"
+          :index="i"
+          @update="(payload) => $emit('update', i, payload)"
+          @delete="$emit('delete', i)"
+          @duplicate="$emit('duplicate', i)"
+          @paste-image="(payload) => onPasteImage(i, payload)"
+        />
       </div>
     </VueDraggable>
   </div>
@@ -67,7 +95,12 @@ function addBlock(type) {
 }
 
 const localBlocks = ref([...props.blocks])
-watch(() => props.blocks, (v) => { localBlocks.value = [...v] })
+watch(
+  () => props.blocks,
+  (v) => {
+    localBlocks.value = [...v]
+  },
+)
 
 function onDragEnd(evt) {
   const { oldIndex, newIndex } = evt
@@ -94,9 +127,6 @@ function onPasteImage(fromIndex, payload) {
     },
   })
 }
-
-
-
 </script>
 
 <style scoped>
@@ -111,16 +141,16 @@ function onPasteImage(fromIndex, payload) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .empty-note {
   padding: 24px 20px;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--ink-500, #5B6B7C);
-  background: var(--paper, #F4F6F8);
-  border: 1px dashed var(--border, #D8DEE5);
+  color: var(--ink-500, #5b6b7c);
+  background: var(--paper, #f4f6f8);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 6px;
   line-height: 1.7;
 }
@@ -140,8 +170,8 @@ function onPasteImage(fromIndex, payload) {
 
 .block-ghost {
   opacity: 0.4;
-  background: var(--gold-100, #F3E7C4);
-  border: 1px dashed var(--gold-500, #C9A227);
+  background: var(--gold-100, #f3e7c4);
+  border: 1px dashed var(--gold-500, #c9a227);
   border-radius: 6px;
 }
 

@@ -36,3 +36,5 @@ quasar build
 ### Customize the configuration
 
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).
+
+Ganti password siswa demo: node scripts/hash-password.mjs <password-baru> → tempel ke students.json.

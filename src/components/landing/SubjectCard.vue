@@ -32,13 +32,13 @@
       </div>
     </div>
 
-    <!-- Preview modul (jika ada) -->
-    <div v-if="previewModules.length" class="sc-preview">
-      <div class="sc-preview-label">Isi modul:</div>
+    <!-- Preview Bab (jika ada) -->
+    <div v-if="previewChapters.length" class="sc-preview">
+      <div class="sc-preview-label">Struktur Bab:</div>
       <ul class="sc-preview-list">
-        <li v-for="mod in previewModules" :key="mod.id">
-          <span class="sc-preview-num">{{ String(mod.urutan).padStart(2, '0') }}</span>
-          <span class="sc-preview-name">{{ mod.judulShort || mod.judul }}</span>
+        <li v-for="chap in previewChapters" :key="chap.id">
+          <span class="sc-preview-num">{{ String(chap.urutan).padStart(2, '0') }}</span>
+          <span class="sc-preview-name">{{ chap.judul }}</span>
         </li>
       </ul>
     </div>
@@ -67,6 +67,7 @@ const props = defineProps({
 const emit = defineEmits(['select'])
 
 const modules = computed(() => contentRepo.getModulesBySubject(props.subject.id))
+const chapters = computed(() => contentRepo.getChaptersBySubject(props.subject.id))
 
 const moduleCount = computed(() => modules.value.length)
 
@@ -80,7 +81,7 @@ const passingScore = computed(() => {
   return meta?.passingScore ?? LEARNING_CONFIG.passingScore
 })
 
-const previewModules = computed(() => modules.value.slice(0, 3))
+const previewChapters = computed(() => chapters.value.slice(0, 3))
 
 const hasContent = computed(() => modules.value.length > 0)
 
@@ -96,8 +97,8 @@ function onClick() {
   display: flex;
   flex-direction: column;
   padding: 20px;
-  background: #FFFFFF;
-  border: 1px solid var(--border, #D8DEE5);
+  background: #ffffff;
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 12px;
   transition: all 0.2s ease;
   overflow: hidden;
@@ -110,11 +111,11 @@ function onClick() {
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--subject-color, #C9A227);
+  background: var(--subject-color, #c9a227);
 }
 
 .subject-card:hover {
-  border-color: var(--subject-color, #C9A227);
+  border-color: var(--subject-color, #c9a227);
   transform: translateY(-3px);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
@@ -132,8 +133,8 @@ function onClick() {
   width: 48px;
   height: 48px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--subject-color, #C9A227) 15%, transparent);
-  color: var(--subject-color, #C9A227);
+  background: color-mix(in srgb, var(--subject-color, #c9a227) 15%, transparent);
+  color: var(--subject-color, #c9a227);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -147,7 +148,7 @@ function onClick() {
 .sc-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   margin: 0 0 2px;
   line-height: 1.3;
 }
@@ -155,7 +156,7 @@ function onClick() {
 .sc-tingkat {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   letter-spacing: 0.04em;
 }
 
@@ -163,7 +164,7 @@ function onClick() {
 .sc-desc {
   font-size: 0.85rem;
   line-height: 1.6;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   margin: 0 0 16px;
   flex: 1;
 }
@@ -175,8 +176,8 @@ function onClick() {
   gap: 8px;
   padding: 10px 0;
   margin-bottom: 14px;
-  border-top: 1px dashed var(--border, #D8DEE5);
-  border-bottom: 1px dashed var(--border, #D8DEE5);
+  border-top: 1px dashed var(--border, #d8dee5);
+  border-bottom: 1px dashed var(--border, #d8dee5);
 }
 
 .sc-stat {
@@ -191,12 +192,12 @@ function onClick() {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .sc-stat-label {
   font-size: 0.68rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -204,7 +205,7 @@ function onClick() {
 .sc-stat-divider {
   width: 1px;
   height: 24px;
-  background: var(--border, #D8DEE5);
+  background: var(--border, #d8dee5);
 }
 
 /* ═══ Preview ═══ */
@@ -215,7 +216,7 @@ function onClick() {
 .sc-preview-label {
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   margin-bottom: 6px;
 }
 
@@ -238,12 +239,12 @@ function onClick() {
 .sc-preview-num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
-  color: var(--subject-color, #C9A227);
+  color: var(--subject-color, #c9a227);
   font-weight: 700;
 }
 
 .sc-preview-name {
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -254,10 +255,10 @@ function onClick() {
   gap: 6px;
   align-items: center;
   padding: 10px 12px;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 6px;
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
 }
 
@@ -269,15 +270,17 @@ function onClick() {
   gap: 6px;
   width: 100%;
   padding: 12px 16px;
-  background: var(--subject-color, #C9A227);
-  color: #FFFFFF;
+  background: var(--subject-color, #c9a227);
+  color: #ffffff;
   border: none;
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.15s, transform 0.15s;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
   min-height: 44px;
 }
 
@@ -291,13 +294,13 @@ function onClick() {
 }
 
 .sc-cta:focus-visible {
-  outline: 2px solid var(--navy-900, #0B1F33);
+  outline: 2px solid var(--navy-900, #0b1f33);
   outline-offset: 2px;
 }
 
 .sc-cta:disabled {
-  background: var(--border, #D8DEE5);
-  color: var(--ink-500, #5B6B7C);
+  background: var(--border, #d8dee5);
+  color: var(--ink-500, #5b6b7c);
   cursor: not-allowed;
 }
 </style>

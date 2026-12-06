@@ -98,7 +98,7 @@ export function validateContent(content) {
       fail('finalTest.questions harus array')
     }
     // Cek jumlah sesuai ekspektasi (longgar: hanya warning jika berbeda)
-    const expectedCount = 35
+    const expectedCount = 45
     if (content.finalTest.questions.length !== expectedCount) {
       console.warn(
         `[Content Validation] finalTest memiliki ${content.finalTest.questions.length} soal, ` +

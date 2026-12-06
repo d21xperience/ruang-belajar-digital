@@ -1,0 +1,449 @@
+.pdf-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.pdf-fade-leave-to {
+  opacity: 0;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   PDF TARGET
+   Di layar: fixed overlay di atas konten (visible sementara)
+   Di print: diteleport ke atas dokumen via @media print di app.scss
+   ═════════════════════════════════════════════════════════════ */
+.pdf-target {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 794px;
+  /* A4 width at 96dpi */
+  min-height: 100px;
+  background: #ffffff;
+  color: #1b2733;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 40px;
+  z-index: 999998;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+.materi-page {
+  --navy-900: #0b1f33;
+  --navy-700: #16324f;
+  --gold-500: #c9a227;
+  --gold-100: #f3e7c4;
+  --red-500: #a6403f;
+  --red-100: #f1dcdb;
+  --paper: #f4f6f8;
+  --ink-900: #1b2733;
+  --ink-500: #5b6b7c;
+  --border: #d8dee5;
+  min-height: 100vh;
+  background: var(--paper);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink-900);
+}
+
+.mono-tag {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+
+/* ─── Locked ─── */
+.locked-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  min-height: 70vh;
+}
+
+.locked-card {
+  max-width: 520px;
+  padding: 32px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.locked-icon {
+  color: var(--red-500);
+}
+
+.locked-title {
+  font-size: 1.4rem;
+  margin: 12px 0 8px;
+  color: var(--navy-900);
+}
+
+.locked-desc {
+  color: var(--ink-500);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* ─── Drawer ─── */
+.bab-drawer {
+  background: #fff;
+}
+
+.drawer-head {
+  padding: 16px;
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-700) 100%);
+  text-align: center;
+}
+
+.drawer-back-btn {
+  color: #fff;
+}
+
+.drawer-bab-title {
+  color: var(--gold-500);
+}
+
+.drawer-progress :deep(.q-linear-progress__track) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.drawer-progress :deep(.q-linear-progress__model) {
+  background: var(--gold-500);
+}
+
+.drawer-progress-caption {
+  color: #9fb0c0;
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+.drawer-item--active {
+  background: var(--gold-100);
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+.icon-status-selesai {
+  color: #21ba45;
+}
+
+.icon-status-terkunci {
+  color: var(--ink-500);
+}
+
+.icon-status-aktif {
+  color: var(--gold-500);
+}
+
+.icon-status-tersedia {
+  color: var(--ink-500);
+}
+
+/* ─── Container ─── */
+.materi-container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   FAB — Floating Action Button (mobile only)
+   Posisi kanan atas, sejajar dengan header
+   ═════════════════════════════════════════════════════════════ */
+.materi-fab {
+  position: fixed !important;
+  top: 0px;
+  /* ← tepat di bawah header */
+  right: 0px;
+  bottom: auto;
+  /* ← hapus bottom lama */
+  z-index: 1500;
+  /* ← di atas konten, di bawah drawer */
+  box-shadow: 0 4px 12px rgba(11, 31, 51, 0.25);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.materi-fab:active {
+  transform: scale(0.95);
+}
+
+.materi-fab:focus-visible {
+  outline: 3px solid var(--gold-500, #c9a227);
+  outline-offset: 2px;
+}
+
+/* Mobile: sedikit lebih kecil dan rapat */
+@media (max-width: 640px) {
+  .materi-fab {
+    top: 56px;
+    right: 10px;
+  }
+}
+
+/* ─── Stage Card ─── */
+.stage-card {
+  padding: 24px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.stage-title {
+  font-size: 1.4rem;
+  color: var(--navy-900);
+  margin: 8px 0 12px;
+}
+
+.stage-desc {
+  color: var(--ink-500);
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.stage-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.post-history {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* ─── Materi ─── */
+.materi-card {
+  padding: 28px;
+}
+
+.materi-title {
+  font-size: 1.3rem;
+  color: var(--navy-900);
+  margin: 8px 0 16px;
+}
+
+.materi-body p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-900);
+  margin: 0 0 14px;
+}
+
+.materi-callout {
+  background: var(--paper);
+  border-left: 3px solid var(--gold-500);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin: 20px 0;
+}
+
+.callout-label {
+  color: var(--gold-500);
+  margin-bottom: 6px;
+}
+
+.materi-callout ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.materi-callout li {
+  margin-bottom: 4px;
+}
+
+.materi-keywords {
+  margin: 16px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.keyword-tag {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  background: var(--gold-100);
+  color: #8a6a14;
+  border-radius: 12px;
+}
+
+.materi-nav,
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ═════════════════════════════════════════════════════════════
+   MATERI NAV — Responsive
+   Desktop: 1 baris horizontal
+   Mobile: 2 baris (secondary + primary)
+   ═════════════════════════════════════════════════════════════ */
+.materi-nav,
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border, #d8dee5);
+}
+
+.materi-nav-secondary {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* Desktop: tombol lanjutkan melebar, secondary tidak */
+.materi-nav-next {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ═══════ Mobile (≤ 640px) ═══════ */
+@media (max-width: 640px) {
+  .materi-nav {
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    margin-top: 20px;
+  }
+
+  /* Baris 1: Prev + PDF side by side */
+  .materi-nav-secondary {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .materi-nav-secondary>* {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Teks tombol prev tidak di-truncate */
+  .materi-nav-secondary :deep(.q-btn__content) {
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  /* Baris 2: Lanjutkan full width */
+  .materi-nav-next {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  /* Tombol lebih tinggi = mudah ditekan */
+  .materi-nav .q-btn {
+    min-height: 44px;
+  }
+}
+
+/* ─── Quiz ─── */
+.quiz-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.dot-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.quiz-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-500);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.quiz-dot:hover {
+  border-color: var(--navy-700);
+}
+
+.quiz-dot:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+.quiz-dot--answered {
+  background: var(--gold-100);
+  border-color: var(--gold-500);
+  color: var(--navy-900);
+}
+
+.quiz-dot--current {
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 2px rgba(22, 50, 79, 0.15);
+}
+
+.materi-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--ink-500);
+}
+
+/* ─── Tombol ─── */
+.btn-primary-tech {
+  background: var(--gold-500);
+  color: var(--navy-900);
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.btn-ghost-tech {
+  color: var(--navy-700);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* ─── Fokus keyboard ─── */
+:deep(.q-btn:focus-visible) {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 600px) {
+  .stage-card {
+    padding: 20px;
+  }
+
+  .materi-card {
+    padding: 20px;
+  }
+
+  .materi-title {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

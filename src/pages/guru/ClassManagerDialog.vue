@@ -12,20 +12,36 @@
 
       <!-- Create new -->
       <div class="cm-create">
-        <q-input v-model="newNama" outlined dense label="Nama Kelas *"
-          placeholder="contoh: X TKJ 1" class="q-mb-sm" />
-        <q-input v-model="newTahun" outlined dense
-          label="Tahun Ajaran" placeholder="contoh: 2026/2027" class="q-mb-sm" />
-        <q-btn class="btn-primary-tech full-width" unelevated icon="add"
-          label="Tambah Kelas" :disable="!newNama.trim()" @click="doCreate" />
+        <q-input
+          v-model="newNama"
+          outlined
+          dense
+          label="Nama Kelas *"
+          placeholder="contoh: X TKJ 1"
+          class="q-mb-sm"
+        />
+        <q-input
+          v-model="newTahun"
+          outlined
+          dense
+          label="Tahun Ajaran"
+          placeholder="contoh: 2026/2027"
+          class="q-mb-sm"
+        />
+        <q-btn
+          class="btn-primary-tech full-width"
+          unelevated
+          icon="add"
+          label="Tambah Kelas"
+          :disable="!newNama.trim()"
+          @click="doCreate"
+        />
       </div>
 
       <q-separator class="q-my-md" />
 
       <!-- List -->
-      <div v-if="!state.classes.length" class="cm-empty">
-        Belum ada kelas.
-      </div>
+      <div v-if="!state.classes.length" class="cm-empty">Belum ada kelas.</div>
       <div v-else class="cm-list">
         <div v-for="c in state.classes" :key="c.id" class="cm-item">
           <div class="cm-item-info">
@@ -33,13 +49,19 @@
               {{ c.nama }}
               <span v-if="c.tahunAjaran" class="cm-item-year">{{ c.tahunAjaran }}</span>
             </div>
-            <div class="cm-item-meta">
-              {{ countStudents(c.id) }} siswa
-            </div>
+            <div class="cm-item-meta">{{ countStudents(c.id) }} siswa</div>
           </div>
           <div class="cm-item-actions">
             <q-btn flat dense round icon="edit" size="sm" @click="openEdit(c)" />
-            <q-btn flat dense round icon="delete" size="sm" color="negative" @click="confirmDelete(c)" />
+            <q-btn
+              flat
+              dense
+              round
+              icon="delete"
+              size="sm"
+              color="negative"
+              @click="confirmDelete(c)"
+            />
           </div>
         </div>
       </div>
@@ -120,19 +142,5 @@ function confirmDelete(c) {
 }
 </script>
 
-<style scoped>
-.cm-card { width: 90vw; max-width: 460px; padding: 20px; }
-.cm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.cm-head h3 { margin: 0; font-size: 1.15rem; color: var(--navy-900, #0B1F33); }
-.cm-create { padding: 12px; background: var(--paper, #F4F6F8); border-radius: 6px; }
-.cm-empty { padding: 20px; text-align: center; color: var(--ink-500, #5B6B7C); font-size: 0.88rem; }
-.cm-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
-.cm-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #fff; border: 1px solid var(--border, #D8DEE5); border-radius: 6px; }
-.cm-item-name { font-weight: 600; color: var(--navy-900, #0B1F33); font-size: 0.92rem; }
-.cm-item-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--ink-500, #5B6B7C); margin-left: 6px; }
-.cm-item-meta { font-size: 0.78rem; color: var(--ink-500, #5B6B7C); margin-top: 2px; }
-.cm-item-actions { display: flex; gap: 2px; }
-.cm-edit-card { width: 90vw; max-width: 400px; padding: 20px; }
-.cm-edit-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.btn-primary-tech { background: var(--gold-500, #C9A227); color: var(--navy-900, #0B1F33); font-weight: 600; border-radius: 4px; }
-</style>
+
+<style scoped src="../../css/pages/ClassManagerDialog.scss"></style>

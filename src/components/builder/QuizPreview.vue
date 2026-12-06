@@ -20,8 +20,12 @@
 
     <!-- List soal -->
     <div v-else class="qp-list">
-      <div v-for="(q, i) in questions" :key="q.id || i" class="qp-question"
-        :class="{ 'qp-question--warn': hasWarning(q) }">
+      <div
+        v-for="(q, i) in questions"
+        :key="q.id || i"
+        class="qp-question"
+        :class="{ 'qp-question--warn': hasWarning(q) }"
+      >
         <!-- Header soal -->
         <div class="qq-head">
           <div class="qq-num">
@@ -43,16 +47,25 @@
 
         <!-- Opsi -->
         <div v-if="q.options?.length" class="qq-options">
-          <div v-for="opt in q.options" :key="opt.id" class="qq-option" :class="{
-            'qq-option--correct': showAnswers && opt.id === q.correctOptionId,
-            'qq-option--empty': !opt.text?.trim(),
-          }">
+          <div
+            v-for="opt in q.options"
+            :key="opt.id"
+            class="qq-option"
+            :class="{
+              'qq-option--correct': showAnswers && opt.id === q.correctOptionId,
+              'qq-option--empty': !opt.text?.trim(),
+            }"
+          >
             <span class="qq-marker">{{ opt.id }}</span>
             <span class="qq-opt-text">
               {{ opt.text?.trim() || '(kosong)' }}
             </span>
-            <q-icon v-if="showAnswers && opt.id === q.correctOptionId" name="check_circle" size="18px"
-              color="positive" />
+            <q-icon
+              v-if="showAnswers && opt.id === q.correctOptionId"
+              name="check_circle"
+              size="18px"
+              color="positive"
+            />
           </div>
         </div>
         <div v-else class="qq-options-empty">(belum ada opsi jawaban)</div>
@@ -80,9 +93,7 @@ const props = defineProps({
   emptyMessage: { type: String, default: 'Belum ada soal.' },
 })
 
-const warnCount = computed(() =>
-  props.questions.filter((q) => hasWarning(q)).length
-)
+const warnCount = computed(() => props.questions.filter((q) => hasWarning(q)).length)
 
 function hasWarning(q) {
   if (!q.pertanyaan?.trim()) return true
@@ -110,7 +121,7 @@ function difficultyLabel(d) {
 .quiz-preview {
   padding: 16px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -118,17 +129,17 @@ function difficultyLabel(d) {
 .qp-header {
   padding-bottom: 14px;
   margin-bottom: 16px;
-  border-bottom: 2px solid var(--gold-500, #C9A227);
+  border-bottom: 2px solid var(--gold-500, #c9a227);
 }
 
 .qp-title {
   font-size: 1.2rem;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   margin: 0 0 4px;
 }
 
 .qp-subtitle {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-size: 0.85rem;
   margin: 0 0 10px;
 }
@@ -143,21 +154,21 @@ function difficultyLabel(d) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   padding: 3px 10px;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 12px;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .stat-chip--warn {
-  background: #FFF4D6;
-  color: #8A6A14;
+  background: #fff4d6;
+  color: #8a6a14;
 }
 
 /* Empty */
 .qp-empty {
   padding: 40px 20px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .qp-empty p {
@@ -174,15 +185,15 @@ function difficultyLabel(d) {
 
 .qp-question {
   padding: 14px 16px;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border: 1px solid transparent;
-  border-left: 3px solid var(--gold-500, #C9A227);
+  border-left: 3px solid var(--gold-500, #c9a227);
   border-radius: 4px;
 }
 
 .qp-question--warn {
-  border-left-color: #F2C037;
-  background: #FFFCF3;
+  border-left-color: #f2c037;
+  background: #fffcf3;
 }
 
 /* Header soal */
@@ -204,14 +215,14 @@ function difficultyLabel(d) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .qq-concept {
   font-size: 0.7rem;
   padding: 2px 8px;
-  background: var(--gold-100, #F3E7C4);
-  color: #8A6A14;
+  background: var(--gold-100, #f3e7c4);
+  color: #8a6a14;
   border-radius: 3px;
 }
 
@@ -223,32 +234,32 @@ function difficultyLabel(d) {
 }
 
 .qq-diff--easy {
-  background: #E8F7EE;
-  color: #15663A;
+  background: #e8f7ee;
+  color: #15663a;
 }
 
 .qq-diff--medium {
-  background: #FFF4D6;
-  color: #8A6A14;
+  background: #fff4d6;
+  color: #8a6a14;
 }
 
 .qq-diff--hard {
-  background: #FCE4E4;
-  color: #A6403F;
+  background: #fce4e4;
+  color: #a6403f;
 }
 
 /* Pertanyaan */
 .qq-text {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   line-height: 1.5;
   margin-bottom: 12px;
 }
 
 .qq-text--empty {
   font-style: italic;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-weight: 400;
 }
 
@@ -265,21 +276,21 @@ function difficultyLabel(d) {
   gap: 10px;
   padding: 10px 12px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 4px;
   font-size: 0.92rem;
   transition: background 0.15s;
 }
 
 .qq-option--correct {
-  background: #E8F7EE;
+  background: #e8f7ee;
   border-color: #21ba45;
   font-weight: 600;
 }
 
 .qq-option--empty {
   font-style: italic;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .qq-marker {
@@ -289,12 +300,12 @@ function difficultyLabel(d) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 3px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--navy-700, #16324F);
+  color: var(--navy-700, #16324f);
 }
 
 .qq-option--correct .qq-marker {
@@ -308,10 +319,10 @@ function difficultyLabel(d) {
 
 .qq-options-empty {
   padding: 10px;
-  color: var(--red-500, #A6403F);
+  color: var(--red-500, #a6403f);
   font-style: italic;
   font-size: 0.85rem;
-  background: var(--red-100, #F1DCDB);
+  background: var(--red-100, #f1dcdb);
   border-radius: 3px;
 }
 
@@ -320,7 +331,7 @@ function difficultyLabel(d) {
   margin-top: 12px;
   padding: 12px 14px;
   background: #fff;
-  border-left: 3px solid var(--navy-700, #16324F);
+  border-left: 3px solid var(--navy-700, #16324f);
   border-radius: 3px;
 }
 
@@ -332,6 +343,6 @@ function difficultyLabel(d) {
 
 .qq-pembahasan--empty {
   font-style: italic;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 </style>

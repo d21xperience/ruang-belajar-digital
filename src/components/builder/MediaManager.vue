@@ -17,17 +17,28 @@
       <div class="mm-stat" :class="{ 'mm-stat--warn': totalSize > SIZE_WARN }">
         <span class="mono-tag">ESTIMASI UKURAN</span>
         <span class="stat-num">{{ formatBytes(totalSize) }}</span>
-        <span v-if="totalSize > SIZE_WARN" class="stat-warn">
-          ⚠ Disarankan &lt; 5 MB
-        </span>
+        <span v-if="totalSize > SIZE_WARN" class="stat-warn"> ⚠ Disarankan &lt; 5 MB </span>
       </div>
     </div>
 
     <!-- ══════ FILTERS ══════ -->
     <div class="mm-filters">
-      <q-btn-toggle v-model="filterType" :options="filterOptions" dense outline toggle-color="primary" no-caps />
-      <q-input v-model="search" dense outlined clearable placeholder="Cari URL, nama modul, atau ID..."
-        class="mm-search">
+      <q-btn-toggle
+        v-model="filterType"
+        :options="filterOptions"
+        dense
+        outline
+        toggle-color="primary"
+        no-caps
+      />
+      <q-input
+        v-model="search"
+        dense
+        outlined
+        clearable
+        placeholder="Cari URL, nama modul, atau ID..."
+        class="mm-search"
+      >
         <template #prepend><q-icon name="search" /></template>
       </q-input>
     </div>
@@ -36,8 +47,8 @@
     <div v-if="totalSize > SIZE_WARN" class="mm-global-warn">
       <q-icon name="warning" size="18px" />
       <span>
-        Total ukuran media <b>{{ formatBytes(totalSize) }}</b> cukup besar.
-        Pertimbangkan untuk memindahkan media besar ke folder <code>public/</code>
+        Total ukuran media <b>{{ formatBytes(totalSize) }}</b> cukup besar. Pertimbangkan untuk
+        memindahkan media besar ke folder <code>public/</code>
         dan menggunakan URL relatif.
       </span>
     </div>
@@ -45,9 +56,7 @@
     <!-- ══════ EMPTY ══════ -->
     <div v-if="!filteredItems.length" class="mm-empty">
       <q-icon name="perm_media" size="40px" color="grey-5" />
-      <p v-if="!items.length">
-        Belum ada media. Upload gambar atau tambahkan URL di Form Editor.
-      </p>
+      <p v-if="!items.length">Belum ada media. Upload gambar atau tambahkan URL di Form Editor.</p>
       <p v-else>Tidak ada media yang cocok dengan filter.</p>
     </div>
 
@@ -56,14 +65,17 @@
       <div v-for="item in filteredItems" :key="item.id" class="mm-card">
         <!-- Preview -->
         <div class="mm-preview">
-          <img v-if="item.type === 'image' && item.src" :src="item.src" :alt="item.alt || 'media'" loading="lazy"
-            @error="onImgError(item.id)" />
+          <img
+            v-if="item.type === 'image' && item.src"
+            :src="item.src"
+            :alt="item.alt || 'media'"
+            loading="lazy"
+            @error="onImgError(item.id)"
+          />
           <div v-else-if="item.type === 'audio'" class="mm-audio-icon">
             <q-icon name="audiotrack" size="40px" color="primary" />
           </div>
-          <div v-if="imgErrors.has(item.id)" class="mm-img-error">
-            Gagal dimuat
-          </div>
+          <div v-if="imgErrors.has(item.id)" class="mm-img-error">Gagal dimuat</div>
 
           <!-- Type badge -->
           <div class="mm-badge" :class="item.isBase64 ? 'mm-badge--b64' : 'mm-badge--url'">
@@ -84,8 +96,12 @@
           </div>
 
           <div class="mm-usage">
-            <span v-for="(u, i) in item.usage.slice(0, 3)" :key="i" class="usage-chip"
-              :title="`${u.moduleId} / ${u.sectionId} / block ${u.blockIndex + 1}`">
+            <span
+              v-for="(u, i) in item.usage.slice(0, 3)"
+              :key="i"
+              class="usage-chip"
+              :title="`${u.moduleId} / ${u.sectionId} / block ${u.blockIndex + 1}`"
+            >
               {{ moduleLabel(u.moduleId) }}
             </span>
             <span v-if="item.usage.length > 3" class="usage-more">
@@ -99,7 +115,15 @@
           <q-btn flat dense round size="sm" icon="content_copy" @click="copySrc(item)">
             <q-tooltip>Copy src ke clipboard</q-tooltip>
           </q-btn>
-          <q-btn flat dense round size="sm" icon="delete" color="negative" @click="confirmDelete(item)">
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="delete"
+            color="negative"
+            @click="confirmDelete(item)"
+          >
             <q-tooltip>Hapus dari semua tempat ({{ item.usage.length }})</q-tooltip>
           </q-btn>
         </div>
@@ -202,9 +226,7 @@ async function copySrc(item) {
 }
 
 function confirmDelete(item) {
-  const usageText = item.usage.length === 1
-    ? '1 tempat'
-    : `${item.usage.length} tempat`
+  const usageText = item.usage.length === 1 ? '1 tempat' : `${item.usage.length} tempat`
   $q.dialog({
     title: 'Hapus Media',
     message: `Media ini digunakan di ${usageText}. Menghapus akan mengosongkan ${usageText} tersebut. Lanjutkan?`,
@@ -232,7 +254,7 @@ function confirmDelete(item) {
 .mm-stat {
   padding: 12px 14px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   display: flex;
   flex-direction: column;
@@ -240,31 +262,31 @@ function confirmDelete(item) {
 }
 
 .mm-stat--warn {
-  border-color: #F2C037;
-  background: #FFFCF3;
+  border-color: #f2c037;
+  background: #fffcf3;
 }
 
 .mono-tag {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   letter-spacing: 0.05em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .stat-num {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   font-family: 'IBM Plex Mono', monospace;
 }
 
 .mm-stat--warn .stat-num {
-  color: #8A6A14;
+  color: #8a6a14;
 }
 
 .stat-warn {
   font-size: 0.7rem;
-  color: #8A6A14;
+  color: #8a6a14;
 }
 
 /* ══════ Filters ══════ */
@@ -287,11 +309,11 @@ function confirmDelete(item) {
   gap: 10px;
   align-items: flex-start;
   padding: 12px 14px;
-  background: #FFF4D6;
-  border-left: 3px solid #F2C037;
+  background: #fff4d6;
+  border-left: 3px solid #f2c037;
   border-radius: 4px;
   font-size: 0.85rem;
-  color: #8A6A14;
+  color: #8a6a14;
   line-height: 1.6;
   margin-bottom: 14px;
 }
@@ -307,9 +329,9 @@ function confirmDelete(item) {
 .mm-empty {
   padding: 60px 20px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   background: #fff;
-  border: 1px dashed var(--border, #D8DEE5);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -327,7 +349,7 @@ function confirmDelete(item) {
 
 .mm-card {
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   overflow: hidden;
   display: flex;
@@ -340,7 +362,7 @@ function confirmDelete(item) {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -360,7 +382,7 @@ function confirmDelete(item) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #EAF2FA, #F4F6F8);
+  background: linear-gradient(135deg, #eaf2fa, #f4f6f8);
 }
 
 .mm-img-error {
@@ -369,8 +391,8 @@ function confirmDelete(item) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--red-100, #F1DCDB);
-  color: var(--red-500, #A6403F);
+  background: var(--red-100, #f1dcdb);
+  color: var(--red-500, #a6403f);
   font-size: 0.78rem;
 }
 
@@ -387,13 +409,13 @@ function confirmDelete(item) {
 }
 
 .mm-badge--b64 {
-  background: #C9A227;
-  color: #0B1F33;
+  background: #c9a227;
+  color: #0b1f33;
 }
 
 .mm-badge--url {
-  background: #E5EBF1;
-  color: #16324F;
+  background: #e5ebf1;
+  color: #16324f;
 }
 
 /* Info */
@@ -416,21 +438,21 @@ function confirmDelete(item) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--navy-700, #16324F);
+  color: var(--navy-700, #16324f);
 }
 
 .mm-mime {
   font-size: 0.65rem;
   padding: 1px 6px;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 3px;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .mm-url {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   word-break: break-all;
   line-height: 1.4;
   max-height: 2.8em;
@@ -444,21 +466,21 @@ function confirmDelete(item) {
   flex-wrap: wrap;
   margin-top: auto;
   padding-top: 6px;
-  border-top: 1px dashed var(--border, #D8DEE5);
+  border-top: 1px dashed var(--border, #d8dee5);
 }
 
 .usage-chip {
   font-size: 0.68rem;
   padding: 2px 7px;
-  background: var(--gold-100, #F3E7C4);
-  color: #8A6A14;
+  background: var(--gold-100, #f3e7c4);
+  color: #8a6a14;
   border-radius: 10px;
   font-weight: 600;
 }
 
 .usage-more {
   font-size: 0.68rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   align-self: center;
 }
 
@@ -468,8 +490,8 @@ function confirmDelete(item) {
   justify-content: flex-end;
   gap: 2px;
   padding: 6px 8px;
-  background: var(--paper, #F4F6F8);
-  border-top: 1px solid var(--border, #D8DEE5);
+  background: var(--paper, #f4f6f8);
+  border-top: 1px solid var(--border, #d8dee5);
 }
 
 @media (max-width: 600px) {

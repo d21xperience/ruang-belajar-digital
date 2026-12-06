@@ -1,18 +1,8 @@
 // src/composables/useAuth.js
-// =============================================================
-// Autentikasi guru berbasis static credentials (teachers.json).
-// Session disimpan di sessionStorage (default) atau localStorage.
-// =============================================================
-
 import { ref, computed } from 'vue'
-import teachersConfig from '../config/teachers.json'
-import { sha256 } from '../utils/passwordHash'
+import { authService } from '../services/authService'
 
 const SESSION_KEY = 'ppkn-auth-v1'
-
-// ═══════════════════════════════════════════════════════════
-// Module-level state (shared singleton)
-// ═══════════════════════════════════════════════════════════
 const currentUser = ref(loadSession())
 
 function loadSession() {
@@ -20,7 +10,6 @@ function loadSession() {
     const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY)
     if (!raw) return null
     const data = JSON.parse(raw)
-    // Cek expiry (7 hari untuk remember-me)
     if (data.expiresAt && Date.now() > data.expiresAt) {
       clearSession()
       return null
@@ -55,44 +44,26 @@ function clearSession() {
   }
 }
 
-// ═══════════════════════════════════════════════════════════
-// Composable
-// ═══════════════════════════════════════════════════════════
 export function useAuth() {
   const isAuthenticated = computed(() => !!currentUser.value)
-  const isAdmin = computed(() => currentUser.value?.role === 'admin')
+  const role = computed(() => currentUser.value?.role || null)
+  const isAdmin = computed(() => role.value === 'admin')
+  const isTeacher = computed(() => role.value === 'teacher' || role.value === 'guru')
+  const isSiswa = computed(() => role.value === 'siswa')
 
-  /**
-   * Login dengan username + password.
-   * @param {string} username
-   * @param {string} password
-   * @param {boolean} remember
-   * @returns {Promise<{ok:boolean, user?:object, error?:string}>}
-   */
   async function login(username, password, remember = false) {
-    const u = String(username || '')
-      .trim()
-      .toLowerCase()
-    const p = String(password || '')
+    try {
+      // Panggil service (saat ini menggunakan Mock)
+      const result = await authService.login({ identifier: username, password })
 
-    if (!u || !p) {
-      return { ok: false, error: 'Username dan password wajib diisi.' }
+      saveSession(result.user, remember)
+      return { ok: true, user: result.user }
+    } catch (err) {
+      return {
+        ok: false,
+        error: err.message || 'Username atau password salah.',
+      }
     }
-
-    const teacher = teachersConfig.teachers.find(
-      (t) => t.username.toLowerCase() === u && t.active !== false,
-    )
-    if (!teacher) {
-      return { ok: false, error: 'Username tidak ditemukan.' }
-    }
-
-    const hash = await sha256(p)
-    if (hash !== teacher.passwordHash) {
-      return { ok: false, error: 'Password salah.' }
-    }
-
-    saveSession(teacher, remember)
-    return { ok: true, user: teacher }
   }
 
   function logout() {
@@ -102,7 +73,10 @@ export function useAuth() {
   return {
     currentUser,
     isAuthenticated,
+    role,
     isAdmin,
+    isTeacher,
+    isSiswa,
     login,
     logout,
   }

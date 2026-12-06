@@ -55,12 +55,15 @@ export function resetState() {
 }
 
 // ─────────────────────────── Classes ───────────────────────────
-export function createClass(state, nama, tahunAjaran = '') {
+// Cari fungsi createClass, lalu ubah menjadi:
+
+export function createClass(state, nama, tahunAjaran = '', semester = 'Ganjil') {
   const id = `cls-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
   state.classes.push({
     id,
     nama: String(nama).trim(),
     tahunAjaran: String(tahunAjaran).trim(),
+    semester: String(semester).trim(), // <-- Tambahan
     createdAt: new Date().toISOString(),
   })
   if (!state.activeClassId) state.activeClassId = id
@@ -105,6 +108,78 @@ export function studentKey(name, cls) {
   return `${s(name)}@${s(cls)}`
 }
 
+// ─────────────────────────── Students (Manual & Bulk) ───────────────────────────
+
+export function addStudentManual(state, classId, studentData) {
+  const cls = state.classes.find((c) => c.id === classId)
+  if (!cls) return { success: false, error: 'Kelas tidak ditemukan.' }
+
+  if (!state.students[classId]) state.students[classId] = {}
+
+  const key = studentKey(studentData.name, cls.nama)
+
+  if (state.students[classId][key]) {
+    return { success: false, error: 'Siswa dengan nama ini sudah ada di kelas.' }
+  }
+
+  const now = new Date().toISOString()
+  const record = {
+    key,
+    name: studentData.name,
+    class: cls.nama,
+    nis: studentData.nis || '',
+    firstImportedAt: now,
+    lastImportedAt: null, // Null karena belum import progres JSON
+    importCount: 0,
+    subjects: [],
+    progress: {
+      modules: {},
+      finalTests: {},
+    },
+    contentVersion: null,
+  }
+
+  state.students[classId][key] = record
+  saveState(state)
+  return { success: true, record }
+}
+
+export function addStudentsBulk(state, classId, studentsArray) {
+  const cls = state.classes.find((c) => c.id === classId)
+  if (!cls) return { successCount: 0, failedCount: 0, error: 'Kelas tidak ditemukan.' }
+
+  if (!state.students[classId]) state.students[classId] = {}
+
+  let successCount = 0
+  let failedCount = 0
+  const now = new Date().toISOString()
+
+  for (const student of studentsArray) {
+    const key = studentKey(student.name, cls.nama)
+
+    if (state.students[classId][key]) {
+      failedCount++
+      continue
+    }
+
+    state.students[classId][key] = {
+      key,
+      name: student.name,
+      class: cls.nama,
+      nis: student.nis || '',
+      firstImportedAt: now,
+      lastImportedAt: null,
+      importCount: 0,
+      subjects: [],
+      progress: { modules: {}, finalTests: {} },
+      contentVersion: null,
+    }
+    successCount++
+  }
+
+  saveState(state)
+  return { successCount, failedCount }
+}
 // ✅ SESUDAH
 export function addStudentImport(state, classId, shareData) {
   if (!state.students[classId]) state.students[classId] = {}
@@ -218,4 +293,6 @@ export default {
   removeStudent,
   getStudents,
   studentKey,
+  addStudentManual, // <-- Tambahkan ini
+  addStudentsBulk, // <-- Tambahkan ini
 }

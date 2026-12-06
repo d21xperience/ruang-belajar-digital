@@ -1,6 +1,4 @@
 // src/composables/useLearningProgress.js
-// =============================================================
-
 import { ref, computed } from 'vue'
 import repo from '../repositories/learningStateRepository'
 import contentRepo from '../repositories/contentRepository'
@@ -16,7 +14,6 @@ function refresh() {
 export function useLearningProgress() {
   const { activeSubjectId } = useSubject()
 
-  // ═══ Filter modul by active subject ═══
   const orderedModules = computed(() => {
     const modules = contentRepo.getModulesBySubject(activeSubjectId.value)
     return [...modules].sort((a, b) => (a.urutan || 0) - (b.urutan || 0))
@@ -24,10 +21,18 @@ export function useLearningProgress() {
 
   const globalProgress = computed(() => repo.getGlobalProgress(state.value, orderedModules.value))
 
+  function getChapterModules(moduleId) {
+    const targetModule = orderedModules.value.find((m) => m.id === moduleId)
+    if (!targetModule) return []
+    return orderedModules.value.filter((m) => m.chapterId === targetModule.chapterId)
+  }
+
   function moduleStatus(moduleId) {
     const p = repo.getModuleProgress(state.value, moduleId)
-    const idx = orderedModules.value.findIndex((m) => m.id === moduleId)
-    const unlocked = repo.isModuleUnlocked(state.value, orderedModules.value, idx)
+    const chapterModules = getChapterModules(moduleId)
+    const idxInChapter = chapterModules.findIndex((m) => m.id === moduleId)
+    const unlocked = repo.isModuleUnlocked(state.value, chapterModules, idxInChapter)
+    
     if (p.passed) return 'passed'
     if (!unlocked) return 'locked'
     if (p.postTestAttempts > 0 || p.freeTestCompleted) return 'active'
@@ -35,14 +40,30 @@ export function useLearningProgress() {
   }
 
   function isUnlocked(moduleId) {
-    const idx = orderedModules.value.findIndex((m) => m.id === moduleId)
-    if (idx < 0) return false
-    return repo.isModuleUnlocked(state.value, orderedModules.value, idx)
+    const chapterModules = getChapterModules(moduleId)
+    const idxInChapter = chapterModules.findIndex((m) => m.id === moduleId)
+    if (idxInChapter < 0) return false
+    return repo.isModuleUnlocked(state.value, chapterModules, idxInChapter)
   }
 
-  function moduleProgress(moduleId) {
-    return repo.getModuleProgress(state.value, moduleId)
+  // ═══ Final Test per Bab ═══
+  function isChapterFinalTestUnlocked(chapterId) {
+    const chapterModules = orderedModules.value.filter(m => m.chapterId === chapterId)
+    return repo.isChapterFinalTestUnlocked(state.value, chapterModules)
   }
+
+  function chapterFinalTestState(chapterId) {
+    return state.value.chapterFinalTests?.[chapterId] || { attempts: 0, bestScore: 0, completed: false }
+  }
+
+  function recordFinalTest(chapterId, score) {
+    const meta = contentRepo.getFinalTestMetaByChapter(activeSubjectId.value, chapterId)
+    const passing = meta?.passingScore ?? LEARNING_CONFIG.passingScore
+    repo.recordChapterFinalTest(state.value, chapterId, score, passing)
+    refresh()
+  }
+
+  function moduleProgress(moduleId) { return repo.getModuleProgress(state.value, moduleId) }
 
   function recordFreeTest(moduleId, score) {
     repo.recordFreeTest(state.value, moduleId, score)
@@ -56,39 +77,13 @@ export function useLearningProgress() {
     refresh()
   }
 
-  function recordFinalTest(score) {
-    const meta = contentRepo.getFinalTestMeta(activeSubjectId.value)
-    const passing = meta?.passingScore ?? LEARNING_CONFIG.passingScore
-    repo.recordFinalTest(state.value, score, passing)
-    refresh()
-  }
-
-  function resetProgress() {
-    repo.resetState()
-    refresh()
-  }
-
-  const finalTestUnlocked = computed(() =>
-    repo.isFinalTestUnlocked(state.value, orderedModules.value),
-  )
-
-  const finalTestState = computed(() => state.value.finalTest)
+  function resetProgress() { repo.resetState(); refresh() }
 
   return {
-    state,
-    activeSubjectId,
-    orderedModules,
-    globalProgress,
-    finalTestUnlocked,
-    finalTestState,
-    moduleStatus,
-    isUnlocked,
-    moduleProgress,
-    recordFreeTest,
-    recordPostTest,
-    recordFinalTest,
-    resetProgress,
-    refresh,
+    state, activeSubjectId, orderedModules, globalProgress,
+    moduleStatus, isUnlocked, moduleProgress, recordFreeTest, recordPostTest,
+    isChapterFinalTestUnlocked, chapterFinalTestState, recordFinalTest,
+    resetProgress, refresh,
   }
 }
 

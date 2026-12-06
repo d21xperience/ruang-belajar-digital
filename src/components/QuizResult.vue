@@ -6,16 +6,26 @@
       {{ passed ? 'Selamat, Anda lulus!' : 'Belum mencapai KKM' }}
     </div>
     <div class="quiz-result__meta">
-      <span>Benar: <b>{{ result.correct }}</b></span>
-      <span>Salah: <b>{{ result.wrong }}</b></span>
-      <span>Total: <b>{{ result.total }}</b></span>
-      <span>KKM: <b>{{ result.passingScore }}</b></span>
+      <span
+        >Benar: <b>{{ result.correct }}</b></span
+      >
+      <span
+        >Salah: <b>{{ result.wrong }}</b></span
+      >
+      <span
+        >Total: <b>{{ result.total }}</b></span
+      >
+      <span
+        >KKM: <b>{{ result.passingScore }}</b></span
+      >
     </div>
 
     <p class="quiz-result__desc">
-      {{ passed
-        ? 'Modul berikutnya telah terbuka di beranda.'
-        : 'Pelajari kembali materi yang belum dipahami, lalu coba lagi.' }}
+      {{
+        passed
+          ? 'Modul berikutnya telah terbuka di beranda.'
+          : 'Pelajari kembali materi yang belum dipahami, lalu coba lagi.'
+      }}
     </p>
 
     <!-- Analisis per modul (untuk final test) -->
@@ -31,14 +41,24 @@
     </div>
 
     <!-- Daftar soal salah (collapsible) -->
-    <q-expansion-item v-if="wrongDetails.length" class="quiz-result__wrong" icon="fact_check"
-      label="Lihat soal yang salah" caption="Beserta jawaban benar dan pembahasan" header-class="text-weight-bold">
+    <q-expansion-item
+      v-if="wrongDetails.length"
+      class="quiz-result__wrong"
+      icon="fact_check"
+      label="Lihat soal yang salah"
+      caption="Beserta jawaban benar dan pembahasan"
+      header-class="text-weight-bold"
+    >
       <div class="wrong-list">
         <div v-for="d in wrongDetails" :key="d.questionId" class="wrong-item">
           <div class="wrong-item__q">{{ d.question }}</div>
           <div class="wrong-item__ans">
-            <span class="wrong">Jawaban Anda: <b>{{ d.userOptionId || '—' }}</b></span>
-            <span class="correct">Jawaban benar: <b>{{ d.correctOptionId }}</b></span>
+            <span class="wrong"
+              >Jawaban Anda: <b>{{ d.userOptionId || '—' }}</b></span
+            >
+            <span class="correct"
+              >Jawaban benar: <b>{{ d.correctOptionId }}</b></span
+            >
           </div>
           <div class="wrong-item__exp"><b>Pembahasan:</b> {{ d.pembahasan }}</div>
         </div>
@@ -90,7 +110,7 @@ const perModule = computed(() => {
 .quiz-result {
   text-align: center;
   padding: 24px;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 8px;
   border: 1px solid var(--border);
 }
@@ -159,7 +179,7 @@ const perModule = computed(() => {
 
 .analysis-bar {
   height: 8px;
-  background: #E0E6EC;
+  background: #e0e6ec;
   border-radius: 4px;
   overflow: hidden;
 }

@@ -8,17 +8,35 @@
     <h3 class="quiz-question__text">{{ question.pertanyaan }}</h3>
 
     <div class="quiz-question__options">
-      <button v-for="opt in question.options" :key="opt.id" type="button" class="quiz-option" :class="{
-        'quiz-option--selected': selectedOptionId === opt.id,
-        'quiz-option--correct': showFeedback && opt.id === question.correctOptionId,
-        'quiz-option--wrong': showFeedback && selectedOptionId === opt.id && opt.id !== question.correctOptionId,
-      }" :aria-pressed="selectedOptionId === opt.id" :disabled="showFeedback" @click="$emit('select', opt.id)">
+      <button
+        v-for="opt in question.options"
+        :key="opt.id"
+        type="button"
+        class="quiz-option"
+        :class="{
+          'quiz-option--selected': selectedOptionId === opt.id,
+          'quiz-option--correct': showFeedback && opt.id === question.correctOptionId,
+          'quiz-option--wrong':
+            showFeedback && selectedOptionId === opt.id && opt.id !== question.correctOptionId,
+        }"
+        :aria-pressed="selectedOptionId === opt.id"
+        :disabled="showFeedback"
+        @click="$emit('select', opt.id)"
+      >
         <span class="quiz-option__marker">{{ opt.id }}</span>
         <span class="quiz-option__text">{{ opt.text }}</span>
-        <q-icon v-if="showFeedback && opt.id === question.correctOptionId" name="check_circle" size="18px"
-          class="quiz-option__icon" />
-        <q-icon v-else-if="showFeedback && selectedOptionId === opt.id" name="cancel" size="18px"
-          class="quiz-option__icon" />
+        <q-icon
+          v-if="showFeedback && opt.id === question.correctOptionId"
+          name="check_circle"
+          size="18px"
+          class="quiz-option__icon"
+        />
+        <q-icon
+          v-else-if="showFeedback && selectedOptionId === opt.id"
+          name="cancel"
+          size="18px"
+          class="quiz-option__icon"
+        />
       </button>
     </div>
 
@@ -60,7 +78,7 @@ defineEmits(['select'])
   padding: 2px 8px;
   border-radius: 3px;
   background: var(--gold-100);
-  color: #8A6A14;
+  color: #8a6a14;
 }
 
 .quiz-question__text {
@@ -83,13 +101,15 @@ defineEmits(['select'])
   gap: 12px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 6px;
   cursor: pointer;
   text-align: left;
   font-size: 0.95rem;
   color: var(--ink-900);
-  transition: border-color 0.15s, background 0.15s;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
   min-height: 48px;
 }
 
@@ -104,12 +124,12 @@ defineEmits(['select'])
 
 .quiz-option--selected {
   border-color: var(--navy-700);
-  background: #F5F8FB;
+  background: #f5f8fb;
 }
 
 .quiz-option--correct {
   border-color: #21ba45;
-  background: #E8F7EE;
+  background: #e8f7ee;
 }
 
 .quiz-option--wrong {

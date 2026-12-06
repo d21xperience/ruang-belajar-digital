@@ -8,6 +8,7 @@ import {
   createWebHistory,
 } from 'vue-router'
 import { useAuth } from '../composables/useAuth'
+import { getRoleHomeRoute } from '../domain/auth'
 
 export default defineRouter(() => {
   const createHistory = import.meta.env.QUASAR_SERVER
@@ -22,13 +23,10 @@ export default defineRouter(() => {
     history: createHistory(import.meta.env.QUASAR_VUE_ROUTER_BASE),
   })
 
-  // ═════════════════════════════════════════════════════════════
-  // ROUTE GUARD — cek autentikasi guru
-  // ═════════════════════════════════════════════════════════════
   Router.beforeEach((to) => {
-    const { isAuthenticated } = useAuth()
+    const { isAuthenticated, role, isAdmin } = useAuth()
 
-    // Route yang butuh login (definisikan via <route> block di .vue)
+    // 1. Route butuh login (definisikan via <route> block)
     if (to.meta?.requiresAuth && !isAuthenticated.value) {
       return {
         path: '/login',
@@ -36,12 +34,14 @@ export default defineRouter(() => {
       }
     }
 
-    // Route khusus admin
-    if (to.meta?.requiresAdmin) {
-      const { isAdmin } = useAuth()
-      if (!isAdmin.value) {
-        return { path: '/guru-dashboard' }
-      }
+    // 2. Guard generik berbasis role
+    if (to.meta?.requiredRole && role.value !== to.meta.requiredRole) {
+      return { path: getRoleHomeRoute(role.value) }
+    }
+
+    // 3. Kompatibilitas lama: meta.requiresAdmin
+    if (to.meta?.requiresAdmin && !isAdmin.value) {
+      return { path: getRoleHomeRoute(role.value) }
     }
 
     return true

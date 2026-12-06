@@ -29,10 +29,13 @@
 
     <!-- ══════ CONTROLS ══════ -->
     <div class="preview-controls">
-      <q-toggle v-model="showAnswers" dense label="Tampilkan kunci jawaban (mode penulis)" color="positive" />
-      <div v-if="showAnswers" class="controls-hint">
-        Kunci jawaban akan ditandai dengan ✅
-      </div>
+      <q-toggle
+        v-model="showAnswers"
+        dense
+        label="Tampilkan kunci jawaban (mode penulis)"
+        color="positive"
+      />
+      <div v-if="showAnswers" class="controls-hint">Kunci jawaban akan ditandai dengan ✅</div>
     </div>
 
     <!-- ══════ SUB-TABS ══════ -->
@@ -53,11 +56,22 @@
         <div v-else class="materi-layout">
           <!-- Sidebar daftar section -->
           <aside class="section-nav">
-            <div v-for="(sec, i) in sections" :key="sec.id || i" class="section-nav-item"
-              :class="{ 'section-nav-item--active': i === activeSectionIndex }" @click="activeSectionIndex = i">
+            <div
+              v-for="(sec, i) in sections"
+              :key="sec.id || i"
+              class="section-nav-item"
+              :class="{ 'section-nav-item--active': i === activeSectionIndex }"
+              @click="activeSectionIndex = i"
+            >
               <span class="sn-num">{{ String(i + 1).padStart(2, '0') }}</span>
               <span class="sn-title">{{ sec.judul || '(Tanpa judul)' }}</span>
-              <q-icon v-if="!sec.konten || !hasContent(sec)" name="warning" size="14px" color="warning" class="sn-warn">
+              <q-icon
+                v-if="!sec.konten || !hasContent(sec)"
+                name="warning"
+                size="14px"
+                color="warning"
+                class="sn-warn"
+              >
                 <q-tooltip>Konten masih kosong</q-tooltip>
               </q-icon>
             </div>
@@ -93,7 +107,9 @@
             <div v-if="currentSection.kataKunci?.length" class="sc-keywords">
               <div class="mono-tag">KATA KUNCI</div>
               <div class="keyword-list">
-                <span v-for="(kw, i) in currentSection.kataKunci" :key="i" class="keyword-tag">{{ kw }}</span>
+                <span v-for="(kw, i) in currentSection.kataKunci" :key="i" class="keyword-tag">{{
+                  kw
+                }}</span>
               </div>
             </div>
           </article>
@@ -102,17 +118,24 @@
 
       <!-- ═══════════════ TAB FREE TEST ═══════════════ -->
       <q-tab-panel name="free">
-        <QuizPreview :title="'Free Test'" :subtitle="'Tes diagnostik — tidak menentukan kelulusan modul'"
-          :questions="activeModule.freeTest?.questions || []" :show-answers="showAnswers"
-          :empty-message="'Belum ada soal Free Test. Tambahkan di Form Editor bagian Free Test.'" />
+        <QuizPreview
+          :title="'Free Test'"
+          :subtitle="'Tes diagnostik — tidak menentukan kelulusan modul'"
+          :questions="activeModule.freeTest?.questions || []"
+          :show-answers="showAnswers"
+          :empty-message="'Belum ada soal Free Test. Tambahkan di Form Editor bagian Free Test.'"
+        />
       </q-tab-panel>
 
       <!-- ═══════════════ TAB POST TEST ═══════════════ -->
       <q-tab-panel name="post">
-        <QuizPreview :title="'Post Test'"
+        <QuizPreview
+          :title="'Post Test'"
           :subtitle="`Tes penguasaan — KKM ${activeModule.postTest?.passingScore ?? activeModule.passingScore ?? 80}`"
-          :questions="activeModule.postTest?.questions || []" :show-answers="showAnswers"
-          :empty-message="'Belum ada soal Post Test. Tambahkan di Form Editor bagian Post Test.'" />
+          :questions="activeModule.postTest?.questions || []"
+          :show-answers="showAnswers"
+          :empty-message="'Belum ada soal Post Test. Tambahkan di Form Editor bagian Post Test.'"
+        />
       </q-tab-panel>
     </q-tab-panels>
   </div>
@@ -184,10 +207,13 @@ const warningCount = computed(() => {
 })
 
 // Reset section index kalau modul berubah
-watch(() => props.activeModule.id, () => {
-  activeSectionIndex.value = 0
-  previewTab.value = 'materi'
-})
+watch(
+  () => props.activeModule.id,
+  () => {
+    activeSectionIndex.value = 0
+    previewTab.value = 'materi'
+  },
+)
 </script>
 
 <style scoped>
@@ -200,8 +226,8 @@ watch(() => props.activeModule.id, () => {
 /* ══════ Header Modul ══════ */
 .preview-header {
   padding: 20px;
-  background: linear-gradient(135deg, #F4F6F8 0%, #FFFFFF 100%);
-  border-left: 4px solid var(--gold-500, #C9A227);
+  background: linear-gradient(135deg, #f4f6f8 0%, #ffffff 100%);
+  border-left: 4px solid var(--gold-500, #c9a227);
 }
 
 .ph-top {
@@ -217,8 +243,8 @@ watch(() => props.activeModule.id, () => {
   align-items: center;
   gap: 4px;
   font-size: 0.78rem;
-  color: #8A6A14;
-  background: #FFF4D6;
+  color: #8a6a14;
+  background: #fff4d6;
   padding: 3px 10px;
   border-radius: 12px;
 }
@@ -227,18 +253,18 @@ watch(() => props.activeModule.id, () => {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .ph-title {
   font-size: 1.4rem;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   margin: 0 0 6px;
   line-height: 1.3;
 }
 
 .ph-desc {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   line-height: 1.6;
   margin: 0 0 12px;
 }
@@ -255,16 +281,16 @@ watch(() => props.activeModule.id, () => {
   font-size: 0.7rem;
   padding: 3px 10px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 12px;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .ph-tujuan {
   margin-top: 12px;
   padding: 12px 16px;
   background: #fff;
-  border-left: 3px solid var(--gold-500, #C9A227);
+  border-left: 3px solid var(--gold-500, #c9a227);
   border-radius: 4px;
 }
 
@@ -282,20 +308,20 @@ watch(() => props.activeModule.id, () => {
   gap: 10px;
   padding: 10px 14px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
 }
 
 .controls-hint {
   font-size: 0.75rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
 }
 
 /* ══════ Sub-Tabs ══════ */
 .preview-tabs {
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -310,14 +336,14 @@ watch(() => props.activeModule.id, () => {
   gap: 16px;
   padding: 16px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   min-height: 400px;
 }
 
 /* Section nav */
 .section-nav {
-  border-right: 1px solid var(--border, #D8DEE5);
+  border-right: 1px solid var(--border, #d8dee5);
   padding-right: 12px;
 }
 
@@ -334,19 +360,19 @@ watch(() => props.activeModule.id, () => {
 }
 
 .section-nav-item:hover {
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
 }
 
 .section-nav-item--active {
-  background: var(--gold-100, #F3E7C4);
-  color: #8A6A14;
+  background: var(--gold-100, #f3e7c4);
+  color: #8a6a14;
   font-weight: 600;
 }
 
 .sn-num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .sn-title {
@@ -369,12 +395,12 @@ watch(() => props.activeModule.id, () => {
 .sc-head {
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--gold-500, #C9A227);
+  border-bottom: 2px solid var(--gold-500, #c9a227);
 }
 
 .sc-title {
   font-size: 1.25rem;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   margin: 4px 0 0;
 }
 
@@ -387,9 +413,9 @@ watch(() => props.activeModule.id, () => {
   align-items: center;
   gap: 8px;
   padding: 20px;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 4px;
   font-size: 0.9rem;
 }
@@ -397,8 +423,8 @@ watch(() => props.activeModule.id, () => {
 .sc-callout {
   margin-top: 24px;
   padding: 14px 18px;
-  background: var(--paper, #F4F6F8);
-  border-left: 3px solid var(--gold-500, #C9A227);
+  background: var(--paper, #f4f6f8);
+  border-left: 3px solid var(--gold-500, #c9a227);
   border-radius: 4px;
 }
 
@@ -411,7 +437,7 @@ watch(() => props.activeModule.id, () => {
 .sc-keywords {
   margin-top: 20px;
   padding-top: 14px;
-  border-top: 1px dashed var(--border, #D8DEE5);
+  border-top: 1px dashed var(--border, #d8dee5);
 }
 
 .keyword-list {
@@ -424,8 +450,8 @@ watch(() => props.activeModule.id, () => {
 .keyword-tag {
   font-size: 0.75rem;
   padding: 3px 10px;
-  background: var(--gold-100, #F3E7C4);
-  color: #8A6A14;
+  background: var(--gold-100, #f3e7c4);
+  color: #8a6a14;
   border-radius: 12px;
 }
 
@@ -433,9 +459,9 @@ watch(() => props.activeModule.id, () => {
 .empty-preview {
   padding: 60px 20px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   background: #fff;
-  border: 1px dashed var(--border, #D8DEE5);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -452,7 +478,7 @@ watch(() => props.activeModule.id, () => {
 
   .section-nav {
     border-right: none;
-    border-bottom: 1px solid var(--border, #D8DEE5);
+    border-bottom: 1px solid var(--border, #d8dee5);
     padding-right: 0;
     padding-bottom: 12px;
     max-height: 180px;

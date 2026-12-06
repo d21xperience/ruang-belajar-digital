@@ -1,8 +1,6 @@
 <template>
   <div class="mastery-bars">
-    <div v-if="!items.length" class="mb-empty">
-      Belum ada data penguasaan.
-    </div>
+    <div v-if="!items.length" class="mb-empty">Belum ada data penguasaan.</div>
 
     <div v-for="item in items" :key="item.moduleId" class="mb-row">
       <div class="mb-label">
@@ -10,7 +8,11 @@
         <span v-if="item.passed" class="mb-badge mb-badge--passed">✓</span>
       </div>
       <div class="mb-bar-wrap">
-        <div class="mb-bar" :class="`mb-bar--${barClass(item.percent)}`" :style="{ width: item.percent + '%' }">
+        <div
+          class="mb-bar"
+          :class="`mb-bar--${barClass(item.percent)}`"
+          :style="{ width: item.percent + '%' }"
+        >
           <span v-if="item.percent >= 20" class="mb-percent">{{ item.percent }}%</span>
         </div>
       </div>
@@ -45,7 +47,7 @@ function barClass(percent) {
 .mb-empty {
   padding: 24px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
   font-size: 0.9rem;
 }
@@ -63,7 +65,7 @@ function barClass(percent) {
   gap: 6px;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   overflow: hidden;
 }
 
@@ -77,15 +79,15 @@ function barClass(percent) {
   font-size: 0.7rem;
   padding: 1px 6px;
   border-radius: 8px;
-  background: #E8F7EE;
-  color: #15663A;
+  background: #e8f7ee;
+  color: #15663a;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .mb-bar-wrap {
   height: 18px;
-  background: #E0E6EC;
+  background: #e0e6ec;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -105,7 +107,7 @@ function barClass(percent) {
 }
 
 .mb-bar--mid {
-  background: #C9A227;
+  background: #c9a227;
 }
 
 .mb-bar--low {
@@ -113,13 +115,13 @@ function barClass(percent) {
 }
 
 .mb-bar--empty {
-  background: #B0B8C0;
+  background: #b0b8c0;
 }
 
 .mb-percent {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -131,12 +133,12 @@ function barClass(percent) {
 .mb-avg {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .mb-unit {
   font-size: 0.7rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 @media (max-width: 640px) {

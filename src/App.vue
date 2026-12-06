@@ -1,12 +1,12 @@
+<!-- src/App.vue -->
 <template>
   <!-- Layout Utama Global -->
   <q-layout view="lHh Lpr lFf">
-
     <!-- Header / Navbar Atas -->
     <q-header elevated class="app-header">
       <q-toolbar :dense="$q.screen.lt.sm" class="app-toolbar">
         <q-avatar square size="32px" class="q-mr-sm">
-          <img src="@/assets/quasar-logo-vertical.svg" alt="Logo E-Modul">
+          <img src="@/assets/quasar-logo-vertical.svg" alt="Logo E-Modul" />
         </q-avatar>
 
         <q-toolbar-title class="app-title" shrink>
@@ -19,9 +19,9 @@
        NAV BUTTONS — Disembunyikan di halaman materi
        ═══════════════════════════════════════════════════════ -->
         <template v-if="!isMateriPage">
-          <q-btn flat dense no-caps icon="home" class="nav-btn" :class="{ 'nav-btn--active': route.path === '/' }"
+          <q-btn flat dense no-caps icon="home" class="nav-btn gt-lg" :class="{ 'nav-btn--active': route.path === '/' }"
             @click="router.push('/')">
-            <span class="nav-label gt-xs q-ml-xs">Beranda</span>
+            <span class="nav-label q-ml-xs">Beranda</span>
           </q-btn>
           <q-btn flat dense no-caps icon="info" class="nav-btn"
             :class="{ 'nav-btn--active': route.path === '/tentang' }" @click="router.push('/tentang')">
@@ -33,11 +33,6 @@
             <span class="nav-label gt-xs q-ml-xs">Analitik</span>
           </q-btn>
 
-
-          <!-- <q-btn v-if="isMateriPage" flat dense no-caps icon="menu_book" class="nav-btn" @click="startMateriTour">
-          <span class="nav-label gt-xs q-ml-xs">Tour Materi</span>
-        </q-btn> -->
-
           <q-btn v-if="showTourButton" flat dense no-caps :icon="tourButtonIcon" class="nav-btn"
             :class="{ 'nav-btn--active': isTourActive }" @click="handleTourClick">
             <span class="nav-label gt-xs q-ml-xs">{{ tourButtonLabel }}</span>
@@ -48,10 +43,52 @@
             <span class="nav-label gt-xs q-ml-xs">FAQ</span>
           </q-btn>
 
-          <q-btn v-if="isAuthenticated" flat dense no-caps icon="school" class="nav-btn"
-            :class="{ 'nav-btn--active': route.path == '/guru-dashboard' }" @click="router.push('/guru-dashboard')">
-            <span class="nav-label gt-xs q-ml-xs">Guru</span>
-          </q-btn>
+          <!-- ═══════════════════════════════════════════════════════
+               DYNAMIC AUTHENTICATION MENU
+               ═══════════════════════════════════════════════════════ -->
+          <q-btn-dropdown v-if="isAuthenticated" flat dense no-caps class="nav-btn text-white">
+            <template #label>
+              <div class="row items-center no-wrap">
+                <q-icon name="account_circle" size="sm" />
+                <span class="nav-label gt-xs q-ml-xs">
+                  {{ currentUser?.nama?.split(',')[0] }}
+                </span>
+              </div>
+            </template>
+
+            <q-list padding style="min-width: 220px">
+              <q-item>
+                <q-item-section>
+                  <q-item-label class="text-weight-bold">
+                    {{ currentUser?.nama }}
+                  </q-item-label>
+                  <q-item-label caption>
+                    @{{ currentUser?.username }} • {{ roleLabel }}
+                  </q-item-label>
+                </q-item-section>
+              </q-item>
+
+              <q-separator class="q-my-sm" />
+
+              <q-item clickable v-close-popup :to="homeRoute">
+                <q-item-section avatar>
+                  <q-icon name="dashboard" color="primary" />
+                </q-item-section>
+                <q-item-section>Ke Dasbor {{ roleLabel }}</q-item-section>
+              </q-item>
+
+              <q-item clickable v-close-popup @click="handleLogout">
+                <q-item-section avatar>
+                  <q-icon name="logout" color="negative" />
+                </q-item-section>
+                <q-item-section class="text-negative text-weight-bold">
+                  Keluar (Logout)
+                </q-item-section>
+              </q-item>
+            </q-list>
+          </q-btn-dropdown>
+
+          <!-- Tombol Login jika belum masuk -->
           <q-btn v-else flat dense no-caps icon="login" class="nav-btn" @click="router.push('/login')">
             <span class="nav-label gt-xs q-ml-xs">Login</span>
           </q-btn>
@@ -91,25 +128,30 @@ import { useCurrentDateTime } from '@/composables/ui/useCurrentDateTime'
 import { useAuth } from './composables/useAuth'
 import { useOnboarding } from './composables/useOnboarding'
 import TourOverlay from './components/onboarding/TourOverlay.vue'
-// const isMateriPage = computed(() => route.path.startsWith('/materi/'))
+import { getRoleLabel, getRoleHomeRoute } from './domain/auth'
 
 const { start: startTourById, isActive: isTourActive, maybeAutoStart } = useOnboarding()
 
-const { isAuthenticated } = useAuth()
+// Ekstrak state dan fungsi autentikasi
+const { isAuthenticated, currentUser, role, logout } = useAuth()
+const roleLabel = computed(() => getRoleLabel(role.value))
+const homeRoute = computed(() => getRoleHomeRoute(role.value))
+
 const router = useRouter()
 const route = useRoute()
+const $q = useQuasar()
 const isMateriPage = computed(() => route.path.startsWith('/materi/'))
 
-
-
-
+// Update PAGE_TITLES untuk 3 role
 const PAGE_TITLES = {
   '/': 'Ruang Belajar Digital',
   '/tentang': 'Tentang — Ruang Belajar Digital',
   '/faq': 'FAQ — Ruang Belajar Digital',
   '/analitik': 'Analitik — Ruang Belajar Digital',
-  '/login': 'Login Guru — Ruang Belajar Digital',
+  '/login': 'Login — Ruang Belajar Digital',
   '/guru-dashboard': 'Dashboard Guru — Ruang Belajar Digital',
+  '/admin-dashboard': 'Dashboard Admin — Ruang Belajar Digital',
+  '/siswa-dashboard': 'Dashboard Siswa — Ruang Belajar Digital',
   '/content-builder': 'Content Builder — Ruang Belajar Digital',
 }
 
@@ -129,13 +171,9 @@ watch(
 
     document.title = title || 'Ruang Belajar Digital'
   },
-  { immediate: true }
+  { immediate: true },
 )
 
-
-
-
-const $q = useQuasar()
 const { currentDate, currentTime } = useCurrentDateTime()
 
 const judulHeader = computed(() => {
@@ -149,30 +187,51 @@ onMounted(() => {
 })
 
 // ═══════════════════════════════════════════════════════════
+// Handler Logout
+// ═══════════════════════════════════════════════════════════
+function handleLogout() {
+  $q.dialog({
+    title: 'Konfirmasi',
+    message: 'Apakah Anda yakin ingin keluar dari aplikasi?',
+    cancel: true,
+    persistent: true,
+    ok: {
+      label: 'Keluar',
+      color: 'negative',
+      unelevated: true
+    }
+  }).onOk(() => {
+    logout()
+    $q.notify({
+      type: 'info',
+      message: 'Anda telah berhasil keluar.',
+      position: 'top'
+    })
+    router.push('/login')
+  })
+}
+
+// ═══════════════════════════════════════════════════════════
 // Smart tour launcher — redirect ke beranda kalau perlu
 // ═══════════════════════════════════════════════════════════
 async function handleTourClick() {
   if (isTourActive.value) return
 
-  // ═══ Halaman materi → tour materi ═══
   if (route.path.startsWith('/materi/')) {
     startTourById('materi', 0)
     return
   }
 
-  // ═══ Halaman subject → tour subject ═══
   if (route.path.startsWith('/subject/')) {
     startTourById('subject', 0)
     return
   }
 
-  // ═══ Beranda → tour utama ═══
   if (route.path === '/') {
     startTourById('main', 0)
     return
   }
 
-  // ═══ Halaman lain → redirect ke beranda ═══
   $q.notify({
     type: 'info',
     message: 'Membuka beranda untuk memulai tur…',
@@ -203,30 +262,27 @@ const tourButtonIcon = computed(() => {
 })
 
 // ═══ Kapan tombol tampil ═══
-// OPSI 1 (default): selalu tampil kecuali halaman terkunci
 const showTourButton = computed(() => {
-  const excluded = ['/login', '/guru-dashboard', '/content-builder']
+  const excluded = ['/login', '/guru-dashboard', '/admin-dashboard', '/siswa-dashboard', '/content-builder']
   return !excluded.some((p) => route.path.startsWith(p))
 })
 </script>
 
 <!--
-  Style GLOBAL (tidak scoped) — sengaja diletakkan di sini supaya variabel
-  warna bisa dipakai oleh semua halaman (HomePage, MateriPage, dst) tanpa
-  didefinisikan ulang di tiap file.
+  Style GLOBAL (tidak scoped)
 -->
 <style>
 :root {
-  --navy-900: #0B1F33;
-  --navy-700: #16324F;
-  --gold-500: #C9A227;
-  --gold-100: #F3E7C4;
-  --red-500: #A6403F;
-  --red-100: #F1DCDB;
-  --paper: #F4F6F8;
-  --ink-900: #1B2733;
-  --ink-500: #5B6B7C;
-  --border: #D8DEE5;
+  --navy-900: #0b1f33;
+  --navy-700: #16324f;
+  --gold-500: #c9a227;
+  --gold-100: #f3e7c4;
+  --red-500: #a6403f;
+  --red-100: #f1dcdb;
+  --paper: #f4f6f8;
+  --ink-900: #1b2733;
+  --ink-500: #5b6b7c;
+  --border: #d8dee5;
 }
 
 body {
@@ -249,14 +305,14 @@ body {
 .app-title {
   font-weight: 700;
   font-size: 1.05rem;
-  color: #FFFFFF;
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .nav-btn {
-  color: #C7D2DC;
+  color: #c7d2dc;
   min-width: 40px;
 }
 
@@ -270,7 +326,7 @@ body {
 }
 
 .app-footer {
-  background: #FFFFFF;
+  background: #ffffff;
   color: var(--ink-500);
   border-top: 1px solid var(--border);
 }

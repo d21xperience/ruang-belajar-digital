@@ -1,5 +1,9 @@
 <template>
-  <q-dialog :model-value="modelValue" persistent @update:model-value="(v) => $emit('update:modelValue', v)">
+  <q-dialog
+    :model-value="modelValue"
+    persistent
+    @update:model-value="(v) => $emit('update:modelValue', v)"
+  >
     <q-card class="picker-card">
       <div class="picker-head">
         <div>
@@ -22,7 +26,12 @@
       <div v-else class="picker-grid">
         <div v-for="item in filteredItems" :key="item.id" class="picker-item" @click="select(item)">
           <div class="picker-preview">
-            <img v-if="item.type === 'image'" :src="item.src" :alt="item.alt || 'media'" loading="lazy" />
+            <img
+              v-if="item.type === 'image'"
+              :src="item.src"
+              :alt="item.alt || 'media'"
+              loading="lazy"
+            />
             <div v-else class="picker-audio-icon">
               <q-icon name="audiotrack" size="32px" color="primary" />
             </div>
@@ -60,8 +69,8 @@ const filteredItems = computed(() => {
   let list = allItems.value.filter((i) => i.type === props.type)
   const q = search.value.trim().toLowerCase()
   if (q) {
-    list = list.filter((i) =>
-      i.src.toLowerCase().includes(q) || (i.alt || '').toLowerCase().includes(q)
+    list = list.filter(
+      (i) => i.src.toLowerCase().includes(q) || (i.alt || '').toLowerCase().includes(q),
     )
   }
   return list
@@ -103,21 +112,21 @@ function truncate(str, n) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .picker-title {
   font-size: 1.2rem;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   margin: 4px 0 0;
 }
 
 .picker-empty {
   padding: 40px 20px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
-  background: var(--paper, #F4F6F8);
-  border: 1px dashed var(--border, #D8DEE5);
+  color: var(--ink-500, #5b6b7c);
+  background: var(--paper, #f4f6f8);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -142,28 +151,30 @@ function truncate(str, n) {
 }
 
 .picker-item {
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   overflow: hidden;
   cursor: pointer;
   background: #fff;
-  transition: border-color 0.15s, transform 0.15s;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
 }
 
 .picker-item:hover {
-  border-color: var(--gold-500, #C9A227);
+  border-color: var(--gold-500, #c9a227);
   transform: translateY(-1px);
 }
 
 .picker-item:focus-visible {
-  outline: 2px solid var(--gold-500, #C9A227);
+  outline: 2px solid var(--gold-500, #c9a227);
   outline-offset: 2px;
 }
 
 .picker-preview {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -186,20 +197,20 @@ function truncate(str, n) {
 
 .picker-info {
   padding: 6px 8px;
-  border-top: 1px solid var(--border, #D8DEE5);
+  border-top: 1px solid var(--border, #d8dee5);
 }
 
 .picker-size {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--navy-700, #16324F);
+  color: var(--navy-700, #16324f);
 }
 
 .picker-url {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.62rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -210,6 +221,6 @@ function truncate(str, n) {
   justify-content: flex-end;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--border, #D8DEE5);
+  border-top: 1px solid var(--border, #d8dee5);
 }
 </style>

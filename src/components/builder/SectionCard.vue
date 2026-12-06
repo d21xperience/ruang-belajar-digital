@@ -1,22 +1,52 @@
 <template>
-  <q-expansion-item class="section-card" :default-opened="defaultOpened" header-class="section-header">
+  <q-expansion-item
+    class="section-card"
+    :default-opened="defaultOpened"
+    header-class="section-header"
+  >
     <!-- ✅ SESUDAH -->
     <template #header>
       <q-item-section avatar class="section-drag-handle" style="cursor: grab">
         <span class="mono-tag">{{ String(index + 1).padStart(2, '0') }}</span>
       </q-item-section>
       <q-item-section>
-        <q-item-label class="section-title">{{ section.judul || '(Judul belum diisi)' }}</q-item-label>
+        <q-item-label class="section-title">{{
+          section.judul || '(Judul belum diisi)'
+        }}</q-item-label>
         <q-item-label caption class="section-id">{{ section.id }}</q-item-label>
       </q-item-section>
       <q-item-section side>
         <div class="section-controls" @click.stop>
-          <q-btn flat dense round size="sm" icon="arrow_upward" :disable="index === 0" @click="$emit('move-up')"
-            aria-label="Naik" />
-          <q-btn flat dense round size="sm" icon="arrow_downward" :disable="isLast" @click="$emit('move-down')"
-            aria-label="Turun" />
-          <q-btn flat dense round size="sm" icon="delete" color="negative" @click="$emit('delete')"
-            aria-label="Hapus" />
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="arrow_upward"
+            :disable="index === 0"
+            @click="$emit('move-up')"
+            aria-label="Naik"
+          />
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="arrow_downward"
+            :disable="isLast"
+            @click="$emit('move-down')"
+            aria-label="Turun"
+          />
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="delete"
+            color="negative"
+            @click="$emit('delete')"
+            aria-label="Hapus"
+          />
         </div>
       </q-item-section>
     </template>
@@ -24,12 +54,23 @@
     <div class="section-body">
       <div class="row q-col-gutter-sm">
         <div class="col-12 col-sm-5">
-          <q-input :model-value="section.id" outlined dense label="ID Section" hint="contoh: lesson-06-01"
-            @update:model-value="(v) => update('id', v)" />
+          <q-input
+            :model-value="section.id"
+            outlined
+            dense
+            label="ID Section"
+            hint="contoh: lesson-06-01"
+            @update:model-value="(v) => update('id', v)"
+          />
         </div>
         <div class="col-12 col-sm-7">
-          <q-input :model-value="section.judul" outlined dense label="Judul Section"
-            @update:model-value="(v) => update('judul', v)" />
+          <q-input
+            :model-value="section.judul"
+            outlined
+            dense
+            label="Judul Section"
+            @update:model-value="(v) => update('judul', v)"
+          />
         </div>
         <!-- <div class="col-12">
           <div class="field-label">Konten (paragraf)</div>
@@ -38,19 +79,31 @@
         </div> -->
         <div class="col-12">
           <div class="field-label">Konten Materi</div>
-          <BlockListEditor :blocks="normalizedKonten" @add="(type) => addBlock(type)" @update="updateBlock"
-            @delete="deleteBlock" @duplicate="duplicateBlock" @reorder="reorderBlock"
-            @insert-after="insertBlockAfter" />
+          <BlockListEditor
+            :blocks="normalizedKonten"
+            @add="(type) => addBlock(type)"
+            @update="updateBlock"
+            @delete="deleteBlock"
+            @duplicate="duplicateBlock"
+            @reorder="reorderBlock"
+            @insert-after="insertBlockAfter"
+          />
         </div>
         <div class="col-12 col-md-6">
           <div class="field-label">Poin Penting</div>
-          <ArrayStringEditor :model-value="section.poinPenting || []" label="Poin"
-            @update:model-value="(v) => update('poinPenting', v)" />
+          <ArrayStringEditor
+            :model-value="section.poinPenting || []"
+            label="Poin"
+            @update:model-value="(v) => update('poinPenting', v)"
+          />
         </div>
         <div class="col-12 col-md-6">
           <div class="field-label">Kata Kunci</div>
-          <ArrayStringEditor :model-value="section.kataKunci || []" label="Kata"
-            @update:model-value="(v) => update('kataKunci', v)" />
+          <ArrayStringEditor
+            :model-value="section.kataKunci || []"
+            label="Kata"
+            @update:model-value="(v) => update('kataKunci', v)"
+          />
         </div>
       </div>
     </div>
@@ -136,17 +189,28 @@ function reorderBlock({ from, to }) {
 function createDefaultBlock(type) {
   const _id = `blk-${Math.random().toString(36).slice(2, 8)}`
   switch (type) {
-    case 'paragraph': return { _id, type, text: '' }
-    case 'heading': return { _id, type, text: '', level: 3 }
-    case 'image': return { _id, type, src: '', alt: '', caption: '', width: 'full' }
-    case 'video': return { _id, type, src: '', provider: 'youtube', caption: '', poster: '' }
-    case 'audio': return { _id, type, src: '', caption: '' }
-    case 'callout': return { _id, type, variant: 'info', title: '', text: '' }
-    case 'quote': return { _id, type, text: '', author: '' }
-    case 'list': return { _id, type, ordered: false, items: [''] }
-    case 'table': return { _id, type, headers: ['Kolom 1', 'Kolom 2'], rows: [['', '']] }
-    case 'divider': return { _id, type }
-    default: return { _id, type: 'paragraph', text: '' }
+    case 'paragraph':
+      return { _id, type, text: '' }
+    case 'heading':
+      return { _id, type, text: '', level: 3 }
+    case 'image':
+      return { _id, type, src: '', alt: '', caption: '', width: 'full' }
+    case 'video':
+      return { _id, type, src: '', provider: 'youtube', caption: '', poster: '' }
+    case 'audio':
+      return { _id, type, src: '', caption: '' }
+    case 'callout':
+      return { _id, type, variant: 'info', title: '', text: '' }
+    case 'quote':
+      return { _id, type, text: '', author: '' }
+    case 'list':
+      return { _id, type, ordered: false, items: [''] }
+    case 'table':
+      return { _id, type, headers: ['Kolom 1', 'Kolom 2'], rows: [['', '']] }
+    case 'divider':
+      return { _id, type }
+    default:
+      return { _id, type: 'paragraph', text: '' }
   }
 }
 
@@ -161,7 +225,11 @@ function insertBlockAfter({ index, block, meta }) {
       : `Gambar ditambahkan sebagai blok baru (${formatBytes(meta.finalSize)}).`
     $q.notify({ type: 'positive', message: msg, position: 'top', timeout: 2500 })
   } else {
-    $q.notify({ type: 'positive', message: 'Gambar ditambahkan sebagai blok baru.', position: 'top' })
+    $q.notify({
+      type: 'positive',
+      message: 'Gambar ditambahkan sebagai blok baru.',
+      position: 'top',
+    })
   }
 }
 
@@ -171,12 +239,11 @@ function formatBytes(n) {
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
   return `${(n / 1024 / 1024).toFixed(2)} MB`
 }
-
 </script>
 
 <style scoped>
 .section-card {
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   margin-bottom: 8px;
   background: #fff;
@@ -203,20 +270,20 @@ function formatBytes(n) {
 
 .section-body {
   padding: 16px;
-  background: #FAFBFC;
-  border-top: 1px solid var(--border, #D8DEE5);
+  background: #fafbfc;
+  border-top: 1px solid var(--border, #d8dee5);
 }
 
 .mono-tag {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .field-label {
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 6px;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
 }
 </style>

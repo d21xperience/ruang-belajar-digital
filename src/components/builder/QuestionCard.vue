@@ -16,12 +16,36 @@
       </q-item-section>
       <q-item-section side>
         <div class="q-controls" @click.stop>
-          <q-btn flat dense round size="sm" icon="arrow_upward" :disable="index === 0" @click="$emit('move-up')"
-            aria-label="Naik" />
-          <q-btn flat dense round size="sm" icon="arrow_downward" :disable="isLast" @click="$emit('move-down')"
-            aria-label="Turun" />
-          <q-btn flat dense round size="sm" icon="delete" color="negative" @click="$emit('delete')"
-            aria-label="Hapus" />
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="arrow_upward"
+            :disable="index === 0"
+            @click="$emit('move-up')"
+            aria-label="Naik"
+          />
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="arrow_downward"
+            :disable="isLast"
+            @click="$emit('move-down')"
+            aria-label="Turun"
+          />
+          <q-btn
+            flat
+            dense
+            round
+            size="sm"
+            icon="delete"
+            color="negative"
+            @click="$emit('delete')"
+            aria-label="Hapus"
+          />
         </div>
       </q-item-section>
     </template>
@@ -30,25 +54,60 @@
       <div class="row q-col-gutter-sm">
         <!-- ══════ BARU: selector modul (hanya saat prop modules di-pass) ══════ -->
         <div v-if="hasModules" class="col-12">
-          <q-select :model-value="question.moduleId" outlined dense label="Modul Terkait (untuk analisis hasil belajar)"
-            :options="moduleOptions" emit-value map-options @update:model-value="(v) => update('moduleId', v)" />
+          <q-select
+            :model-value="question.moduleId"
+            outlined
+            dense
+            label="Modul Terkait (untuk analisis hasil belajar)"
+            :options="moduleOptions"
+            emit-value
+            map-options
+            @update:model-value="(v) => update('moduleId', v)"
+          />
         </div>
         <div class="col-12 col-sm-5">
-          <q-input :model-value="question.id" outlined dense label="ID Soal" hint="contoh: q-pt-06-01"
-            @update:model-value="(v) => update('id', v)" />
+          <q-input
+            :model-value="question.id"
+            outlined
+            dense
+            label="ID Soal"
+            hint="contoh: q-pt-06-01"
+            @update:model-value="(v) => update('id', v)"
+          />
         </div>
         <div class="col-12 col-sm-4">
-          <q-input :model-value="question.concept" outlined dense label="Konsep" hint="contoh: Mpu Tantular"
-            @update:model-value="(v) => update('concept', v)" />
+          <q-input
+            :model-value="question.concept"
+            outlined
+            dense
+            label="Konsep"
+            hint="contoh: Mpu Tantular"
+            @update:model-value="(v) => update('concept', v)"
+          />
         </div>
         <div class="col-12 col-sm-3">
-          <q-select :model-value="question.difficulty" outlined dense label="Kesulitan" :options="difficultyOptions"
-            emit-value map-options @update:model-value="(v) => update('difficulty', v)" />
+          <q-select
+            :model-value="question.difficulty"
+            outlined
+            dense
+            label="Kesulitan"
+            :options="difficultyOptions"
+            emit-value
+            map-options
+            @update:model-value="(v) => update('difficulty', v)"
+          />
         </div>
 
         <div class="col-12">
-          <q-input :model-value="question.pertanyaan" outlined dense type="textarea" autogrow label="Pertanyaan"
-            @update:model-value="(v) => update('pertanyaan', v)" />
+          <q-input
+            :model-value="question.pertanyaan"
+            outlined
+            dense
+            type="textarea"
+            autogrow
+            label="Pertanyaan"
+            @update:model-value="(v) => update('pertanyaan', v)"
+          />
         </div>
 
         <div class="col-12">
@@ -57,21 +116,59 @@
             <span class="field-hint">— klik huruf untuk menandai jawaban benar</span>
           </div>
           <div v-for="(opt, i) in question.options" :key="i" class="option-row">
-            <q-btn round dense size="md" :color="question.correctOptionId === opt.id ? 'positive' : 'grey-5'"
-              :label="opt.id" class="option-marker" @click="update('correctOptionId', opt.id)"
-              :aria-label="`Tandai ${opt.id} sebagai jawaban benar`" />
-            <q-input :model-value="opt.text" outlined dense :label="`Pilihan ${opt.id}`" class="option-input"
-              @update:model-value="(v) => updateOption(i, v)" />
-            <q-btn flat dense round size="sm" icon="delete" color="negative" :disable="question.options.length <= 2"
-              @click="removeOption(i)" aria-label="Hapus pilihan" />
+            <q-btn
+              round
+              dense
+              size="md"
+              :color="question.correctOptionId === opt.id ? 'positive' : 'grey-5'"
+              :label="opt.id"
+              class="option-marker"
+              @click="update('correctOptionId', opt.id)"
+              :aria-label="`Tandai ${opt.id} sebagai jawaban benar`"
+            />
+            <q-input
+              :model-value="opt.text"
+              outlined
+              dense
+              :label="`Pilihan ${opt.id}`"
+              class="option-input"
+              @update:model-value="(v) => updateOption(i, v)"
+            />
+            <q-btn
+              flat
+              dense
+              round
+              size="sm"
+              icon="delete"
+              color="negative"
+              :disable="question.options.length <= 2"
+              @click="removeOption(i)"
+              aria-label="Hapus pilihan"
+            />
           </div>
-          <q-btn outline dense size="sm" icon="add" label="Tambah Pilihan" :disable="question.options.length >= 6"
-            class="q-mt-sm" @click="addOption" />
+          <q-btn
+            outline
+            dense
+            size="sm"
+            icon="add"
+            label="Tambah Pilihan"
+            :disable="question.options.length >= 6"
+            class="q-mt-sm"
+            @click="addOption"
+          />
         </div>
 
         <div class="col-12">
-          <q-input :model-value="question.pembahasan" outlined dense type="textarea" autogrow label="Pembahasan"
-            hint="Mengapa jawaban ini yang benar?" @update:model-value="(v) => update('pembahasan', v)" />
+          <q-input
+            :model-value="question.pembahasan"
+            outlined
+            dense
+            type="textarea"
+            autogrow
+            label="Pembahasan"
+            hint="Mengapa jawaban ini yang benar?"
+            @update:model-value="(v) => update('pembahasan', v)"
+          />
         </div>
       </div>
     </div>
@@ -101,7 +198,7 @@ const moduleOptions = computed(() =>
   (props.modules || []).map((m) => ({
     label: `Modul ${m.urutan}: ${m.judulShort || m.judul}`,
     value: m.id,
-  }))
+  })),
 )
 
 function update(key, value) {
@@ -146,17 +243,15 @@ function truncate(str, n) {
   display: flex !important;
   align-items: center;
   min-width: 48px !important;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .question-drag-handle:active {
   cursor: grabbing;
 }
 
-
-
 .question-card {
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 6px;
   margin-bottom: 8px;
   background: #fff;
@@ -179,26 +274,26 @@ function truncate(str, n) {
 
 .q-body {
   padding: 16px;
-  background: #FAFBFC;
-  border-top: 1px solid var(--border, #D8DEE5);
+  background: #fafbfc;
+  border-top: 1px solid var(--border, #d8dee5);
 }
 
 .mono-tag {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .field-label {
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 8px;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
 }
 
 .field-hint {
   font-weight: 400;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-size: 0.75rem;
 }
 

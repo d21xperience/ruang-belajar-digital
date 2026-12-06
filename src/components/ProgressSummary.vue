@@ -5,11 +5,17 @@
       <span class="progress-summary__percent">{{ progress.percent }}%</span>
     </div>
     <div class="ruler">
-      <div v-for="(mod, i) in modules" :key="mod.id" class="ruler-tick" :class="{
-        'ruler-tick--done': moduleStatus(mod.id) === 'passed',
-        'ruler-tick--active': moduleStatus(mod.id) === 'active',
-        'ruler-tick--locked': moduleStatus(mod.id) === 'locked',
-      }" :aria-label="`Modul ${i + 1}: ${moduleStatus(mod.id)}`" />
+      <div
+        v-for="(mod, i) in modules"
+        :key="mod.id"
+        class="ruler-tick"
+        :class="{
+          'ruler-tick--done': moduleStatus(mod.id) === 'passed',
+          'ruler-tick--active': moduleStatus(mod.id) === 'active',
+          'ruler-tick--locked': moduleStatus(mod.id) === 'locked',
+        }"
+        :aria-label="`Modul ${i + 1}: ${moduleStatus(mod.id)}`"
+      />
     </div>
     <div class="progress-summary__caption">
       {{ progress.passedModules }} dari {{ progress.totalModules }} modul selesai
@@ -44,7 +50,7 @@ defineProps({
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: #9FB0C0;
+  color: #9fb0c0;
 }
 
 .progress-summary__percent {
@@ -79,7 +85,7 @@ defineProps({
 }
 
 .progress-summary__caption {
-  color: #9FB0C0;
+  color: #9fb0c0;
   font-size: 0.85rem;
 }
 </style>

@@ -1,9 +1,18 @@
 <template>
   <Teleport to="body">
     <Transition name="tour-fade">
-      <div v-if="isActive && currentStep" class="tour-root" role="dialog" aria-modal="true"
-        :aria-label="`Tur: ${currentStep.title}`" @keydown.esc="skip" @keydown.right="next" @keydown.left="prev"
-        tabindex="-1" ref="rootRef">
+      <div
+        v-if="isActive && currentStep"
+        class="tour-root"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="`Tur: ${currentStep.title}`"
+        @keydown.esc="skip"
+        @keydown.right="next"
+        @keydown.left="prev"
+        tabindex="-1"
+        ref="rootRef"
+      >
         <!-- ══════ SPOTLIGHT (cut-out) ══════ -->
         <div class="tour-backdrop" :style="backdropStyle" @click="onBackdropClick" />
 
@@ -11,15 +20,18 @@
         <div v-if="targetRect" class="tour-highlight" :style="highlightStyle" aria-hidden="true" />
 
         <!-- ══════ TOOLTIP ══════ -->
-        <div class="tour-tooltip" :class="[`tour-tooltip--${placement}`]" :style="tooltipStyle" @click.stop>
+        <div
+          class="tour-tooltip"
+          :class="[`tour-tooltip--${placement}`]"
+          :style="tooltipStyle"
+          @click.stop
+        >
           <!-- Arrow pointer -->
           <div v-if="showArrow" class="tour-arrow" :class="`tour-arrow--${placement}`" />
 
           <!-- Header -->
           <div class="tour-head">
-            <div class="tour-step-badge">
-              {{ currentStepIndex + 1 }} / {{ totalSteps }}
-            </div>
+            <div class="tour-step-badge">{{ currentStepIndex + 1 }} / {{ totalSteps }}</div>
             <button type="button" class="tour-close" aria-label="Tutup tur" @click="skip">
               <q-icon name="close" size="16px" />
             </button>
@@ -31,19 +43,30 @@
 
           <!-- Progress dots -->
           <div class="tour-dots" role="tablist">
-            <button v-for="(step, i) in steps" :key="step.id" type="button" class="tour-dot" :class="{
-              'tour-dot--active': i === currentStepIndex,
-              'tour-dot--done': i < currentStepIndex,
-            }" :aria-label="`Ke langkah ${i + 1}`" @click="goTo(i)" />
+            <button
+              v-for="(step, i) in steps"
+              :key="step.id"
+              type="button"
+              class="tour-dot"
+              :class="{
+                'tour-dot--active': i === currentStepIndex,
+                'tour-dot--done': i < currentStepIndex,
+              }"
+              :aria-label="`Ke langkah ${i + 1}`"
+              @click="goTo(i)"
+            />
           </div>
 
           <!-- Actions -->
           <div class="tour-actions">
-            <button type="button" class="tour-btn tour-btn--ghost" @click="skip">
-              Lewati
-            </button>
+            <button type="button" class="tour-btn tour-btn--ghost" @click="skip">Lewati</button>
             <div class="tour-actions-right">
-              <button v-if="!isFirstStep" type="button" class="tour-btn tour-btn--ghost" @click="prev">
+              <button
+                v-if="!isFirstStep"
+                type="button"
+                class="tour-btn tour-btn--ghost"
+                @click="prev"
+              >
                 Kembali
               </button>
               <button type="button" class="tour-btn tour-btn--primary" @click="next">
@@ -121,9 +144,7 @@ const placement = computed(() => {
   return 'bottom'
 })
 
-const showArrow = computed(() =>
-  !!targetRect.value && placement.value !== 'center'
-)
+const showArrow = computed(() => !!targetRect.value && placement.value !== 'center')
 
 // ══════ Computed: styles ══════
 const backdropStyle = computed(() => {
@@ -383,14 +404,18 @@ watch(isActive, async (active) => {
 /* ═══ Tooltip ═══ */
 .tour-tooltip {
   position: fixed;
-  background: #FFFFFF;
+  background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(201, 162, 39, 0.2);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(201, 162, 39, 0.2);
   padding: 20px;
   z-index: 3;
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  color: #1B2733;
-  transition: top 0.3s ease, left 0.3s ease;
+  color: #1b2733;
+  transition:
+    top 0.3s ease,
+    left 0.3s ease;
 }
 
 /* Arrow */
@@ -398,7 +423,7 @@ watch(isActive, async (active) => {
   position: absolute;
   width: 12px;
   height: 12px;
-  background: #FFFFFF;
+  background: #ffffff;
   transform: rotate(45deg);
   box-shadow: -1px -1px 2px rgba(0, 0, 0, 0.05);
 }
@@ -443,8 +468,8 @@ watch(isActive, async (active) => {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #8A6A14;
-  background: #F3E7C4;
+  color: #8a6a14;
+  background: #f3e7c4;
   padding: 3px 10px;
   border-radius: 10px;
 }
@@ -453,7 +478,7 @@ watch(isActive, async (active) => {
   background: transparent;
   border: none;
   cursor: pointer;
-  color: #5B6B7C;
+  color: #5b6b7c;
   padding: 4px;
   border-radius: 4px;
   display: flex;
@@ -462,11 +487,11 @@ watch(isActive, async (active) => {
 }
 
 .tour-close:hover {
-  background: #F4F6F8;
+  background: #f4f6f8;
 }
 
 .tour-close:focus-visible {
-  outline: 2px solid #C9A227;
+  outline: 2px solid #c9a227;
   outline-offset: 2px;
 }
 
@@ -474,7 +499,7 @@ watch(isActive, async (active) => {
 .tour-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #0B1F33;
+  color: #0b1f33;
   margin: 0 0 8px;
   line-height: 1.3;
 }
@@ -482,7 +507,7 @@ watch(isActive, async (active) => {
 .tour-desc {
   font-size: 0.88rem;
   line-height: 1.65;
-  color: #5B6B7C;
+  color: #5b6b7c;
   margin: 0 0 14px;
 }
 
@@ -499,28 +524,28 @@ watch(isActive, async (active) => {
   height: 8px;
   border-radius: 50%;
   border: none;
-  background: #D8DEE5;
+  background: #d8dee5;
   cursor: pointer;
   padding: 0;
   transition: all 0.2s;
 }
 
 .tour-dot:hover {
-  background: #A0AAB5;
+  background: #a0aab5;
 }
 
 .tour-dot--done {
-  background: #C9A227;
+  background: #c9a227;
 }
 
 .tour-dot--active {
-  background: #16324F;
+  background: #16324f;
   width: 24px;
   border-radius: 4px;
 }
 
 .tour-dot:focus-visible {
-  outline: 2px solid #C9A227;
+  outline: 2px solid #c9a227;
   outline-offset: 2px;
 }
 
@@ -553,23 +578,23 @@ watch(isActive, async (active) => {
 }
 
 .tour-btn:focus-visible {
-  outline: 2px solid #C9A227;
+  outline: 2px solid #c9a227;
   outline-offset: 2px;
 }
 
 .tour-btn--ghost {
   background: transparent;
-  color: #5B6B7C;
+  color: #5b6b7c;
 }
 
 .tour-btn--ghost:hover {
-  background: #F4F6F8;
-  color: #16324F;
+  background: #f4f6f8;
+  color: #16324f;
 }
 
 .tour-btn--primary {
-  background: #C9A227;
-  color: #0B1F33;
+  background: #c9a227;
+  color: #0b1f33;
 }
 
 .tour-btn--primary:hover {

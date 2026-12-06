@@ -1,6 +1,32 @@
 {
   "contentVersion": "2.1.0",
-  "updatedAt": "2026-01-15",
+  "updatedAt": "2026-12-05",
+  "chapters": [
+    {
+      "id": "bab-1",
+      "urutan": 1,
+      "judul": "Pancasila sebagai Pemersatu Bangsa",
+      "deskripsi": "Sejarah, kedudukan, dan pengamalan Pancasila sebagai dasar negara dan pemersatu bangsa."
+    },
+    {
+      "id": "bab-2",
+      "urutan": 2,
+      "judul": "Membangun Budaya Taat Hukum",
+      "deskripsi": "Membangun kesadaran hukum dan kepatuhan terhadap aturan dalam kehidupan bermasyarakat."
+    },
+    {
+      "id": "bab-3",
+      "urutan": 3,
+      "judul": "Mengelola Kebinekaan sebagai Modal Sosial Pembangunan Nasional",
+      "deskripsi": "Mengelola keberagaman suku, agama, ras, dan golongan sebagai kekuatan pembangunan bangsa."
+    },
+    {
+      "id": "bab-4",
+      "urutan": 4,
+      "judul": "Menjadi Warga Negara yang Baik",
+      "deskripsi": "Mewujudkan hak dan kewajiban warga negara dalam kehidupan demokrasi Pancasila."
+    }
+  ],
   "modules": [
     {
       "id": "module-01",
@@ -245,7 +271,8 @@
         "q-f-009",
         "q-f-010",
         "q-f-011"
-      ]
+      ],
+      "chapterId": "bab-1"
     },
     {
       "id": "module-02",
@@ -544,7 +571,8 @@
       },
       "finalQuestionIds": [
         "q-f-030"
-      ]
+      ],
+      "chapterId": "bab-1"
     },
     {
       "id": "module-03",
@@ -852,7 +880,8 @@
         "q-f-021",
         "q-f-022",
         "q-f-023"
-      ]
+      ],
+      "chapterId": "bab-1"
     },
     {
       "id": "module-04",
@@ -1157,7 +1186,8 @@
         "q-f-017",
         "q-f-018",
         "q-f-020"
-      ]
+      ],
+      "chapterId": "bab-1"
     },
     {
       "id": "module-05",
@@ -1573,7 +1603,8 @@
         "q-f-033",
         "q-f-034",
         "q-f-035"
-      ]
+      ],
+      "chapterId": "bab-1"
     }
   ],
   "finalTest": {

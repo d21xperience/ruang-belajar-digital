@@ -1,57 +1,67 @@
 // src/repositories/contentRepository.js
 // =============================================================
 // Multi-subject content repository.
-// Support 3 subject: ppkn, hukum, komputer.
-// Setiap modul di-tag dengan subjectId untuk filtering.
+// Menggunakan import.meta.glob untuk meload file JSON per bab.
+// Final Test dipisahkan per Bab.
 // =============================================================
 
 import subjectsConfig from '../assets/subjects.json'
-import rawPPKn from '../assets/materi.json'
 import rawHukum from '../assets/hukum.json'
 import rawKomputer from '../assets/komputer.json'
 
 import { validateContent } from './contentValidator'
 
-// ═══════════════════════════════════════════════════════════
-// Storage helpers untuk active subject
-// ═══════════════════════════════════════════════════════════
 const ACTIVE_SUBJECT_KEY = 'ppkn-active-subject'
 
 export function getActiveSubjectId() {
   try {
     const stored = localStorage.getItem(ACTIVE_SUBJECT_KEY)
-    if (stored && subjectsConfig.subjects.some((s) => s.id === stored)) {
-      return stored
-    }
-  } catch {
-    /* noop */
-  }
+    if (stored && subjectsConfig.subjects.some((s) => s.id === stored)) return stored
+  } catch { /* noop */ }
   return subjectsConfig.defaultSubject || 'ppkn'
 }
 
 export function setActiveSubjectId(subjectId) {
-  if (!subjectsConfig.subjects.some((s) => s.id === subjectId)) {
-    console.warn(`[ContentRepo] Subject "${subjectId}" tidak dikenal.`)
-    return false
-  }
-  try {
-    localStorage.setItem(ACTIVE_SUBJECT_KEY, subjectId)
-  } catch {
-    /* noop */
-  }
+  if (!subjectsConfig.subjects.some((s) => s.id === subjectId)) return false
+  try { localStorage.setItem(ACTIVE_SUBJECT_KEY, subjectId) } catch { /* noop */ }
   return true
 }
 
-// ═══════════════════════════════════════════════════════════
-// Load & tag content per subject
-// ═══════════════════════════════════════════════════════════
-function normalizeContent(raw) {
-  if (!raw) return { modules: [], finalTest: null }
-  if (Array.isArray(raw)) {
-    // Legacy: raw adalah array modul
-    return { modules: raw, finalTest: null }
+const ppknBabs = import.meta.glob('../assets/ppkn/*.json', { eager: true })
+
+function loadPPKnContent() {
+  const modules = []
+  const chapters = []
+  const chapterFinalTests = {} // Menyimpan Final Test per bab
+
+  const sortedFiles = Object.keys(ppknBabs).sort()
+
+  for (const path of sortedFiles) {
+    const fileData = ppknBabs[path].default || ppknBabs[path]
+    
+    if (fileData.modules && Array.isArray(fileData.modules)) {
+      modules.push(...fileData.modules)
+    }
+    if (fileData.chapters && Array.isArray(fileData.chapters)) {
+      chapters.push(...fileData.chapters)
+    }
+    if (fileData.finalTest && fileData.finalTest.questions && fileData.finalTest.questions.length > 0) {
+      const chapId = fileData.babId || 'unknown'
+      chapterFinalTests[chapId] = {
+        ...fileData.finalTest,
+        chapterId: chapId
+      }
+    }
   }
+
+  return { chapters, modules, chapterFinalTests }
+}
+
+function normalizeContent(raw) {
+  if (!raw) return { chapters: [], modules: [], finalTest: null }
+  if (Array.isArray(raw)) return { chapters: [], modules: raw, finalTest: null }
   return {
+    chapters: raw.chapters || [],
     modules: raw.modules || [],
     finalTest: raw.finalTest || null,
     contentVersion: raw.contentVersion || '0.0.0',
@@ -60,15 +70,8 @@ function normalizeContent(raw) {
 }
 
 function tagSubject(content, subjectId) {
-  const modules = (content.modules || []).map((m) => ({
-    ...m,
-    subjectId,
-  }))
-  return {
-    ...content,
-    subjectId,
-    modules,
-  }
+  const modules = (content.modules || []).map((m) => ({ ...m, subjectId }))
+  return { ...content, subjectId, modules }
 }
 
 let cachedContents = null
@@ -76,24 +79,21 @@ let cachedContents = null
 function loadAllContent() {
   if (cachedContents) return cachedContents
 
+  const ppknData = loadPPKnContent()
+
   const contents = {
-    ppkn: tagSubject(normalizeContent(rawPPKn), 'ppkn'),
+    ppkn: tagSubject(normalizeContent({ ...ppknData, finalTest: null }), 'ppkn'),
     hukum: tagSubject(normalizeContent(rawHukum), 'hukum'),
     komputer: tagSubject(normalizeContent(rawKomputer), 'komputer'),
   }
 
-  // ═══ Validasi tiap subject (warning saja, tidak crash) ═══
+  // Simpan data chapterFinalTests khusus untuk ppkn
+  contents.ppkn.chapterFinalTests = ppknData.chapterFinalTests
+
   for (const [subjectId, content] of Object.entries(contents)) {
-    if (!content.modules?.length) {
-      // Subject kosong = valid (belum diisi)
-      continue
-    }
+    if (!content.modules?.length) continue
     try {
-      validateContent({
-        contentVersion: content.contentVersion,
-        modules: content.modules,
-        finalTest: content.finalTest,
-      })
+      validateContent({ contentVersion: content.contentVersion, modules: content.modules, finalTest: content.finalTest })
     } catch (e) {
       console.warn(`[ContentRepo] Validasi subject "${subjectId}" gagal:`, e.message)
     }
@@ -102,47 +102,29 @@ function loadAllContent() {
   cachedContents = contents
   return cachedContents
 }
-/**
- * Reset cache — berguna setelah edit content di Content Builder
- * agar data ter-reload fresh.
- */
-export function clearCache() {
-  cachedContents = null
-}
 
-/**
- * Get RAW content per subject (untuk Content Builder).
- * Berbeda dari getModulesBySubject yang sudah di-tag.
- * Ini mengembalikan objek asli yang bisa diedit.
- */
+export function clearCache() { cachedContents = null }
+
 export function getRawContent(subjectId) {
   const contents = loadAllContent()
   const c = contents[subjectId]
   if (!c) return null
-  // Return deep copy agar tidak mutate cache
-  return JSON.parse(
-    JSON.stringify({
-      contentVersion: c.contentVersion,
-      updatedAt: c.updatedAt,
-      subjectId: c.subjectId,
-      modules: c.modules || [],
-      finalTest: c.finalTest || null,
-    }),
-  )
+  return JSON.parse(JSON.stringify({
+    contentVersion: c.contentVersion,
+    updatedAt: c.updatedAt,
+    subjectId: c.subjectId,
+    chapters: c.chapters || [],
+    modules: c.modules || [],
+    finalTest: c.finalTest || null,
+  }))
 }
 
-/**
- * Cek apakah subject punya konten (untuk badge di UI).
- */
 export function hasContent(subjectId) {
   const contents = loadAllContent()
   const c = contents[subjectId]
   return !!c && ((c.modules?.length || 0) > 0 || c.finalTest)
 }
 
-/**
- * Get statistik singkat per subject.
- */
 export function getSubjectStats(subjectId) {
   const contents = loadAllContent()
   const c = contents[subjectId]
@@ -150,59 +132,36 @@ export function getSubjectStats(subjectId) {
   const modules = c.modules || []
   return {
     modules: modules.length,
-    finalQuestions: c.finalTest?.questions?.length || 0,
+    finalQuestions: Object.values(c.chapterFinalTests || {}).reduce((sum, ft) => sum + (ft.questions?.length || 0), 0),
     sections: modules.reduce((sum, m) => sum + (m.sections?.length || 0), 0),
   }
 }
 
-// ═══════════════════════════════════════════════════════════
-// Subjects
-// ═══════════════════════════════════════════════════════════
-export function getAllSubjects() {
-  return subjectsConfig.subjects || []
+export function getAllSubjects() { return subjectsConfig.subjects || [] }
+export function getSubjectById(subjectId) { return (subjectsConfig.subjects || []).find((s) => s.id === subjectId) || null }
+export function getSubjectByFile(filename) { return (subjectsConfig.subjects || []).find((s) => s.file === filename) || null }
+
+export function getChaptersBySubject(subjectId) {
+  const contents = loadAllContent()
+  return contents[subjectId]?.chapters || []
 }
 
-export function getSubjectById(subjectId) {
-  return (subjectsConfig.subjects || []).find((s) => s.id === subjectId) || null
+export function getModulesByChapter(subjectId, chapterId) {
+  return getModulesBySubject(subjectId).filter((m) => m.chapterId === chapterId)
 }
 
-export function getSubjectByFile(filename) {
-  return (subjectsConfig.subjects || []).find((s) => s.file === filename) || null
-}
-
-// ═══════════════════════════════════════════════════════════
-// Modules
-// ═══════════════════════════════════════════════════════════
-
-/**
- * Semua modul dari SEMUA subject (untuk analytics lintas subject).
- */
 export function getAllModules() {
   const contents = loadAllContent()
   return Object.values(contents).flatMap((c) => c.modules || [])
 }
 
-/**
- * Modul hanya dari subject tertentu.
- */
 export function getModulesBySubject(subjectId) {
   const contents = loadAllContent()
-  const content = contents[subjectId]
-  if (!content) return []
-  return content.modules || []
+  return contents[subjectId]?.modules || []
 }
 
-/**
- * Modul dari subject AKTIF (default: ppkn).
- * Ini backward-compatible dengan semua kode lama yang memanggil getAllModules().
- */
-export function getActiveModules() {
-  return getModulesBySubject(getActiveSubjectId())
-}
+export function getActiveModules() { return getModulesBySubject(getActiveSubjectId()) }
 
-/**
- * Cari modul by ID di semua subject.
- */
 export function getModuleById(moduleId) {
   const contents = loadAllContent()
   for (const content of Object.values(contents)) {
@@ -212,52 +171,34 @@ export function getModuleById(moduleId) {
   return null
 }
 
-/**
- * Cari modul dalam subject tertentu (lebih cepat & eksplisit).
- */
 export function getModuleInSubject(subjectId, moduleId) {
-  const modules = getModulesBySubject(subjectId)
-  return modules.find((m) => m.id === moduleId) || null
+  return getModulesBySubject(subjectId).find((m) => m.id === moduleId) || null
 }
 
-// ═══════════════════════════════════════════════════════════
-// Lessons & Questions (unchanged, filter via module)
-// ═══════════════════════════════════════════════════════════
 export function getLessonById(moduleId, lessonId) {
   const mod = getModuleById(moduleId)
-  if (!mod) return null
-  return mod.sections?.find((s) => s.id === lessonId) || null
+  return mod?.sections?.find((s) => s.id === lessonId) || null
 }
 
 export function getFreeTestQuestions(moduleId) {
-  const mod = getModuleById(moduleId)
-  return mod?.freeTest?.questions || []
+  return getModuleById(moduleId)?.freeTest?.questions || []
 }
 
 export function getPostTestQuestions(moduleId) {
-  const mod = getModuleById(moduleId)
-  return mod?.postTest?.questions || []
+  return getModuleById(moduleId)?.postTest?.questions || []
 }
 
 // ═══════════════════════════════════════════════════════════
-// Final Test — PER SUBJECT
+// Final Test per Bab
 // ═══════════════════════════════════════════════════════════
-
-/**
- * Soal final test untuk subject tertentu.
- * Default: subject aktif.
- */
-export function getFinalTestQuestions(subjectId = getActiveSubjectId()) {
+export function getFinalTestQuestionsByChapter(subjectId, chapterId) {
   const contents = loadAllContent()
-  return contents[subjectId]?.finalTest?.questions || []
+  return contents[subjectId]?.chapterFinalTests?.[chapterId]?.questions || []
 }
 
-/**
- * Metadata final test untuk subject tertentu.
- */
-export function getFinalTestMeta(subjectId = getActiveSubjectId()) {
+export function getFinalTestMetaByChapter(subjectId, chapterId) {
   const contents = loadAllContent()
-  const ft = contents[subjectId]?.finalTest
+  const ft = contents[subjectId]?.chapterFinalTests?.[chapterId]
   if (!ft) return null
   return {
     id: ft.id,
@@ -267,32 +208,35 @@ export function getFinalTestMeta(subjectId = getActiveSubjectId()) {
   }
 }
 
-/**
- * Cek apakah subject tertentu punya final test.
- */
+// ═══════════════════════════════════════════════════════════
+// Fallback Final Test (Lama)
+// ═══════════════════════════════════════════════════════════
+export function getFinalTestQuestions(subjectId = getActiveSubjectId()) {
+  const contents = loadAllContent()
+  return contents[subjectId]?.finalTest?.questions || []
+}
+
+export function getFinalTestMeta(subjectId = getActiveSubjectId()) {
+  const contents = loadAllContent()
+  const ft = contents[subjectId]?.finalTest
+  if (!ft) return null
+  return { id: ft.id, judul: ft.judul, passingScore: ft.passingScore, totalQuestions: (ft.questions || []).length }
+}
+
 export function hasFinalTest(subjectId = getActiveSubjectId()) {
   const contents = loadAllContent()
   return !!contents[subjectId]?.finalTest
 }
 
-// ═══════════════════════════════════════════════════════════
-// Lookup question by ID (lintas subject)
-// ═══════════════════════════════════════════════════════════
 export function findQuestionById(questionId) {
   const contents = loadAllContent()
-
   for (const [subjectId, content] of Object.entries(contents)) {
-    // Cari di final test
     const finalQ = content.finalTest?.questions?.find((q) => q.id === questionId)
-    if (finalQ) {
-      return { ...finalQ, source: 'final', subjectId, moduleId: finalQ.moduleId }
-    }
+    if (finalQ) return { ...finalQ, source: 'final', subjectId, moduleId: finalQ.moduleId }
 
-    // Cari di modul
     for (const mod of content.modules || []) {
       const fq = mod.freeTest?.questions?.find((q) => q.id === questionId)
       if (fq) return { ...fq, source: 'free', subjectId, moduleId: mod.id }
-
       const pq = mod.postTest?.questions?.find((q) => q.id === questionId)
       if (pq) return { ...pq, source: 'post', subjectId, moduleId: mod.id }
     }
@@ -300,12 +244,8 @@ export function findQuestionById(questionId) {
   return null
 }
 
-// ═══════════════════════════════════════════════════════════
-// Metadata
-// ═══════════════════════════════════════════════════════════
 export function getContentMeta(subjectId = null) {
   const contents = loadAllContent()
-
   if (subjectId) {
     const c = contents[subjectId]
     return {
@@ -316,8 +256,6 @@ export function getContentMeta(subjectId = null) {
       totalFinalQuestions: c?.finalTest?.questions?.length || 0,
     }
   }
-
-  // Aggregated lintas subject
   return {
     contentVersion: subjectsConfig.contentVersion || '0.0.0',
     subjects: Object.keys(contents).length,
@@ -326,26 +264,10 @@ export function getContentMeta(subjectId = null) {
 }
 
 export default {
-  getActiveSubjectId,
-  setActiveSubjectId,
-  getAllSubjects,
-  getSubjectById,
-  getSubjectByFile,
-  getAllModules,
-  getModulesBySubject,
-  getActiveModules,
-  getModuleById,
-  getModuleInSubject,
-  getLessonById,
-  getFreeTestQuestions,
-  getPostTestQuestions,
-  getFinalTestQuestions,
-  getFinalTestMeta,
-  hasFinalTest,
-  findQuestionById,
-  getContentMeta,
-  clearCache, // ← BARU
-  getRawContent, // ← BARU
-  hasContent, // ← BARU
-  getSubjectStats,
+  getActiveSubjectId, setActiveSubjectId, getAllSubjects, getSubjectById, getSubjectByFile,
+  getChaptersBySubject, getModulesByChapter, getAllModules, getModulesBySubject, getActiveModules,
+  getModuleById, getModuleInSubject, getLessonById, getFreeTestQuestions, getPostTestQuestions,
+  getFinalTestQuestionsByChapter, getFinalTestMetaByChapter,
+  getFinalTestQuestions, getFinalTestMeta, hasFinalTest,
+  findQuestionById, getContentMeta, clearCache, getRawContent, hasContent, getSubjectStats,
 }

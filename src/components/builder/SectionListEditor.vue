@@ -2,8 +2,7 @@
   <div class="section-list-editor">
     <div class="list-head">
       <span class="mono-tag">SECTIONS ({{ sections.length }})</span>
-      <q-btn outline dense size="sm" icon="add" label="Tambah Section"
-        @click="$emit('add')" />
+      <q-btn outline dense size="sm" icon="add" label="Tambah Section" @click="$emit('add')" />
     </div>
 
     <div v-if="!sections.length" class="empty-note">
@@ -24,11 +23,7 @@
       chosen-class="section-chosen"
       @end="onDragEnd"
     >
-      <div
-        v-for="(sec, i) in localSections"
-        :key="sec.id || i"
-        class="section-wrapper"
-      >
+      <div v-for="(sec, i) in localSections" :key="sec.id || i" class="section-wrapper">
         <SectionCard
           :section="sec"
           :index="i"
@@ -85,15 +80,15 @@ function onDragEnd(evt) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 .empty-note {
   padding: 20px;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--ink-500, #5B6B7C);
-  background: var(--paper, #F4F6F8);
-  border: 1px dashed var(--border, #D8DEE5);
+  color: var(--ink-500, #5b6b7c);
+  background: var(--paper, #f4f6f8);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -106,8 +101,8 @@ function onDragEnd(evt) {
 /* ══════ Drag state classes ══════ */
 .section-ghost {
   opacity: 0.35;
-  background: var(--gold-100, #F3E7C4);
-  border: 1px dashed var(--gold-500, #C9A227);
+  background: var(--gold-100, #f3e7c4);
+  border: 1px dashed var(--gold-500, #c9a227);
   border-radius: 6px;
 }
 .section-drag {

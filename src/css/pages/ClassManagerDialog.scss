@@ -1,0 +1,79 @@
+.cm-card {
+  width: 90vw;
+  max-width: 460px;
+  padding: 20px;
+}
+.cm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cm-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--navy-900, #0b1f33);
+}
+.cm-create {
+  padding: 12px;
+  background: var(--paper, #f4f6f8);
+  border-radius: 6px;
+}
+.cm-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--ink-500, #5b6b7c);
+  font-size: 0.88rem;
+}
+.cm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.cm-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--border, #d8dee5);
+  border-radius: 6px;
+}
+.cm-item-name {
+  font-weight: 600;
+  color: var(--navy-900, #0b1f33);
+  font-size: 0.92rem;
+}
+.cm-item-year {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-500, #5b6b7c);
+  margin-left: 6px;
+}
+.cm-item-meta {
+  font-size: 0.78rem;
+  color: var(--ink-500, #5b6b7c);
+  margin-top: 2px;
+}
+.cm-item-actions {
+  display: flex;
+  gap: 2px;
+}
+.cm-edit-card {
+  width: 90vw;
+  max-width: 400px;
+  padding: 20px;
+}
+.cm-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.btn-primary-tech {
+  background: var(--gold-500, #c9a227);
+  color: var(--navy-900, #0b1f33);
+  font-weight: 600;
+  border-radius: 4px;
+}

@@ -63,12 +63,8 @@
           <q-badge v-if="moduleData?.sections?.length" color="gold" text-color="navy-900" floating rounded>
             {{ completedSections.length }}/{{ moduleData.sections.length }}
           </q-badge>
-          <q-tooltip anchor="center left" self="center right">
-            Daftar bagian materi
-          </q-tooltip>
+          <q-tooltip anchor="center left" self="center right"> Daftar bagian materi </q-tooltip>
         </q-btn>
-
-
 
         <!-- ─────── FREE TEST INTRO ─────── -->
         <q-card v-if="stage === 'free-intro'" flat bordered class="stage-card">
@@ -76,8 +72,8 @@
           <h2 class="stage-title">Free Test</h2>
           <p class="stage-desc">
             Free Test mengukur pengetahuan awal Anda. Hasilnya
-            <b>tidak menentukan kelulusan</b> dan <b>tidak mengunci materi</b>.
-            Anda dapat mengulang kapan saja.
+            <b>tidak menentukan kelulusan</b> dan <b>tidak mengunci materi</b>. Anda dapat mengulang
+            kapan saja.
           </p>
           <p class="stage-desc">
             Jumlah soal: <b>{{ freeQuiz.totalQuestions.value }}</b>
@@ -102,7 +98,9 @@
             <button v-for="(q, i) in freeQuiz.questions.value" :key="q.id" type="button" class="quiz-dot" :class="{
               'quiz-dot--current': i === freeQuiz.currentIndex.value,
               'quiz-dot--answered': freeQuiz.answers.value[q.id] !== undefined,
-            }" :aria-label="`Ke soal ${i + 1}`" @click="freeQuiz.goto(i)">{{ i + 1 }}</button>
+            }" :aria-label="`Ke soal ${i + 1}`" @click="freeQuiz.goto(i)">
+              {{ i + 1 }}
+            </button>
           </div>
 
           <QuizQuestion v-if="freeQuiz.currentQuestion.value" :question="freeQuiz.currentQuestion.value"
@@ -152,7 +150,9 @@
             <div v-if="activeSection.kataKunci?.length" class="materi-keywords">
               <div class="mono-tag">KATA KUNCI</div>
               <div class="keyword-list">
-                <span v-for="(kw, i) in activeSection.kataKunci" :key="i" class="keyword-tag">{{ kw }}</span>
+                <span v-for="(kw, i) in activeSection.kataKunci" :key="i" class="keyword-tag">{{
+                  kw
+                  }}</span>
               </div>
             </div>
 
@@ -179,11 +179,7 @@
                     </q-item>
                   </q-list>
                 </q-btn-dropdown>
-
-
               </div>
-
-
 
               <q-btn class="btn-primary-tech" unelevated
                 :label="isLastSection ? 'Lanjut ke Post Test' : 'Sudah Paham, Lanjutkan'" icon-right="chevron_right"
@@ -207,8 +203,8 @@
           <div v-if="moduleProgress && moduleProgress.postTestAttempts > 0" class="post-history">
             <div class="mono-tag">RIWAYAT</div>
             <div>
-              Percobaan: <b>{{ moduleProgress.postTestAttempts }}</b> ·
-              Skor terbaik: <b>{{ moduleProgress.postTestBestScore }}</b>
+              Percobaan: <b>{{ moduleProgress.postTestAttempts }}</b> · Skor terbaik:
+              <b>{{ moduleProgress.postTestBestScore }}</b>
             </div>
           </div>
 
@@ -232,7 +228,9 @@
             <button v-for="(q, i) in postQuiz.questions.value" :key="q.id" type="button" class="quiz-dot" :class="{
               'quiz-dot--current': i === postQuiz.currentIndex.value,
               'quiz-dot--answered': postQuiz.answers.value[q.id] !== undefined,
-            }" :aria-label="`Ke soal ${i + 1}`" @click="postQuiz.goto(i)">{{ i + 1 }}</button>
+            }" :aria-label="`Ke soal ${i + 1}`" @click="postQuiz.goto(i)">
+              {{ i + 1 }}
+            </button>
           </div>
 
           <QuizQuestion v-if="postQuiz.currentQuestion.value" :question="postQuiz.currentQuestion.value"
@@ -270,13 +268,10 @@
 
         <!-- ─────── FALLBACK ─────── -->
         <q-card v-else flat bordered class="stage-card">
-          <div class="materi-empty">
-            Konten belum tersedia untuk bagian ini.
-          </div>
+          <div class="materi-empty">Konten belum tersedia untuk bagian ini.</div>
         </q-card>
       </div>
     </template>
-
 
     <!-- ═══════════════════════════════════════════════════════════
      PDF EXPORT — Target & overlay Teleport terpisah
@@ -306,9 +301,7 @@
               <b>Kata Kunci:</b> {{ activeSection.kataKunci.join(', ') }}
             </div>
 
-            <div class="pdf-footer">
-              E-Modul Pendidikan Pancasila · Kelas X SMK
-            </div>
+            <div class="pdf-footer">E-Modul Pendidikan Pancasila · Kelas X SMK</div>
           </template>
 
           <!-- MODE: MODULE -->
@@ -343,9 +336,7 @@
               </div>
             </div>
 
-            <div class="pdf-footer">
-              E-Modul Pendidikan Pancasila · Kelas X SMK
-            </div>
+            <div class="pdf-footer">E-Modul Pendidikan Pancasila · Kelas X SMK</div>
           </template>
         </div>
       </Transition>
@@ -386,13 +377,11 @@ import TourOverlay from '../../components/onboarding/TourOverlay.vue'
 
 const { maybeAutoStart } = useOnboarding()
 
-
 const { exporting, exportElementToPdf } = usePdfExport()
 
 // ─── PDF export state ───
 const pdfExportMode = ref(null) // null | 'section' | 'module'
 const pdfTargetRef = ref(null)
-
 
 const props = defineProps({
   babId: { type: String, required: true },
@@ -402,8 +391,7 @@ const router = useRouter()
 const $q = useQuasar()
 const passingScore = LEARNING_CONFIG.passingScore
 
-const { isUnlocked, moduleProgress, recordFreeTest, recordPostTest } =
-  useLearningProgress()
+const { isUnlocked, moduleProgress, recordFreeTest, recordPostTest } = useLearningProgress()
 
 // ───── Data modul ─────
 const moduleData = computed(() => contentRepo.getModuleById(props.babId))
@@ -423,21 +411,19 @@ const activeSectionId = ref('')
 const completedSections = ref([])
 
 const activeSection = computed(
-  () => moduleData.value?.sections?.find((s) => s.id === activeSectionId.value) || null
+  () => moduleData.value?.sections?.find((s) => s.id === activeSectionId.value) || null,
 )
 
 const activeSectionIndex = computed(
-  () => moduleData.value?.sections?.findIndex((s) => s.id === activeSectionId.value) ?? -1
+  () => moduleData.value?.sections?.findIndex((s) => s.id === activeSectionId.value) ?? -1,
 )
 
 const isLastSection = computed(
-  () => activeSectionIndex.value === (moduleData.value?.sections?.length ?? 0) - 1
+  () => activeSectionIndex.value === (moduleData.value?.sections?.length ?? 0) - 1,
 )
 
 const allSectionsDone = computed(() =>
-  moduleData.value
-    ? completedSections.value.length >= moduleData.value.sections.length
-    : false
+  moduleData.value ? completedSections.value.length >= moduleData.value.sections.length : false,
 )
 
 const persentaseProgres = computed(() => {
@@ -496,11 +482,7 @@ const stepperSteps = computed(() => {
     {
       key: 'materi',
       label: 'Materi',
-      status: allSectionsDone.value
-        ? 'done'
-        : stage.value === 'materi'
-          ? 'active'
-          : 'available',
+      status: allSectionsDone.value ? 'done' : stage.value === 'materi' ? 'active' : 'available',
     },
     {
       key: 'post',
@@ -552,7 +534,7 @@ onMounted(() => {
   cancelTourWait = maybeAutoStart('materi', {
     delayMs: 800,
     waitFor: () => stage.value === 'materi',
-    maxWaitMs: 10000,   // tunggu max 10 detik
+    maxWaitMs: 10000, // tunggu max 10 detik
     pollMs: 400,
   })
 })
@@ -685,9 +667,7 @@ function submitPostTest() {
 
 function doSubmitPost() {
   const passing =
-    moduleData.value?.postTest?.passingScore ??
-    moduleData.value?.passingScore ??
-    passingScore
+    moduleData.value?.postTest?.passingScore ?? moduleData.value?.passingScore ?? passingScore
   const result = postQuiz.submit(passing)
   recordPostTest(props.babId, result.score)
   lastResult.value = result
@@ -772,463 +752,15 @@ function slugify(str) {
 }
 const progress = ref()
 const progressLabel = computed(() => {
-  return {
-    'menyiapkan': 'Menyiapkan…',
-    'menunggu gambar': 'Menunggu gambar…',
-    'menunggu font': 'Menunggu font…',
-    'render': 'Merender…',
-  }[progress.value] || 'PDF'
+  return (
+    {
+      menyiapkan: 'Menyiapkan…',
+      'menunggu gambar': 'Menunggu gambar…',
+      'menunggu font': 'Menunggu font…',
+      render: 'Merender…',
+    }[progress.value] || 'PDF'
+  )
 })
-
 </script>
 
-<style scoped>
-.pdf-fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.pdf-fade-leave-to {
-  opacity: 0;
-}
-
-/* ═════════════════════════════════════════════════════════════
-   PDF TARGET
-   Di layar: fixed overlay di atas konten (visible sementara)
-   Di print: diteleport ke atas dokumen via @media print di app.scss
-   ═════════════════════════════════════════════════════════════ */
-.pdf-target {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 794px;
-  /* A4 width at 96dpi */
-  min-height: 100px;
-  background: #FFFFFF;
-  color: #1B2733;
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.65;
-  padding: 40px;
-  z-index: 999998;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
-}
-
-.materi-page {
-  --navy-900: #0B1F33;
-  --navy-700: #16324F;
-  --gold-500: #C9A227;
-  --gold-100: #F3E7C4;
-  --red-500: #A6403F;
-  --red-100: #F1DCDB;
-  --paper: #F4F6F8;
-  --ink-900: #1B2733;
-  --ink-500: #5B6B7C;
-  --border: #D8DEE5;
-  min-height: 100vh;
-  background: var(--paper);
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  color: var(--ink-900);
-}
-
-.mono-tag {
-  font-family: 'IBM Plex Mono', 'Courier New', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-500);
-}
-
-/* ─── Locked ─── */
-.locked-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 24px;
-  min-height: 70vh;
-}
-
-.locked-card {
-  max-width: 520px;
-  padding: 32px;
-  text-align: center;
-  border-radius: 8px;
-}
-
-.locked-icon {
-  color: var(--red-500);
-}
-
-.locked-title {
-  font-size: 1.4rem;
-  margin: 12px 0 8px;
-  color: var(--navy-900);
-}
-
-.locked-desc {
-  color: var(--ink-500);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-/* ─── Drawer ─── */
-.bab-drawer {
-  background: #fff;
-}
-
-.drawer-head {
-  padding: 16px;
-  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-700) 100%);
-  text-align: center;
-}
-
-.drawer-back-btn {
-  color: #fff;
-}
-
-.drawer-bab-title {
-  color: var(--gold-500);
-}
-
-.drawer-progress :deep(.q-linear-progress__track) {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.drawer-progress :deep(.q-linear-progress__model) {
-  background: var(--gold-500);
-}
-
-.drawer-progress-caption {
-  color: #9FB0C0;
-  font-size: 0.8rem;
-  margin-top: 6px;
-}
-
-.drawer-item--active {
-  background: var(--gold-100);
-  color: var(--navy-900);
-  font-weight: 600;
-}
-
-.icon-status-selesai {
-  color: #21ba45;
-}
-
-.icon-status-terkunci {
-  color: var(--ink-500);
-}
-
-.icon-status-aktif {
-  color: var(--gold-500);
-}
-
-.icon-status-tersedia {
-  color: var(--ink-500);
-}
-
-/* ─── Container ─── */
-.materi-container {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 24px 16px 60px;
-}
-
-/* ═════════════════════════════════════════════════════════════
-   FAB — Floating Action Button (mobile only)
-   Posisi kanan atas, sejajar dengan header
-   ═════════════════════════════════════════════════════════════ */
-.materi-fab {
-  position: fixed !important;
-  top: 0px;
-  /* ← tepat di bawah header */
-  right: 0px;
-  bottom: auto;
-  /* ← hapus bottom lama */
-  z-index: 1500;
-  /* ← di atas konten, di bawah drawer */
-  box-shadow: 0 4px 12px rgba(11, 31, 51, 0.25);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.materi-fab:active {
-  transform: scale(0.95);
-}
-
-.materi-fab:focus-visible {
-  outline: 3px solid var(--gold-500, #C9A227);
-  outline-offset: 2px;
-}
-
-/* Mobile: sedikit lebih kecil dan rapat */
-@media (max-width: 640px) {
-  .materi-fab {
-    top: 56px;
-    right: 10px;
-  }
-}
-
-/* ─── Stage Card ─── */
-.stage-card {
-  padding: 24px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-}
-
-.stage-title {
-  font-size: 1.4rem;
-  color: var(--navy-900);
-  margin: 8px 0 12px;
-}
-
-.stage-desc {
-  color: var(--ink-500);
-  line-height: 1.7;
-  margin: 0 0 12px;
-}
-
-.stage-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.post-history {
-  margin-top: 16px;
-  padding: 12px 16px;
-  background: var(--paper);
-  border-left: 3px solid var(--gold-500);
-  border-radius: 4px;
-  font-size: 0.9rem;
-}
-
-/* ─── Materi ─── */
-.materi-card {
-  padding: 28px;
-}
-
-.materi-title {
-  font-size: 1.3rem;
-  color: var(--navy-900);
-  margin: 8px 0 16px;
-}
-
-.materi-body p {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--ink-900);
-  margin: 0 0 14px;
-}
-
-.materi-callout {
-  background: var(--paper);
-  border-left: 3px solid var(--gold-500);
-  border-radius: 4px;
-  padding: 14px 18px;
-  margin: 20px 0;
-}
-
-.callout-label {
-  color: var(--gold-500);
-  margin-bottom: 6px;
-}
-
-.materi-callout ul {
-  margin: 0;
-  padding-left: 20px;
-}
-
-.materi-callout li {
-  margin-bottom: 4px;
-}
-
-.materi-keywords {
-  margin: 16px 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.keyword-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.keyword-tag {
-  font-size: 0.75rem;
-  padding: 3px 10px;
-  background: var(--gold-100);
-  color: #8A6A14;
-  border-radius: 12px;
-}
-
-.materi-nav,
-.quiz-nav {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-/* ═════════════════════════════════════════════════════════════
-   MATERI NAV — Responsive
-   Desktop: 1 baris horizontal
-   Mobile: 2 baris (secondary + primary)
-   ═════════════════════════════════════════════════════════════ */
-.materi-nav,
-.quiz-nav {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border, #D8DEE5);
-}
-
-.materi-nav-secondary {
-  display: flex;
-  gap: 8px;
-  align-items: stretch;
-}
-
-/* Desktop: tombol lanjutkan melebar, secondary tidak */
-.materi-nav-next {
-  flex: 1;
-  min-width: 200px;
-}
-
-/* ═══════ Mobile (≤ 640px) ═══════ */
-@media (max-width: 640px) {
-  .materi-nav {
-    flex-direction: column;
-    gap: 10px;
-    padding-top: 16px;
-    margin-top: 20px;
-  }
-
-  /* Baris 1: Prev + PDF side by side */
-  .materi-nav-secondary {
-    width: 100%;
-    gap: 8px;
-  }
-
-  .materi-nav-secondary>* {
-    flex: 1;
-    min-width: 0;
-  }
-
-  /* Teks tombol prev tidak di-truncate */
-  .materi-nav-secondary :deep(.q-btn__content) {
-    white-space: normal;
-    line-height: 1.2;
-  }
-
-  /* Baris 2: Lanjutkan full width */
-  .materi-nav-next {
-    width: 100%;
-    min-width: 0;
-    flex: none;
-  }
-
-  /* Tombol lebih tinggi = mudah ditekan */
-  .materi-nav .q-btn {
-    min-height: 44px;
-  }
-}
-
-
-/* ─── Quiz ─── */
-.quiz-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 14px;
-}
-
-.dot-nav {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 22px;
-}
-
-.quiz-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--ink-500);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-
-.quiz-dot:hover {
-  border-color: var(--navy-700);
-}
-
-.quiz-dot:focus-visible {
-  outline: 2px solid var(--gold-500);
-  outline-offset: 2px;
-}
-
-.quiz-dot--answered {
-  background: var(--gold-100);
-  border-color: var(--gold-500);
-  color: var(--navy-900);
-}
-
-.quiz-dot--current {
-  border-color: var(--navy-700);
-  box-shadow: 0 0 0 2px rgba(22, 50, 79, 0.15);
-}
-
-.materi-empty {
-  text-align: center;
-  padding: 40px;
-  color: var(--ink-500);
-}
-
-/* ─── Tombol ─── */
-.btn-primary-tech {
-  background: var(--gold-500);
-  color: var(--navy-900);
-  font-weight: 600;
-  border-radius: 4px;
-}
-
-.btn-ghost-tech {
-  color: var(--navy-700);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-}
-
-/* ─── Fokus keyboard ─── */
-:deep(.q-btn:focus-visible) {
-  outline: 2px solid var(--gold-500);
-  outline-offset: 2px;
-}
-
-/* ─── Responsive ─── */
-@media (max-width: 600px) {
-  .stage-card {
-    padding: 20px;
-  }
-
-  .materi-card {
-    padding: 20px;
-  }
-
-  .materi-title {
-    font-size: 1.15rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-}
-</style>
+<style scoped src="../../css/pages/materi.scss"></style>

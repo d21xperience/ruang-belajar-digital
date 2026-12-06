@@ -12,11 +12,7 @@
         <span>{{ progressInfo }}</span>
       </div>
     </div>
-    <button
-      type="button"
-      class="cc-cta"
-      @click="goContinue"
-    >
+    <button type="button" class="cc-cta" @click="goContinue">
       <span>{{ lastModule ? 'Lanjutkan' : 'Mulai' }}</span>
       <q-icon name="arrow_forward" size="18px" />
     </button>
@@ -97,8 +93,8 @@ function goContinue() {
   gap: 14px;
   align-items: center;
   padding: 16px 20px;
-  background: linear-gradient(135deg, #FFF9E6 0%, #FFFFFF 100%);
-  border: 1px solid var(--gold-500, #C9A227);
+  background: linear-gradient(135deg, #fff9e6 0%, #ffffff 100%);
+  border: 1px solid var(--gold-500, #c9a227);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(201, 162, 39, 0.15);
 }
@@ -106,8 +102,8 @@ function goContinue() {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--gold-500, #C9A227);
-  color: #FFFFFF;
+  background: var(--gold-500, #c9a227);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,20 +112,20 @@ function goContinue() {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  color: #8A6A14;
+  color: #8a6a14;
   font-weight: 700;
   margin-bottom: 3px;
 }
 .cc-title {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   line-height: 1.3;
   margin-bottom: 3px;
 }
 .cc-meta {
   font-size: 0.78rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 .cc-dot {
   margin: 0 4px;
@@ -140,8 +136,8 @@ function goContinue() {
   align-items: center;
   gap: 6px;
   padding: 10px 18px;
-  background: var(--navy-900, #0B1F33);
-  color: #FFFFFF;
+  background: var(--navy-900, #0b1f33);
+  color: #ffffff;
   border: none;
   border-radius: 8px;
   font-family: inherit;
@@ -155,7 +151,7 @@ function goContinue() {
   transform: translateY(-1px);
 }
 .cc-cta:focus-visible {
-  outline: 2px solid var(--gold-500, #C9A227);
+  outline: 2px solid var(--gold-500, #c9a227);
   outline-offset: 2px;
 }
 

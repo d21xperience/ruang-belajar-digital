@@ -13,12 +13,25 @@ meta:
              ═══════════════════════════════════════════════════════ -->
         <div class="subject-picker">
           <span class="subject-picker-label">Subject:</span>
-          <q-btn-dropdown class="subject-dropdown" :label="activeSubject?.judul || 'Pilih Subject'"
-            :icon="activeSubject?.icon || 'category'" outline dense no-caps :loading="loading">
-            <q-list style="min-width: 260px;">
-              <q-item v-for="subj in subjects" :key="subj.id" clickable v-close-popup
-                :active="subj.id === selectedSubjectId" active-class="subject-item--active"
-                @click="selectSubject(subj.id)">
+          <q-btn-dropdown
+            class="subject-dropdown"
+            :label="activeSubject?.judul || 'Pilih Subject'"
+            :icon="activeSubject?.icon || 'category'"
+            outline
+            dense
+            no-caps
+            :loading="loading"
+          >
+            <q-list style="min-width: 260px">
+              <q-item
+                v-for="subj in subjects"
+                :key="subj.id"
+                clickable
+                v-close-popup
+                :active="subj.id === selectedSubjectId"
+                active-class="subject-item--active"
+                @click="selectSubject(subj.id)"
+              >
                 <q-item-section avatar>
                   <q-icon :name="subj.icon" :color="subj.color" />
                 </q-item-section>
@@ -39,8 +52,7 @@ meta:
 
         <div class="topbar-right">
           <span class="mono-tag builder-version">
-            v{{ workingContent.contentVersion }} ·
-            {{ workingContent.modules.length }} modul
+            v{{ workingContent.contentVersion }} · {{ workingContent.modules.length }} modul
           </span>
           <q-btn flat dense icon="logout" label="Logout" color="negative" @click="confirmLogout" />
         </div>
@@ -53,8 +65,8 @@ meta:
         </span>
       </h1>
       <p class="builder-subtitle">
-        Editor materi & soal E-Modul. Pilih subject dari dropdown di atas untuk
-        beralih konteks editing. Setiap subject disimpan di file JSON terpisah.
+        Editor materi & soal E-Modul. Pilih subject dari dropdown di atas untuk beralih konteks
+        editing. Setiap subject disimpan di file JSON terpisah.
       </p>
 
       <q-tabs v-model="tab" dense class="q-mb-md builder-tabs" align="left">
@@ -68,53 +80,96 @@ meta:
       </q-tabs>
 
       <q-tab-panels v-model="tab" animated keep-alive>
-
         <!-- ═══════════════ TAB: FORM EDITOR ═══════════════ -->
         <q-tab-panel name="form">
           <div v-if="!workingContent.modules.length" class="empty-state">
             <q-icon name="inbox" size="40px" color="grey-5" />
-            <p>Belum ada modul untuk subject <b>{{ activeSubject?.judul }}</b>.</p>
-            <q-btn class="btn-primary-tech" unelevated icon="add" label="Tambah Modul Pertama" @click="addModule" />
+            <p>
+              Belum ada modul untuk subject <b>{{ activeSubject?.judul }}</b
+              >.
+            </p>
+            <q-btn
+              class="btn-primary-tech"
+              unelevated
+              icon="add"
+              label="Tambah Modul Pertama"
+              @click="addModule"
+            />
           </div>
 
           <div v-else class="form-editor">
             <div class="editor-sidebar">
-              <ModuleListSidebar :modules="workingContent.modules" :active-index="activeModuleIndex"
-                @select="(i) => activeModuleIndex = i" @add-module="addModule" @delete="deleteModule"
-                @reorder="reorderModule" />
+              <ModuleListSidebar
+                :modules="workingContent.modules"
+                :active-index="activeModuleIndex"
+                @select="(i) => (activeModuleIndex = i)"
+                @add-module="addModule"
+                @delete="deleteModule"
+                @reorder="reorderModule"
+              />
             </div>
 
             <div v-if="activeModule" class="editor-panel">
-              <ModuleMetaForm :module="activeModule" @update="({ key, value }) => updateModule(key, value)" />
+              <ModuleMetaForm
+                :module="activeModule"
+                @update="({ key, value }) => updateModule(key, value)"
+              />
 
               <q-card flat bordered class="editor-card q-mt-md">
                 <div class="mono-tag q-mb-md">MATERI (SECTIONS)</div>
-                <SectionListEditor :sections="activeModule.sections || []" @add="addSection" @update="updateSection"
-                  @delete="deleteSection" @move-up="(i) => moveSection(i, -1)" @move-down="(i) => moveSection(i, 1)"
-                  @reorder="({ from, to }) => reorderSection({ from, to })" />
+                <SectionListEditor
+                  :sections="activeModule.sections || []"
+                  @add="addSection"
+                  @update="updateSection"
+                  @delete="deleteSection"
+                  @move-up="(i) => moveSection(i, -1)"
+                  @move-down="(i) => moveSection(i, 1)"
+                  @reorder="({ from, to }) => reorderSection({ from, to })"
+                />
               </q-card>
 
               <q-card flat bordered class="editor-card q-mt-md">
-                <QuestionListEditor title="FREE TEST" :questions="activeModule.freeTest?.questions || []"
-                  @add="addFreeQuestion" @update="(i, payload) => updateQuestion('freeTest', i, payload)"
-                  @delete="(i) => deleteQuestion('freeTest', i)" @move-up="(i) => moveQuestion('freeTest', i, -1)"
+                <QuestionListEditor
+                  title="FREE TEST"
+                  :questions="activeModule.freeTest?.questions || []"
+                  @add="addFreeQuestion"
+                  @update="(i, payload) => updateQuestion('freeTest', i, payload)"
+                  @delete="(i) => deleteQuestion('freeTest', i)"
+                  @move-up="(i) => moveQuestion('freeTest', i, -1)"
                   @move-down="(i) => moveQuestion('freeTest', i, 1)"
-                  @reorder="({ from, to }) => reorderQuestion('freeTest', from, to)" />
+                  @reorder="({ from, to }) => reorderQuestion('freeTest', from, to)"
+                />
               </q-card>
 
               <q-card flat bordered class="editor-card q-mt-md">
-                <QuestionListEditor title="POST TEST" :questions="activeModule.postTest?.questions || []"
+                <QuestionListEditor
+                  title="POST TEST"
+                  :questions="activeModule.postTest?.questions || []"
                   :passing-score="activeModule.postTest?.passingScore ?? activeModule.passingScore"
-                  @add="addPostQuestion" @update="(i, payload) => updateQuestion('postTest', i, payload)"
-                  @delete="(i) => deleteQuestion('postTest', i)" @move-up="(i) => moveQuestion('postTest', i, -1)"
+                  @add="addPostQuestion"
+                  @update="(i, payload) => updateQuestion('postTest', i, payload)"
+                  @delete="(i) => deleteQuestion('postTest', i)"
+                  @move-up="(i) => moveQuestion('postTest', i, -1)"
                   @move-down="(i) => moveQuestion('postTest', i, 1)"
-                  @reorder="({ from, to }) => reorderQuestion('postTest', from, to)" />
+                  @reorder="({ from, to }) => reorderQuestion('postTest', from, to)"
+                />
               </q-card>
 
               <div class="editor-actions q-mt-lg">
-                <q-btn class="btn-primary-tech" unelevated icon="download" label="Export JSON" @click="downloadJson" />
-                <q-btn class="btn-ghost-tech" outline icon="refresh" label="Reset ke Konten Asli"
-                  @click="confirmResetWorking" />
+                <q-btn
+                  class="btn-primary-tech"
+                  unelevated
+                  icon="download"
+                  label="Export JSON"
+                  @click="downloadJson"
+                />
+                <q-btn
+                  class="btn-ghost-tech"
+                  outline
+                  icon="refresh"
+                  label="Reset ke Konten Asli"
+                  @click="confirmResetWorking"
+                />
               </div>
             </div>
           </div>
@@ -125,35 +180,62 @@ meta:
           <div v-if="!activeModule" class="empty-state">
             <q-icon name="visibility_off" size="40px" color="grey-5" />
             <p>Pilih modul di Form Editor terlebih dahulu untuk melihat preview.</p>
-            <q-btn class="btn-primary-tech" unelevated icon="edit_note" label="Ke Form Editor" @click="tab = 'form'" />
+            <q-btn
+              class="btn-primary-tech"
+              unelevated
+              icon="edit_note"
+              label="Ke Form Editor"
+              @click="tab = 'form'"
+            />
           </div>
           <LivePreview v-else :active-module="activeModule" />
         </q-tab-panel>
 
         <!-- ═══════════════ TAB: MEDIA ═══════════════ -->
         <q-tab-panel name="media">
-          <MediaManager :content="workingContent" :modules="workingContent.modules" @delete-media="handleDeleteMedia" />
+          <MediaManager
+            :content="workingContent"
+            :modules="workingContent.modules"
+            @delete-media="handleDeleteMedia"
+          />
         </q-tab-panel>
 
         <!-- ═══════════════ TAB: FINAL TEST ═══════════════ -->
         <q-tab-panel name="final">
-          <FinalTestEditor :final-test="effectiveFinalTest" :modules="workingContent.modules"
-            :expected-count="LEARNING_CONFIG.finalQuestionCount" @update-meta="updateFinalTestMeta"
-            @add-question="addFinalQuestion" @update-question="updateFinalQuestion"
-            @delete-question="deleteFinalQuestion" @move-question="moveFinalQuestion"
-            @reorder-question="reorderFinalQuestion" />
+          <FinalTestEditor
+            :final-test="effectiveFinalTest"
+            :modules="workingContent.modules"
+            :expected-count="LEARNING_CONFIG.finalQuestionCount"
+            @update-meta="updateFinalTestMeta"
+            @add-question="addFinalQuestion"
+            @update-question="updateFinalQuestion"
+            @delete-question="deleteFinalQuestion"
+            @move-question="moveFinalQuestion"
+            @reorder-question="reorderFinalQuestion"
+          />
         </q-tab-panel>
 
         <!-- ═══════════════ TAB: PASTE TEXT ═══════════════ -->
         <q-tab-panel name="paste">
-          <q-input v-model="pastedText" type="textarea" outlined autogrow label="Tempelkan teks materi + soal"
+          <q-input
+            v-model="pastedText"
+            type="textarea"
+            outlined
+            autogrow
+            label="Tempelkan teks materi + soal"
             :input-style="{
               minHeight: '280px',
               fontFamily: 'IBM Plex Mono, monospace',
               fontSize: '0.85rem',
-            }" />
-          <q-expansion-item class="format-hint q-mt-md" icon="help_outline" label="Lihat format yang diharapkan">
-            <pre class="format-pre">MODULE_ID: module-06
+            }"
+          />
+          <q-expansion-item
+            class="format-hint q-mt-md"
+            icon="help_outline"
+            label="Lihat format yang diharapkan"
+          >
+            <pre class="format-pre">
+MODULE_ID: module-06
 JUDUL: Judul Modul Baru
 DESKRIPSI: Deskripsi singkat
 KKM: 80
@@ -192,9 +274,27 @@ JAWABAN: A
 PEMBAHASAN: Alasan jawaban benar.</pre>
           </q-expansion-item>
           <div class="editor-actions q-mt-md">
-            <q-btn class="btn-primary-tech" unelevated icon="play_arrow" label="Parse Teks" @click="parsePasted" />
-            <q-btn class="btn-ghost-tech" outline icon="auto_fix_high" label="Muat Contoh" @click="loadSample" />
-            <q-btn class="btn-ghost-tech" outline icon="clear" label="Bersihkan" @click="pastedText = ''" />
+            <q-btn
+              class="btn-primary-tech"
+              unelevated
+              icon="play_arrow"
+              label="Parse Teks"
+              @click="parsePasted"
+            />
+            <q-btn
+              class="btn-ghost-tech"
+              outline
+              icon="auto_fix_high"
+              label="Muat Contoh"
+              @click="loadSample"
+            />
+            <q-btn
+              class="btn-ghost-tech"
+              outline
+              icon="clear"
+              label="Bersihkan"
+              @click="pastedText = ''"
+            />
           </div>
         </q-tab-panel>
 
@@ -207,38 +307,71 @@ PEMBAHASAN: Alasan jawaban benar.</pre>
             </span>
             <q-btn dense flat size="sm" icon="content_copy" label="Copy" @click="copyJson" />
           </div>
-          <q-input :model-value="jsonOutput" type="textarea" outlined autogrow readonly :input-style="{
-            minHeight: '420px',
-            fontFamily: 'IBM Plex Mono, monospace',
-            fontSize: '0.72rem',
-          }" />
+          <q-input
+            :model-value="jsonOutput"
+            type="textarea"
+            outlined
+            autogrow
+            readonly
+            :input-style="{
+              minHeight: '420px',
+              fontFamily: 'IBM Plex Mono, monospace',
+              fontSize: '0.72rem',
+            }"
+          />
           <div class="editor-actions q-mt-md">
-            <q-btn class="btn-primary-tech" unelevated icon="download" :label="`Download ${exportFilename}`"
-              @click="downloadJson" />
-            <q-btn class="btn-ghost-tech" outline icon="upload_file" label="Import JSON" @click="triggerImport" />
-            <input ref="fileInputRef" type="file" accept="application/json" style="display: none"
-              @change="handleImportFile" />
+            <q-btn
+              class="btn-primary-tech"
+              unelevated
+              icon="download"
+              :label="`Download ${exportFilename}`"
+              @click="downloadJson"
+            />
+            <q-btn
+              class="btn-ghost-tech"
+              outline
+              icon="upload_file"
+              label="Import JSON"
+              @click="triggerImport"
+            />
+            <input
+              ref="fileInputRef"
+              type="file"
+              accept="application/json"
+              style="display: none"
+              @change="handleImportFile"
+            />
           </div>
         </q-tab-panel>
 
         <!-- ═══════════════ TAB: VALIDASI ═══════════════ -->
         <q-tab-panel name="validate">
           <div class="validate-actions">
-            <q-btn class="btn-primary-tech" unelevated icon="check_circle" label="Validasi Sekarang"
-              @click="runValidation" />
+            <q-btn
+              class="btn-primary-tech"
+              unelevated
+              icon="check_circle"
+              label="Validasi Sekarang"
+              @click="runValidation"
+            />
           </div>
           <div v-if="validation.length === 0" class="validate-empty">
             Klik "Validasi Sekarang" untuk memeriksa konten subject
-            <b>{{ activeSubject?.judul }}</b>.
+            <b>{{ activeSubject?.judul }}</b
+            >.
           </div>
           <div v-else class="validate-list">
-            <div v-for="(v, i) in validation" :key="i" class="validate-row" :class="`validate-row--${v.level}`">
+            <div
+              v-for="(v, i) in validation"
+              :key="i"
+              class="validate-row"
+              :class="`validate-row--${v.level}`"
+            >
               <q-icon :name="iconFor(v.level)" size="16px" />
               <span>{{ v.message }}</span>
             </div>
           </div>
         </q-tab-panel>
-
       </q-tab-panels>
     </div>
   </q-page>
@@ -276,17 +409,19 @@ const selectedSubjectId = ref(
     try {
       const stored = localStorage.getItem(ACTIVE_SUBJECT_KEY)
       if (stored && allSubjects.value.some((s) => s.id === stored)) return stored
-    } catch { /* noop */ }
+    } catch {
+      /* noop */
+    }
     return 'ppkn'
-  })()
+  })(),
 )
 
 const loading = ref(false)
 
 const subjects = computed(() => allSubjects.value)
 
-const activeSubject = computed(() =>
-  subjects.value.find((s) => s.id === selectedSubjectId.value) || null
+const activeSubject = computed(
+  () => subjects.value.find((s) => s.id === selectedSubjectId.value) || null,
 )
 
 const exportFilename = computed(() => activeSubject.value?.file || 'materi.json')
@@ -389,7 +524,9 @@ function selectSubject(subjectId) {
   selectedSubjectId.value = subjectId
   try {
     localStorage.setItem(ACTIVE_SUBJECT_KEY, subjectId)
-  } catch { /* noop */ }
+  } catch {
+    /* noop */
+  }
 
   // Reset tab ke form
   tab.value = 'form'
@@ -414,11 +551,10 @@ function addModule() {
   const prefix = subjectId === 'ppkn' ? 'module' : subjectId
 
   // Cari nomor urut berikutnya dengan scan ID existing
-  const existingNums = workingContent.modules
-    .map((m) => {
-      const match = new RegExp(`^${prefix}-(\\d+)$`).exec(m.id || '')
-      return match ? parseInt(match[1], 10) : 0
-    })
+  const existingNums = workingContent.modules.map((m) => {
+    const match = new RegExp(`^${prefix}-(\\d+)$`).exec(m.id || '')
+    return match ? parseInt(match[1], 10) : 0
+  })
   const nextNum = Math.max(0, ...existingNums) + 1
   const padded = String(nextNum).padStart(2, '0')
 
@@ -453,7 +589,10 @@ function deleteModule(index) {
     persistent: true,
   }).onOk(() => {
     workingContent.modules.splice(index, 1)
-    activeModuleIndex.value = Math.max(0, Math.min(activeModuleIndex.value, workingContent.modules.length - 1))
+    activeModuleIndex.value = Math.max(
+      0,
+      Math.min(activeModuleIndex.value, workingContent.modules.length - 1),
+    )
   })
 }
 
@@ -467,7 +606,9 @@ function reorderModule({ from, to }) {
   const arr = workingContent.modules
   const [moved] = arr.splice(from, 1)
   arr.splice(to, 0, moved)
-  arr.forEach((mod, i) => { mod.urutan = i + 1 })
+  arr.forEach((mod, i) => {
+    mod.urutan = i + 1
+  })
   const movedId = moved.id
   const newIndex = arr.findIndex((m) => m.id === movedId)
   if (newIndex >= 0) activeModuleIndex.value = newIndex
@@ -516,7 +657,7 @@ function moveSection(index, direction) {
   if (!arr) return
   const j = index + direction
   if (j < 0 || j >= arr.length) return
-    ;[arr[index], arr[j]] = [arr[j], arr[index]]
+  ;[arr[index], arr[j]] = [arr[j], arr[index]]
 }
 
 function reorderSection({ from, to }) {
@@ -530,8 +671,12 @@ function reorderSection({ from, to }) {
 // ═══════════════════════════════════════════════════════════
 // Question CRUD
 // ═══════════════════════════════════════════════════════════
-function addFreeQuestion() { addQuestion('freeTest', 'ft') }
-function addPostQuestion() { addQuestion('postTest', 'pt') }
+function addFreeQuestion() {
+  addQuestion('freeTest', 'ft')
+}
+function addPostQuestion() {
+  addQuestion('postTest', 'pt')
+}
 
 function addQuestion(testKey, prefix) {
   const mod = activeModule.value
@@ -584,7 +729,7 @@ function moveQuestion(testKey, index, direction) {
   if (!arr) return
   const j = index + direction
   if (j < 0 || j >= arr.length) return
-    ;[arr[index], arr[j]] = [arr[j], arr[index]]
+  ;[arr[index], arr[j]] = [arr[j], arr[index]]
 }
 
 function reorderQuestion(testKey, from, to) {
@@ -661,7 +806,7 @@ function moveFinalQuestion(index, direction) {
   const arr = ft.questions
   const j = index + direction
   if (j < 0 || j >= arr.length) return
-    ;[arr[index], arr[j]] = [arr[j], arr[index]]
+  ;[arr[index], arr[j]] = [arr[j], arr[index]]
 }
 
 function reorderFinalQuestion({ from, to }) {
@@ -741,10 +886,18 @@ function parsePasted() {
         modules: workingContent.modules,
         finalTest: workingContent.finalTest,
       })
-      $q.notify({ type: 'positive', message: `Modul "${mod.judul}" berhasil ditambahkan.`, position: 'top' })
+      $q.notify({
+        type: 'positive',
+        message: `Modul "${mod.judul}" berhasil ditambahkan.`,
+        position: 'top',
+      })
     } catch (err) {
       validation.value.push({ level: 'error', message: err.message })
-      $q.notify({ type: 'warning', message: 'Modul ditambahkan, tetapi ada masalah validasi.', position: 'top' })
+      $q.notify({
+        type: 'warning',
+        message: 'Modul ditambahkan, tetapi ada masalah validasi.',
+        position: 'top',
+      })
     }
 
     tab.value = 'form'
@@ -761,8 +914,13 @@ function parseModuleText(text) {
   // Copy persis dari versi lama.
   const lines = text.split('\n')
   const mod = {
-    id: null, urutan: null, judul: null, judulShort: '', deskripsi: '',
-    tujuanPembelajaran: [], passingScore: LEARNING_CONFIG.passingScore,
+    id: null,
+    urutan: null,
+    judul: null,
+    judulShort: '',
+    deskripsi: '',
+    tujuanPembelajaran: [],
+    passingScore: LEARNING_CONFIG.passingScore,
     sections: [],
     freeTest: { id: '', questions: [] },
     postTest: { id: '', passingScore: LEARNING_CONFIG.passingScore, questions: [] },
@@ -782,7 +940,11 @@ function parseModuleText(text) {
     else if (currentTarget === 'poin' && currentSection) {
       joined.split('\n').forEach((l) => l.trim() && currentSection.poinPenting.push(l.trim()))
     } else if (currentTarget === 'kataKunci' && currentSection) {
-      joined.split(',').map((s) => s.trim()).filter(Boolean).forEach((k) => currentSection.kataKunci.push(k))
+      joined
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((k) => currentSection.kataKunci.push(k))
     } else if (currentTarget === 'tujuan') {
       joined.split('\n').forEach((l) => l.trim() && mod.tujuanPembelajaran.push(l.trim()))
     } else if (currentTarget === 'pembahasan' && currentQuestion) {
@@ -792,7 +954,10 @@ function parseModuleText(text) {
 
   const flushSection = () => {
     flushBuffer()
-    if (currentSection) { mod.sections.push(currentSection); currentSection = null }
+    if (currentSection) {
+      mod.sections.push(currentSection)
+      currentSection = null
+    }
   }
 
   const flushQuestion = () => {
@@ -811,7 +976,8 @@ function parseModuleText(text) {
       const [, key, val] = m
       switch (key) {
         case 'MODULE_ID':
-          flushQuestion(); flushSection()
+          flushQuestion()
+          flushSection()
           mod.id = val
           mod.urutan = parseInt(val.replace(/\D/g, ''), 10) || 99
           mod.judulShort = `Modul ${mod.urutan}`
@@ -821,34 +987,67 @@ function parseModuleText(text) {
         case 'JUDUL':
           if (!currentSection && !currentQuestion) mod.judul = val
           break
-        case 'DESKRIPSI': mod.deskripsi = val; break
+        case 'DESKRIPSI':
+          mod.deskripsi = val
+          break
         case 'KKM':
           mod.passingScore = Number(val) || 80
           mod.postTest.passingScore = mod.passingScore
           break
-        case 'TUJUAN': flushQuestion(); flushSection(); currentTarget = 'tujuan'; break
+        case 'TUJUAN':
+          flushQuestion()
+          flushSection()
+          currentTarget = 'tujuan'
+          break
         case 'SECTION':
-          flushQuestion(); flushSection()
+          flushQuestion()
+          flushSection()
           currentSection = { id: val, judul: '', konten: [], poinPenting: [], kataKunci: [] }
           break
         case 'JUDUL_SECTION':
           if (currentSection) currentSection.judul = val
           break
-        case 'KONTEN': currentTarget = 'konten'; break
-        case 'POIN': currentTarget = 'poin'; break
-        case 'KATA_KUNCI': currentTarget = 'kataKunci'; break
+        case 'KONTEN':
+          currentTarget = 'konten'
+          break
+        case 'POIN':
+          currentTarget = 'poin'
+          break
+        case 'KATA_KUNCI':
+          currentTarget = 'kataKunci'
+          break
         case 'SOAL_FREE':
-          flushQuestion(); flushSection()
+          flushQuestion()
+          flushSection()
           currentQuestion = {
             _target: 'free',
-            q: { id: val, pertanyaan: '', options: [], correctOptionId: '', pembahasan: '', moduleId: mod.id, concept: '', difficulty: 'medium' },
+            q: {
+              id: val,
+              pertanyaan: '',
+              options: [],
+              correctOptionId: '',
+              pembahasan: '',
+              moduleId: mod.id,
+              concept: '',
+              difficulty: 'medium',
+            },
           }
           break
         case 'SOAL_POST':
-          flushQuestion(); flushSection()
+          flushQuestion()
+          flushSection()
           currentQuestion = {
             _target: 'post',
-            q: { id: val, pertanyaan: '', options: [], correctOptionId: '', pembahasan: '', moduleId: mod.id, concept: '', difficulty: 'medium' },
+            q: {
+              id: val,
+              pertanyaan: '',
+              options: [],
+              correctOptionId: '',
+              pembahasan: '',
+              moduleId: mod.id,
+              concept: '',
+              difficulty: 'medium',
+            },
           }
           break
         case 'PERTANYAAN':
@@ -857,7 +1056,9 @@ function parseModuleText(text) {
         case 'JAWABAN':
           if (currentQuestion) currentQuestion.q.correctOptionId = val
           break
-        case 'PEMBAHASAN': currentTarget = 'pembahasan'; break
+        case 'PEMBAHASAN':
+          currentTarget = 'pembahasan'
+          break
         default:
           if (/^[A-F]$/.test(key) && currentQuestion) {
             currentQuestion.q.options.push({ id: key, text: val })
@@ -875,7 +1076,8 @@ function parseModuleText(text) {
     if (line) buffer.push(line)
   }
 
-  flushQuestion(); flushSection()
+  flushQuestion()
+  flushSection()
 
   if (!mod.id) throw new Error('MODULE_ID wajib diisi.')
   if (!mod.judul) throw new Error('JUDUL wajib diisi.')
@@ -891,9 +1093,7 @@ function stripInternalFields(content) {
 
   function omitId(obj) {
     if (typeof obj !== 'object' || obj === null) return obj
-    return Object.fromEntries(
-      Object.entries(obj).filter(([key]) => key !== '_id')
-    )
+    return Object.fromEntries(Object.entries(obj).filter(([key]) => key !== '_id'))
   }
 
   function cleanBlocks(arr) {
@@ -1005,272 +1205,5 @@ function confirmLogout() {
 }
 </script>
 
-<style scoped>
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
 
-.builder-page {
-  background: var(--paper, #F4F6F8);
-  min-height: 100vh;
-}
-
-.builder-wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px 16px 60px;
-}
-
-.builder-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.mono-tag {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
-}
-
-.builder-version {
-  opacity: 0.7;
-}
-
-.builder-title {
-  font-size: 1.6rem;
-  margin: 0 0 6px;
-  color: var(--navy-900, #0B1F33);
-}
-
-.builder-subtitle {
-  color: var(--ink-500, #5B6B7C);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.builder-tabs {
-  background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
-  border-radius: 6px;
-}
-
-/* Form editor layout */
-.form-editor {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.editor-sidebar {
-  position: sticky;
-  top: 16px;
-}
-
-.editor-panel {
-  min-width: 0;
-}
-
-.editor-card {
-  padding: 16px;
-}
-
-.editor-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* Empty state */
-.empty-state {
-  padding: 60px 20px;
-  text-align: center;
-  background: #fff;
-  border: 1px dashed var(--border, #D8DEE5);
-  border-radius: 8px;
-}
-
-.empty-state p {
-  color: var(--ink-500, #5B6B7C);
-  margin: 12px 0;
-}
-
-/* JSON preview */
-.json-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-/* Format hint */
-.format-hint {
-  background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
-  border-radius: 6px;
-}
-
-.format-pre {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.78rem;
-  white-space: pre-wrap;
-  line-height: 1.6;
-  padding: 12px 16px;
-  margin: 0;
-  color: var(--ink-900, #1B2733);
-}
-
-/* Validation */
-.validate-actions {
-  margin-bottom: 14px;
-}
-
-.validate-empty {
-  padding: 24px;
-  text-align: center;
-  color: var(--ink-500, #5B6B7C);
-  background: #fff;
-  border: 1px dashed var(--border, #D8DEE5);
-  border-radius: 6px;
-}
-
-.validate-row {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border-radius: 4px;
-  margin-bottom: 6px;
-  font-size: 0.85rem;
-}
-
-.validate-row--info {
-  background: #E8F7EE;
-  color: #15663A;
-}
-
-.validate-row--error {
-  background: var(--red-100, #F1DCDB);
-  color: var(--red-500, #A6403F);
-}
-
-.validate-row--warning {
-  background: #FFF4D6;
-  color: #8A6A14;
-}
-
-/* Buttons */
-.btn-primary-tech {
-  background: var(--gold-500, #C9A227);
-  color: var(--navy-900, #0B1F33);
-  font-weight: 600;
-  border-radius: 4px;
-}
-
-.btn-ghost-tech {
-  color: var(--navy-700, #16324F);
-  border: 1px solid var(--border, #D8DEE5);
-  border-radius: 4px;
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .form-editor {
-    grid-template-columns: 1fr;
-  }
-
-  .editor-sidebar {
-    position: static;
-  }
-}
-
-.syntax-help {
-  background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
-  border-radius: 6px;
-}
-
-.syntax-content {
-  padding: 14px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.syntax-row {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 14px;
-  align-items: center;
-  font-size: 0.85rem;
-}
-
-.syntax-row code {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.78rem;
-  background: var(--paper, #F4F6F8);
-  padding: 2px 8px;
-  border-radius: 3px;
-  color: var(--red-500, #A6403F);
-  border: 1px solid var(--border, #D8DEE5);
-}
-
-.syntax-section {
-  margin-bottom: 14px;
-}
-
-.syntax-section:last-child {
-  margin-bottom: 0;
-}
-
-.syntax-row .ok {
-  color: #15663A;
-  font-weight: 600;
-}
-
-.syntax-row .no {
-  color: #A6403F;
-  font-weight: 600;
-}
-
-.syntax-row .warn {
-  color: #8A6A14;
-  font-weight: 600;
-}
-
-/* ... style existing tetap ... */
-
-/* ══════════ SUBJECT PICKER ══════════ */
-.subject-picker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.subject-picker-label {
-  font-size: 0.78rem;
-  color: var(--ink-500, #5B6B7C);
-  font-weight: 600;
-}
-
-.subject-dropdown {
-  color: var(--navy-700, #16324F);
-  border-color: var(--border, #D8DEE5);
-}
-
-.subject-item--active {
-  background: var(--gold-100, #F3E7C4);
-}
-
-.builder-title-subject {
-  font-size: 0.9rem;
-  color: var(--ink-500, #5B6B7C);
-  font-weight: 400;
-  margin-left: 4px;
-}
-</style>
+<style scoped src="../css/pages/content-builder.scss"></style>

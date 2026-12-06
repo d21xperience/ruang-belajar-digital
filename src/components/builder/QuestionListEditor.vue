@@ -14,14 +14,31 @@
     </div>
 
     <!-- ═══════ DRAGGABLE ═══════ -->
-    <VueDraggable v-else v-model="localQuestions" :animation="180" :delay="120" :delay-on-touch-only="true"
-      :touch-start-threshold="8" handle=".question-drag-handle" ghost-class="question-ghost" drag-class="question-drag"
-      chosen-class="question-chosen" @end="onDragEnd">
+    <VueDraggable
+      v-else
+      v-model="localQuestions"
+      :animation="180"
+      :delay="120"
+      :delay-on-touch-only="true"
+      :touch-start-threshold="8"
+      handle=".question-drag-handle"
+      ghost-class="question-ghost"
+      drag-class="question-drag"
+      chosen-class="question-chosen"
+      @end="onDragEnd"
+    >
       <div v-for="(q, i) in localQuestions" :key="q.id || i" class="question-wrapper">
-        <QuestionCard :question="q" :index="i" :is-last="i === localQuestions.length - 1"
-          :default-opened="i === 0 && localQuestions.length === 1" :modules="modules"
-          @update="(payload) => $emit('update', i, payload)" @delete="$emit('delete', i)" @move-up="$emit('move-up', i)"
-          @move-down="$emit('move-down', i)" />
+        <QuestionCard
+          :question="q"
+          :index="i"
+          :is-last="i === localQuestions.length - 1"
+          :default-opened="i === 0 && localQuestions.length === 1"
+          :modules="modules"
+          @update="(payload) => $emit('update', i, payload)"
+          @delete="$emit('delete', i)"
+          @move-up="$emit('move-up', i)"
+          @move-down="$emit('move-down', i)"
+        />
       </div>
     </VueDraggable>
   </div>
@@ -44,7 +61,9 @@ const emit = defineEmits(['add', 'update', 'delete', 'move-up', 'move-down', 're
 const localQuestions = ref([...props.questions])
 watch(
   () => props.questions,
-  (val) => { localQuestions.value = [...val] },
+  (val) => {
+    localQuestions.value = [...val]
+  },
 )
 
 // Drag end → emit reorder ke parent
@@ -67,12 +86,12 @@ function onDragEnd(evt) {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
 }
 
 .kkm-note {
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   margin-bottom: 10px;
 }
 
@@ -80,9 +99,9 @@ function onDragEnd(evt) {
   padding: 20px;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--ink-500, #5B6B7C);
-  background: var(--paper, #F4F6F8);
-  border: 1px dashed var(--border, #D8DEE5);
+  color: var(--ink-500, #5b6b7c);
+  background: var(--paper, #f4f6f8);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 6px;
 }
 
@@ -95,8 +114,8 @@ function onDragEnd(evt) {
 /* ══════ Drag state classes ══════ */
 .question-ghost {
   opacity: 0.35;
-  background: var(--gold-100, #F3E7C4);
-  border: 1px dashed var(--gold-500, #C9A227);
+  background: var(--gold-100, #f3e7c4);
+  border: 1px dashed var(--gold-500, #c9a227);
   border-radius: 6px;
 }
 

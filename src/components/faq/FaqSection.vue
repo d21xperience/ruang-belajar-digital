@@ -3,14 +3,19 @@
     <!-- Header (opsional) -->
     <div v-if="!embedded && showHeader" class="faq-header">
       <h1 class="faq-title">Pertanyaan yang Sering Diajukan</h1>
-      <p class="faq-subtitle">
-        Temukan jawaban cepat untuk pertanyaan umum tentang E-Modul PPKn.
-      </p>
+      <p class="faq-subtitle">Temukan jawaban cepat untuk pertanyaan umum tentang E-Modul PPKn.</p>
     </div>
 
     <!-- Search -->
     <div v-if="showSearch" class="faq-search-wrap">
-      <q-input v-model="search" outlined dense clearable placeholder="Cari pertanyaan…" class="faq-search">
+      <q-input
+        v-model="search"
+        outlined
+        dense
+        clearable
+        placeholder="Cari pertanyaan…"
+        class="faq-search"
+      >
         <template #prepend>
           <q-icon name="search" />
         </template>
@@ -19,13 +24,26 @@
 
     <!-- Category chips -->
     <div v-if="showCategories" class="faq-categories">
-      <q-chip :selected="activeCategory === 'all'" clickable dense class="cat-chip" @click="activeCategory = 'all'">
+      <q-chip
+        :selected="activeCategory === 'all'"
+        clickable
+        dense
+        class="cat-chip"
+        @click="activeCategory = 'all'"
+      >
         <q-icon name="apps" size="14px" class="q-mr-xs" />
         Semua
         <q-badge color="gold" text-color="navy-900" class="q-ml-sm" :label="String(items.length)" />
       </q-chip>
-      <q-chip v-for="cat in categoriesWithCounts" :key="cat.id" :selected="activeCategory === cat.id" clickable dense
-        class="cat-chip" @click="activeCategory = cat.id">
+      <q-chip
+        v-for="cat in categoriesWithCounts"
+        :key="cat.id"
+        :selected="activeCategory === cat.id"
+        clickable
+        dense
+        class="cat-chip"
+        @click="activeCategory = cat.id"
+      >
         <q-icon :name="cat.icon" size="14px" class="q-mr-xs" />
         {{ cat.label }}
         <q-badge color="grey-5" text-color="white" class="q-ml-sm" :label="String(cat.count)" />
@@ -36,18 +54,31 @@
     <div v-if="!filteredItems.length" class="faq-empty">
       <q-icon name="search_off" size="40px" color="grey-5" />
       <p v-if="search">
-        Tidak ada FAQ yang cocok dengan kata kunci
-        "<b>{{ search }}</b>".
+        Tidak ada FAQ yang cocok dengan kata kunci "<b>{{ search }}</b
+        >".
       </p>
       <p v-else>Tidak ada FAQ di kategori ini.</p>
-      <q-btn v-if="search || activeCategory !== 'all'" flat dense color="primary" label="Reset filter"
-        @click="resetFilter" />
+      <q-btn
+        v-if="search || activeCategory !== 'all'"
+        flat
+        dense
+        color="primary"
+        label="Reset filter"
+        @click="resetFilter"
+      />
     </div>
 
     <!-- FAQ accordion -->
     <div v-else class="faq-list">
-      <q-expansion-item v-for="item in filteredItems" :key="item.id" :id="item.id" class="faq-item" expand-separator
-        header-class="faq-item-head" @show="onExpand(item)">
+      <q-expansion-item
+        v-for="item in filteredItems"
+        :key="item.id"
+        :id="item.id"
+        class="faq-item"
+        expand-separator
+        header-class="faq-item-head"
+        @show="onExpand(item)"
+      >
         <template #header>
           <q-item-section avatar>
             <q-icon :name="categoryIcon(item.category)" size="18px" class="faq-cat-icon" />
@@ -59,7 +90,15 @@
             </q-item-label>
           </q-item-section>
           <q-item-section side>
-            <q-btn flat dense round size="sm" icon="link" class="faq-link-btn" @click.stop="copyLink(item)">
+            <q-btn
+              flat
+              dense
+              round
+              size="sm"
+              icon="link"
+              class="faq-link-btn"
+              @click.stop="copyLink(item)"
+            >
               <q-tooltip>Copy link ke pertanyaan ini</q-tooltip>
             </q-btn>
           </q-item-section>
@@ -72,13 +111,26 @@
           <div class="faq-feedback">
             <span class="faq-feedback-label">Apakah jawaban ini membantu?</span>
             <div class="faq-feedback-actions">
-              <q-btn flat dense size="sm" no-caps :icon="feedback[item.id] === 'yes' ? 'thumb_up' : 'thumb_up_off_alt'"
-                :color="feedback[item.id] === 'yes' ? 'positive' : 'grey-7'" label="Ya"
-                @click="giveFeedback(item.id, 'yes')" />
-              <q-btn flat dense size="sm" no-caps
+              <q-btn
+                flat
+                dense
+                size="sm"
+                no-caps
+                :icon="feedback[item.id] === 'yes' ? 'thumb_up' : 'thumb_up_off_alt'"
+                :color="feedback[item.id] === 'yes' ? 'positive' : 'grey-7'"
+                label="Ya"
+                @click="giveFeedback(item.id, 'yes')"
+              />
+              <q-btn
+                flat
+                dense
+                size="sm"
+                no-caps
                 :icon="feedback[item.id] === 'no' ? 'thumb_down' : 'thumb_down_off_alt'"
-                :color="feedback[item.id] === 'no' ? 'negative' : 'grey-7'" label="Belum"
-                @click="giveFeedback(item.id, 'no')" />
+                :color="feedback[item.id] === 'no' ? 'negative' : 'grey-7'"
+                label="Belum"
+                @click="giveFeedback(item.id, 'no')"
+              />
             </div>
           </div>
         </div>
@@ -143,9 +195,8 @@ const filteredItems = computed(() => {
   // Filter search
   const q = search.value.trim().toLowerCase()
   if (q) {
-    list = list.filter((item) =>
-      item.question.toLowerCase().includes(q) ||
-      item.answer.toLowerCase().includes(q)
+    list = list.filter(
+      (item) => item.question.toLowerCase().includes(q) || item.answer.toLowerCase().includes(q),
     )
   }
 
@@ -235,11 +286,11 @@ function categoryLabel(categoryId) {
 .faq-title {
   font-size: 1.6rem;
   margin: 0 0 6px;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .faq-subtitle {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   line-height: 1.6;
   margin: 0;
 }
@@ -259,16 +310,16 @@ function categoryLabel(categoryId) {
 
 .cat-chip {
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   cursor: pointer;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
   transition: all 0.15s;
 }
 
 .cat-chip.q-chip--selected {
-  background: var(--gold-100, #F3E7C4);
-  color: #8A6A14;
-  border-color: var(--gold-500, #C9A227);
+  background: var(--gold-100, #f3e7c4);
+  color: #8a6a14;
+  border-color: var(--gold-500, #c9a227);
   font-weight: 600;
 }
 
@@ -276,9 +327,9 @@ function categoryLabel(categoryId) {
 .faq-empty {
   padding: 48px 20px;
   text-align: center;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   background: #fff;
-  border: 1px dashed var(--border, #D8DEE5);
+  border: 1px dashed var(--border, #d8dee5);
   border-radius: 8px;
 }
 
@@ -288,7 +339,7 @@ function categoryLabel(categoryId) {
 }
 
 .faq-empty b {
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 /* ══════ FAQ items ══════ */
@@ -300,14 +351,14 @@ function categoryLabel(categoryId) {
 
 .faq-item {
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
+  border: 1px solid var(--border, #d8dee5);
   border-radius: 8px;
   overflow: hidden;
   transition: border-color 0.15s;
 }
 
 .faq-item:hover {
-  border-color: var(--gold-500, #C9A227);
+  border-color: var(--gold-500, #c9a227);
 }
 
 .faq-item :deep(.faq-item-head) {
@@ -316,25 +367,25 @@ function categoryLabel(categoryId) {
 }
 
 .faq-cat-icon {
-  color: var(--gold-500, #C9A227);
+  color: var(--gold-500, #c9a227);
 }
 
 .faq-question {
   font-weight: 600;
   font-size: 0.95rem;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   line-height: 1.4;
 }
 
 .faq-cat-label {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.68rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   margin-top: 2px;
 }
 
 .faq-link-btn {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   opacity: 0;
   transition: opacity 0.15s;
 }
@@ -346,14 +397,14 @@ function categoryLabel(categoryId) {
 /* ══════ Answer ══════ */
 .faq-answer {
   padding: 4px 20px 16px 46px;
-  border-top: 1px solid var(--border, #D8DEE5);
-  background: #FAFBFC;
+  border-top: 1px solid var(--border, #d8dee5);
+  background: #fafbfc;
 }
 
 .faq-answer p {
   margin: 12px 0 0;
   line-height: 1.75;
-  color: var(--ink-900, #1B2733);
+  color: var(--ink-900, #1b2733);
   font-size: 0.92rem;
 }
 
@@ -365,12 +416,12 @@ function categoryLabel(categoryId) {
   gap: 10px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 1px dashed var(--border, #D8DEE5);
+  border-top: 1px dashed var(--border, #d8dee5);
 }
 
 .faq-feedback-label {
   font-size: 0.8rem;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-style: italic;
 }
 
@@ -387,19 +438,19 @@ function categoryLabel(categoryId) {
   margin-top: 32px;
   padding: 16px 20px;
   background: #fff;
-  border: 1px solid var(--border, #D8DEE5);
-  border-left: 4px solid var(--gold-500, #C9A227);
+  border: 1px solid var(--border, #d8dee5);
+  border-left: 4px solid var(--gold-500, #c9a227);
   border-radius: 8px;
 }
 
 .faq-footer-title {
   font-weight: 600;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
   font-size: 0.92rem;
 }
 
 .faq-footer-desc {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-size: 0.85rem;
   line-height: 1.6;
   margin-top: 2px;

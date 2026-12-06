@@ -1,5 +1,9 @@
 <template>
-  <q-dialog :model-value="modelValue" persistent @update:model-value="(v) => $emit('update:modelValue', v)">
+  <q-dialog
+    :model-value="modelValue"
+    persistent
+    @update:model-value="(v) => $emit('update:modelValue', v)"
+  >
     <q-card class="share-card">
       <div class="share-head">
         <h3>Bagikan Progres ke Guru</h3>
@@ -7,12 +11,19 @@
       </div>
 
       <p class="share-desc">
-        Isi data berikut. File yang diunduh berisi <b>ringkasan progres belajar</b> Anda
-        yang akan dikirim ke guru.
+        Isi data berikut. File yang diunduh berisi <b>ringkasan progres belajar</b> Anda yang akan
+        dikirim ke guru.
       </p>
 
       <q-input v-model="form.name" outlined dense label="Nama Lengkap *" class="q-mb-sm" />
-      <q-input v-model="form.class" outlined dense label="Kelas *" placeholder="contoh: X TKJ 1" class="q-mb-sm" />
+      <q-input
+        v-model="form.class"
+        outlined
+        dense
+        label="Kelas *"
+        placeholder="contoh: X TKJ 1"
+        class="q-mb-sm"
+      />
       <q-input v-model="form.nis" outlined dense label="NIS (opsional)" class="q-mb-sm" />
 
       <div class="share-summary">
@@ -33,8 +44,14 @@
 
       <div class="share-actions">
         <q-btn flat label="Batal" @click="$emit('update:modelValue', false)" />
-        <q-btn class="btn-primary-tech" unelevated icon="download" label="Download File" :disable="!isValid"
-          @click="doShare" />
+        <q-btn
+          class="btn-primary-tech"
+          unelevated
+          icon="download"
+          label="Download File"
+          :disable="!isValid"
+          @click="doShare"
+        />
       </div>
     </q-card>
   </q-dialog>
@@ -57,9 +74,8 @@ const { globalProgress } = useLearningProgress()
 
 const form = ref({ name: '', class: '', nis: '' })
 
-const isValid = computed(() =>
-  form.value.name.trim().length >= 3 &&
-  form.value.class.trim().length >= 2
+const isValid = computed(
+  () => form.value.name.trim().length >= 3 && form.value.class.trim().length >= 2,
 )
 
 const totalModules = computed(() => contentRepo.getAllModules().length)
@@ -106,11 +122,11 @@ function doShare() {
 .share-head h3 {
   margin: 0;
   font-size: 1.15rem;
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .share-desc {
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   font-size: 0.88rem;
   line-height: 1.6;
   margin: 0 0 16px;
@@ -119,7 +135,7 @@ function doShare() {
 .share-summary {
   margin-top: 16px;
   padding: 12px 14px;
-  background: var(--paper, #F4F6F8);
+  background: var(--paper, #f4f6f8);
   border-radius: 6px;
 }
 
@@ -127,7 +143,7 @@ function doShare() {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.04em;
-  color: var(--ink-500, #5B6B7C);
+  color: var(--ink-500, #5b6b7c);
   margin-bottom: 8px;
 }
 
@@ -139,7 +155,7 @@ function doShare() {
 }
 
 .summary-row b {
-  color: var(--navy-900, #0B1F33);
+  color: var(--navy-900, #0b1f33);
 }
 
 .share-actions {
@@ -150,8 +166,8 @@ function doShare() {
 }
 
 .btn-primary-tech {
-  background: var(--gold-500, #C9A227);
-  color: var(--navy-900, #0B1F33);
+  background: var(--gold-500, #c9a227);
+  color: var(--navy-900, #0b1f33);
   font-weight: 600;
   border-radius: 4px;
 }
